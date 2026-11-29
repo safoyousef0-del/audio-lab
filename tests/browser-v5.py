@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 import shutil
 import struct
@@ -15,7 +16,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "1d7a34f1bdcc8d112d049e0b28a8867afdc6b212"
-PREVIOUS_V5 = "3bf171c"
+PREVIOUS_V5 = os.environ.get("AUDIO_LAB_BROWSER_BASELINE", "3bf171c")
 OBSERVE = """
 const originalInterval = window.setInterval;
 window.callbacks = [];
