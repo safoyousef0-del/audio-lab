@@ -2,89 +2,841 @@
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--line:#293b51;--text:#eaf1fa;--muted:#aabbd0;--accent:#72e0ce;--blue:#80aaff;--warn:#ffce88;--radius:18px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0,#172d42 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.6 system-ui,Arial,sans-serif;min-height:100vh}button,select,textarea{font:inherit;color:inherit}button,select{min-height:44px;border:1px solid var(--line);border-radius:11px;background:#1b2b40;padding:8px 14px;cursor:pointer}button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button.primary{background:var(--accent);color:#08241f;font-weight:750;border-color:transparent}button.danger{color:#ffb1b1}a{color:var(--accent)}header{border-bottom:1px solid var(--line);background:#101a29e8} .head,.shell{width:min(1440px,100%);margin:auto;padding:18px clamp(12px,3vw,40px)}.head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{display:grid;place-items:center;width:46px;height:46px;border:1px solid #396a69;border-radius:14px;color:var(--accent);font:bold 20px monospace;background:#183437}.eyebrow{font-size:12px;color:var(--accent);letter-spacing:.04em}h1,h2,h3,p{margin:0}h1{font-size:clamp(20px,3vw,30px);line-height:1.35}h2{font-size:18px}h3{font-size:15px}.muted,small{color:var(--muted)}.toolbar,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar label{font-size:13px;color:var(--muted)}.intro{padding:12px 0 22px}.intro p{max-width:72ch;margin-top:6px}.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(14px,2vw,24px);box-shadow:0 12px 32px #0002}.panel+ .panel{margin-top:16px}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.stack{min-width:0}.stack>*+*{margin-top:16px}textarea{display:block;width:100%;min-height:120px;resize:vertical;border:1px solid var(--line);background:#0a1524;border-radius:12px;padding:12px;margin:10px 0}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#0d1828;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0;overflow-wrap:anywhere}.metric strong{display:block;font-size:clamp(19px,3vw,27px);line-height:1.3;margin-top:5px}.metric span{font-size:12px;color:var(--muted)}.progress{height:7px;background:#243347;border-radius:10px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}.agent{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:12px 0}.agent>div{min-width:0}.agent small{display:block;font-size:12px}.agent .status{color:var(--muted)}.agent[data-state=done] .status{color:var(--accent)}.agent[data-state=error] .status{color:#ffb1b1}.agent[data-state=running] .status{color:var(--warn)}.agent button{flex-shrink:0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button[aria-selected=true]{color:var(--accent);border-color:var(--accent)}[hidden]{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;font:13px/1.7 ui-monospace,monospace;background:#0a1321;border-radius:12px;padding:14px;max-height:440px;overflow:auto;margin:0}.log{max-height:300px;overflow:auto;font-size:13px}.log p{padding:6px 0;border-bottom:1px solid var(--line)}.notice{font-size:13px;color:var(--warn);padding:10px 0}.report h3{margin:14px 0 5px;color:var(--accent)}.report p{overflow-wrap:anywhere}.field{display:grid;gap:5px;min-width:0}.field select{width:100%}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pitch{text-align:center;padding:20px 0}.pitch b{display:block;font-size:clamp(64px,12vw,112px);line-height:1.1;letter-spacing:-.04em;color:var(--accent);direction:ltr}.pitch .hz{font:22px ui-monospace,monospace;color:var(--muted);direction:ltr}.meter{position:relative;height:16px;background:linear-gradient(90deg,#d68b72,#e5c67d 35%,#72e0ce 47%,#72e0ce 53%,#e5c67d 65%,#d68b72);border-radius:10px;margin:20px 4px 8px;direction:ltr}.meter i{position:absolute;left:50%;top:-5px;height:26px;width:3px;background:white;border-radius:2px;transform:translateX(-50%)}.scale{display:flex;justify-content:space-between;direction:ltr;font-size:12px;color:var(--muted)}canvas{width:100%;height:130px;display:block;background:#0a1524;border-radius:12px}.wave-label{margin-bottom:8px}.footer{margin:24px 0;color:var(--muted);font-size:12px}.layout>*{min-width:0}.pill{font-size:12px;color:var(--accent);border:1px solid #345c60;border-radius:999px;padding:4px 10px}.mode-note{font-size:12px;color:var(--muted)}
 @media(min-width:900px){body:not([data-mode=mobile]) .layout{grid-template-columns:minmax(310px,.85fr) minmax(0,1.35fr)}body:not([data-mode=mobile]) .audio-layout{grid-template-columns:minmax(0,1.3fr) minmax(320px,.8fr)}body:not([data-mode=mobile]) .metrics.wide{grid-template-columns:repeat(4,minmax(0,1fr))}}
 body[data-mode=desktop] .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}body[data-mode=desktop] .audio-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}body[data-mode=mobile] .shell{max-width:580px}body[data-mode=mobile] .head{max-width:580px} @media(max-width:650px){body[data-mode=desktop] .layout{grid-template-columns:minmax(0,1fr)}.head{padding-block:12px}.toolbar{width:100%}.actions button{flex:1 1 auto}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.agent button{padding-inline:10px}textarea,select{font-size:16px}} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style></head><body data-app="audio" data-mode="auto"><header><div class="head"><div class="brand"><div class="logo" aria-hidden="true">∿</div><div><div class="eyebrow">AUDIO / DSP · V4.1</div><h1>مختبر تحليل الصوت</h1></div></div><div><div class="toolbar"><label for="viewMode">نمط العرض</label><select id="viewMode"><option value="auto">تلقائي</option><option value="mobile">هاتف</option><option value="desktop">كمبيوتر</option></select></div><div id="modeNote" class="mode-note"></div></div></div></header><main class="shell"><section class="intro"><span class="pill">DSP · تحليل أحادي الصوت</span><h2 style="margin-top:12px">مختبر ضبط الطبقة الصوتية</h2><p class="muted">قياس التردد الأساسي والنوتة والانحراف عن الضبط المرجعي، مع عرض الموجة والمدى المرصود خلال الجلسة.</p></section><div class="layout audio-layout"><div class="stack"><section class="panel"><div class="panel-title"><h2>01 · القراءة اللحظية</h2><span id="micStatus" class="pill" role="status">متوقف</span></div><div class="pitch"><b id="note">—</b><div id="hz" class="hz">— Hz</div><p id="feedback" class="muted">ابدأ الميكروفون أو اختبر إشارة اصطناعية</p></div><div class="meter" aria-hidden="true"><i id="needle"></i></div><div class="scale"><span>−50</span><span>0 cents</span><span>+50</span></div><div class="actions" style="margin-top:20px"><button class="primary" id="start">بدء الميكروفون</button><button id="stop" disabled>إيقاف</button><button id="demo">اختبار 440 Hz</button></div><p id="error" class="notice" role="status"></p><p id="env" class="muted" style="font-size:13px"></p><p id="perf" class="muted" style="font-size:13px" dir="auto">أداء المعالجة: بانتظار تشغيل الميكروفون</p></section><section class="panel"><div class="panel-title"><h2>02 · شكل الإشارة</h2><span id="level" class="pill">— dBFS</span></div><canvas id="wave" aria-label="شكل موجة الصوت"></canvas></section></div><div class="stack"><section class="panel"><div class="panel-title"><h2>03 · إعدادات الضبط</h2></div><div class="fields"><label class="field">نظام النوتات<select id="tuning"><option value="12">12 نصف تون</option><option value="24">24 ربع تون تقريبي</option></select></label><label class="field">مرجع A4<select id="ref"><option>440</option><option>432</option><option>442</option></select></label><label class="field">ثبات القراءة<select id="stability"><option value="stable">مستقر (مقترح)</option><option value="fast">لحظي (خام)</option></select></label><label class="field">نمط القياس<select id="practice"><option value="free">حر</option><option value="target">نوتة مستهدفة</option></select></label><label class="field">النوتة المستهدفة<select id="target"></select></label></div><p class="notice">أرباع التون هنا تقسيم متساوٍ تقريبي؛ ليست تعرّفاً على المقامات العربية. الوضع المستقر يؤكد البداية وقفزات الأوكتاف المشبوهة، ويعرض الانتقالات الواضحة فوراً، والمدى المرصود يعتمد على ثلاث قراءات متقاربة، وليس تصنيفاً لنوع الصوت.</p></section><section class="panel"><div class="panel-title"><h2>04 · إحصاءات الجلسة</h2><button id="clear">تصفير</button></div><div class="metrics"><div class="metric"><span>الانحراف</span><strong id="cents">—</strong></div><div class="metric"><span>دورية الإشارة (مؤشر وليس نسبة دقة)</span><strong id="quality">—</strong></div><div class="metric"><span>أدنى تردد مستقر مرصود</span><strong id="min">—</strong></div><div class="metric"><span>أعلى تردد مستقر مرصود</span><strong id="max">—</strong></div></div><div class="actions" style="margin-top:16px"><button id="save">تصدير ملخص الجلسة</button></div></section></div></div><p class="footer">يتطلب الميكروفون سياقاً آمناً وإذن المتصفح. لا تصنيف لنوع صوت المغني من نوتة واحدة. لا يتم إرسال التسجيل إلى خادم من هذا الملف.</p></main><script>const $=id=>document.getElementById(id);const mode=$('viewMode');const key='lab-view-'+document.body.dataset.app;try{mode.value=localStorage.getItem(key)||'auto'}catch(e){}if(!['auto','mobile','desktop'].includes(mode.value))mode.value='auto';function applyMode(){document.body.dataset.mode=mode.value;try{localStorage.setItem(key,mode.value)}catch(e){}$('modeNote').textContent=mode.value==='desktop'&&innerWidth<=650?'الشاشة ضيقة؛ يبقى العرض عموداً واحداً منعاً للقص.':mode.value==='auto'?'يتكيّف مع عرض الشاشة تلقائياً.':'تم اختيار نمط العرض يدوياً.'}mode.addEventListener('change',applyMode);window.addEventListener('resize',applyMode);applyMode();function download(name,content,type='application/json'){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+.shell{padding-top:clamp(16px,3vw,34px)} .hint{font-size:13px;color:var(--muted);margin:8px 0}.notice:empty{display:none}.actions{margin-top:16px}.field{font-size:14px}.play-field{align-self:end}.play-field button{width:100%;border-color:#48726e;color:var(--accent)}.maqam-readout,.detail,.timeline-nav,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.maqam-readout{justify-content:space-between;margin:14px 0 5px}.maqam-readout strong{color:var(--accent);font-size:23px}.maqam-readout span,.detail span,.legend,caption{font-size:13px;color:var(--muted)}.detail{justify-content:space-between;border-top:1px solid var(--line);padding:8px 0}.detail output{font-variant-numeric:tabular-nums}#trace{height:180px}.legend{margin:8px 0}.legend span::before{content:"";display:inline-block;width:18px;height:3px;background:var(--accent);margin-inline-end:5px;vertical-align:middle}.legend span+span::before{background:#9abaff}.timeline-nav{margin:10px 0;font-size:13px}.timeline-nav input{flex:1 1 90px;min-width:0;direction:ltr;accent-color:var(--accent);min-height:36px}.timeline-nav button{font-size:13px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:center;font-variant-numeric:tabular-nums}caption{text-align:start;margin:6px 0}th,td{padding:4px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}.pitch b{overflow-wrap:anywhere}.pitch p{min-height:1.6em}.metrics strong{font-variant-numeric:tabular-nums}#cursor:focus-visible{outline:3px solid var(--blue);outline-offset:1px}@media(max-width:380px){.field select{padding-inline:5px}.metrics{gap:6px}.metric{padding:9px}}
+</style></head>
+<body data-app="audio" data-mode="auto">
+<header><div class="head">
+  <div class="brand"><div class="logo" aria-hidden="true">∿</div><div><div class="eyebrow" lang="en" dir="ltr">AUDIO LAB · V5</div><h1>مختبر تحليل الصوت</h1></div></div>
+  <div><div class="toolbar"><label for="viewMode">نمط العرض</label><select id="viewMode"><option value="auto">تلقائي</option><option value="mobile">هاتف</option><option value="desktop">كمبيوتر</option></select></div><p id="modeNote" class="mode-note"></p></div>
+</div></header>
+<main class="shell"><div class="layout audio-layout">
+  <div class="stack">
+    <section class="panel">
+      <div class="panel-title"><h2>القراءة اللحظية</h2><span id="micStatus" class="pill" role="status">متوقف</span></div>
+      <div class="pitch"><b id="note">—</b><div id="hz" class="hz">— Hz</div><p id="feedback" class="muted">ابدأ الميكروفون لقياس نغمة منفردة.</p></div>
+      <div class="meter" aria-hidden="true"><i id="needle"></i></div><div class="scale" aria-hidden="true"><span>−50</span><span>0 ¢</span><span>+50</span></div>
+      <div class="actions"><button class="primary" id="start">بدء الميكروفون</button><button id="stop" disabled>إيقاف</button><button id="demo">اختبار 440 Hz</button></div>
+      <p id="error" class="notice" role="status"></p><p id="env" class="hint"></p><p id="perf" class="hint">يظهر زمن المعالجة عند بدء القياس.</p>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><h2>المسار اللحني</h2><span id="traceCount" class="pill">0 قراءة</span></div>
+      <p class="hint">يسجّل الميكروفون التردد والنوتة والانحراف. تمثّل الفراغات فترات غياب القراءة. يحتفظ السجل بآخر 20,400 قراءة، أي نحو 17 دقيقة من القياس المتواصل.</p>
+      <div class="legend"><span>التردد بالهرتز</span><span>الانحراف عن أقرب نوتة بالسنت</span></div>
+      <canvas id="trace" role="img" aria-label="التردد والانحراف عبر الزمن؛ القيم الرقمية في الجدول"></canvas>
+      <div class="timeline-nav"><label for="cursor">تصفّح الزمن</label><input id="cursor" type="range" min="0" max="0" value="0" step="1" disabled><button id="follow" disabled>العودة للحاضر</button></div>
+      <div class="table-wrap"><table><caption id="traceTime">آخر القراءات</caption><thead><tr><th>الزمن (ث)</th><th>التردد (Hz)</th><th>النوتة</th><th>الانحراف (¢)</th></tr></thead><tbody id="traceRows"></tbody></table></div>
+    </section>
+    <section class="panel"><div class="panel-title"><h2>شكل الإشارة</h2><span id="level" class="pill" dir="ltr">— dBFS</span></div><canvas id="wave" role="img" aria-label="شكل موجة الصوت"></canvas></section>
+  </div>
+  <div class="stack">
+    <section class="panel">
+      <div class="panel-title"><h2>الضبط والتدريب</h2></div><div class="fields">
+        <label class="field">تقسيم الأوكتاف<select id="tuning"><option value="12">12 نصف تون</option><option value="24">24 ربع تون تقريبي</option></select></label>
+        <label class="field">مرجع A4 (Hz)<select id="ref"><option>440</option><option>432</option><option>442</option></select></label>
+        <label class="field">ثبات القراءة<select id="stability"><option value="stable">مستقر</option><option value="fast">لحظي</option></select></label>
+        <label class="field">نمط القياس<select id="practice"><option value="free">حر</option><option value="target">نوتة مستهدفة</option></select></label>
+        <label class="field">نوتة التدريب<select id="target" dir="ltr"></select></label>
+        <div class="field play-field"><button id="playRef" aria-pressed="false">تشغيل النوتة</button></div>
+      </div><p id="refStatus" class="hint" role="status"></p>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><h2>تحليل المقام</h2><span class="pill">تجريبي</span></div>
+      <label class="field">درجة القرار<select id="tonic"><option value="">اختر القرار لتحليل العبارة</option></select></label>
+      <div class="maqam-readout"><strong id="maqam">غير محسوم</strong><span id="confidence">مؤشر التوافق غير متاح</span></div>
+      <p id="maqamReason" class="hint"></p>
+      <div class="detail"><span>آخر انتقال لحني</span><output id="transition" dir="auto">—</output></div>
+      <div class="detail"><span>تغيّر التوافق المقامي</span><output id="modalChange">—</output></div>
+      <p class="hint">تقارن الأداة العبارة بأشكال تقريبية من راست وبياتي وحجاز ونهاوند. تتأثر الدرجات بطريقة الأداء. مؤشر التوافق يصف تشابه العبارة مع النموذج. الثقة الإحصائية غير معايرة.</p>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><h2>إحصاءات الجلسة</h2><button id="clear">تصفير الجلسة</button></div><div class="metrics">
+        <div class="metric"><span id="centsLabel">الانحراف عن أقرب نوتة</span><strong id="cents" dir="ltr">—</strong></div>
+        <div class="metric"><span>دورية الإشارة</span><strong id="quality">—</strong></div>
+        <div class="metric"><span>أدنى تردد مستقر</span><strong id="min" dir="ltr">—</strong></div>
+        <div class="metric"><span>أعلى تردد مستقر</span><strong id="max" dir="ltr">—</strong></div>
+      </div><p class="hint">يلزم للمدى نحو 0.2 ثانية من القراءات المتقاربة عالية الدورية، ونحو 0.35 ثانية عند قفزة تبلغ سبعة أنصاف تون أو أكثر.</p>
+      <div class="actions"><button id="save">تصدير الجلسة والمسار (JSON)</button></div>
+    </section>
+  </div>
+</div><p class="footer">تجري المعالجة على جهازك. يحفظ التصدير القياسات والتوقيت فقط. يتطلب الميكروفون إذن المتصفح وسياقًا آمنًا.</p></main>
+<script id="pitch-engine">
+function yin(buf, sr, fractional = false, evidence = null) {
+  if (!buf || !Number.isFinite(sr) || sr <= 0 || buf.length < 16) return null;
+  const n = buf.length;
+  const hi = Math.min(Math.ceil(sr / 55 * 1.12) + 2, Math.floor(n / 2) - 1);
+  if (hi < 4) return null;
+  let mean = 0;
+  for (let i = 0; i < n; i++) {
+    if (!Number.isFinite(buf[i])) return null;
+    mean += buf[i];
+  }
+  mean /= n;
+  const scratch = evidence?.scratch;
+  const samples = scratchArray(scratch, 'centered', n, Float64Array);
+  const energy = scratchArray(scratch, 'energy', n + 1, Float64Array);
+  for (let i = 0; i < n; i++) {
+    samples[i] = buf[i] - mean;
+    energy[i + 1] = energy[i] + samples[i] * samples[i];
+  }
+  const rms = Math.sqrt(energy[n] / n);
+  if (rms < .002) return null;
 
-function yin(buf,sr){
-  const n=buf.length;
-  if(!Number.isFinite(sr)||sr<=0||n<16)return null;
-  const hi=Math.min(Math.ceil(sr/55*1.12)+2,Math.floor(n/2)-1),len=n-hi;
-  if(hi<4)return null;
-  let mean=0,e=0;for(let i=0;i<n;i++){if(!Number.isFinite(buf[i]))return null;mean+=buf[i]}mean/=n;
-  for(let i=0;i<n;i++){const x=buf[i]-mean;e+=x*x}
-  const rms=Math.sqrt(e/n);if(rms<.002)return null;
-  // Center once and update shifted energy in constant time per lag.
-  const centered=new Float64Array(n);let e1=0;for(let i=0;i<n;i++){centered[i]=buf[i]-mean;if(i<len)e1+=centered[i]*centered[i]}let e2=e1;
-  const raw=new Float64Array(hi+1),cm=new Float64Array(hi+1);
-  let sum=0,best=0,bestRaw=Infinity,lastLag=0,firstEnd=0;
-  for(let t=1;t<=hi;t++){
-    let cross=0;for(let i=0;i<len;i++)cross+=centered[i]*centered[i+t];
-    e2+=centered[t+len-1]**2-centered[t-1]**2;
-    const v=e1>0&&e2>0?Math.max(0,1-cross/Math.sqrt(e1*e2)):1;
-    raw[t]=v;lastLag=t;sum+=v;cm[t]=sum>0?v*t/sum:1;
-    if(!firstEnd&&t>=2&&cm[t]<.15&&v<bestRaw){best=t;bestRaw=v}
-    if(best&&!firstEnd&&cm[t]>.25){firstEnd=t;if(cm[best]<.012)break}
-    if(firstEnd&&t>=Math.ceil(best*2.1)+2)break;
+  // Center each pair of equal-length windows on the same analysis time, even on a slide.
+  const len = n - hi, raw = scratchArray(scratch, 'lags', hi + 1, Float64Array);
+  function difference(lag) {
+    const start = (hi - lag) >> 1, end = start + len;
+    const product = (energy[end] - energy[start]) * (energy[end + lag] - energy[start + lag]);
+    if (product <= 0) return 1;
+    let cross = 0;
+    for (let i = start; i < end; i++) cross += samples[i] * samples[i + lag];
+    return Math.max(0, 1 - cross / Math.sqrt(product));
   }
-  if(!best||best>=lastLag)return null;
-  if(firstEnd&&cm[best]>=.012){
-    const lo2=Math.max(firstEnd,Math.floor(best*1.94)-1),hi2=Math.min(lastLag-1,Math.ceil(best*2.06)+1);
-    let alt=0;for(let t=lo2;t<=hi2;t++)if(!alt||raw[t]<raw[alt])alt=t;
-    // A clearly better second period may indicate a dominant second harmonic.
-    if(alt&&alt>lo2&&alt<hi2&&cm[alt]<cm[best]*.55&&cm[best]-cm[alt]>.018)best=alt;
+  // Compare fitted basin floors. Sample-grid rounding alone is not harmonic evidence.
+  function basinOffset(lag) {
+    const a = raw[lag - 1], b = raw[lag], c = raw[lag + 1], curvature = a + c - 2 * b;
+    return curvature > 1e-12 ? .5 * (a - c) / curvature : 0;
   }
-  const radius=Math.max(1,Math.min(48,Math.round(best*.035),best-1,lastLag-best));
-  let s0=0,s2=0,s4=0,sy=0,sxy=0,sx2y=0;
-  for(let x=-radius;x<=radius;x++){const y=raw[best+x],x2=x*x;s0++;s2+=x2;s4+=x2*x2;sy+=y;sxy+=x*y;sx2y+=x2*y}
-  const a=(s0*sx2y-s2*sy)/(s0*s4-s2*s2),b=sxy/s2;
-  const delta=a>1e-12?Math.max(-radius,Math.min(radius,-b/(2*a))):0;
-  const f=sr/(best+delta);
-  return Number.isFinite(f)&&f>=54.5&&f<=1507.5?{f,quality:Math.max(0,Math.min(1,1-cm[best])),rms}:null;
-}
-function windowSize(sr){return Math.max(2048,Math.min(16384,2**Math.round(Math.log2(sr*.08))))}
-function livePitch(buf,sr,pitch){
-  const factor=sr>=176400?4:sr>=88200?2:1;
-  if(factor===1)return pitch(buf,sr);
-  for(let i=0;i<buf.length;i++)if(!Number.isFinite(buf[i]))return null;
-  let input=buf,rate=sr;
-  for(let k=1;k<factor;k*=2){
-    const out=new Float32Array(Math.floor((input.length-8)/2));
-    for(let i=0;i<out.length;i++){const j=2*i;out[i]=(input[j]+8*input[j+1]+28*input[j+2]+56*input[j+3]+70*input[j+4]+56*input[j+5]+28*input[j+6]+8*input[j+7]+input[j+8])/256}
-    input=out;rate/=2;
+  function floorAt(lag) {
+    const gradient = raw[lag + 1] - raw[lag - 1];
+    return Math.max(0, raw[lag] + gradient * basinOffset(lag) / 4);
   }
-  return pitch(input,rate);
-}
-function createTracker(){
-  let accepted=null,pending=[],recent=[],history=[];
-  const distance=(a,b)=>Math.abs(1200*Math.log2(a/b));
-  const median=a=>a.slice().sort((x,y)=>x-y)[Math.floor(a.length/2)];
-  function reset(){accepted=null;pending=[];recent=[];history=[]}
-  function push(p,stable=true){
-    if(!p||!Number.isFinite(p.f)||p.f<=0||!Number.isFinite(p.quality)||p.quality<.85){reset();return {display:null,range:null}}
-    if(history.length===0||distance(p.f,history[history.length-1])>35)history=[];
-    history.push(p.f);if(history.length>3)history.shift();
-    const confirmed=history.length===3&&distance(Math.max(...history),Math.min(...history))<=35?median(history):null;
-    if(!stable)return {display:p,range:confirmed};
-    const jump=accepted===null?Infinity:distance(p.f,accepted);
-    const octaveLike=jump>=1100&&Math.abs(jump-1200*Math.round(jump/1200))<=100;
-    // Confirm initial acquisition and suspicious jumps; allow clear melodic movement immediately.
-    if(accepted===null||octaveLike||(jump>70&&p.quality<.90)){
-      if(pending.length&&distance(p.f,pending[pending.length-1])>50)pending=[];
-      pending.push(p.f);
-      if(pending.length<2)return {display:null,range:confirmed};
-      accepted=p.f;pending=[];recent=[p.f];
-    }else{
-      pending=[];
-      if(jump>35)recent=[];
-      recent.push(p.f);if(recent.length>3)recent.shift();
-      accepted=recent.length===3&&distance(Math.max(...recent),Math.min(...recent))<=12?median(recent):p.f;
+  let sum = 0, first = 0, endLag = 0;
+  for (let lag = 1; lag <= hi; lag++) {
+    const value = raw[lag] = difference(lag);
+    const previousSum = sum;
+    sum += value;
+    endLag = lag;
+    if (fractional) {
+      const center = lag - 1;
+      if (center >= 2 && raw[center] <= Math.min(raw[center - 1], value)
+          && previousSum > 0 && floorAt(center) * center / previousSum < .18) {
+        first = center;
+        break;
+      }
+    } else {
+      const normalized = sum > 0 ? value * lag / sum : 1;
+      if (lag >= 2 && normalized < .15 && (!first || value < raw[first])) first = lag;
+      if (first && normalized > .25) break;
     }
-    return {display:{...p,f:accepted},range:confirmed};
   }
-  return {push,reset};
+  if (!first || first >= endLag) return null;
+  if (evidence) evidence.hasBasin = true;
+
+  let best = first, floor = floorAt(first);
+  if (floor > .009) {
+    for (const multiple of [2, 3, 4, 5]) {
+      const improvement = multiple <= 3 ? .016 : .009;
+      if (floor <= improvement) continue;
+      const center = (first + (fractional ? basinOffset(first) : 0)) * multiple;
+      // Ignore nearby repetitions of the upper partial in the fractional search.
+      const width = fractional ? Math.max(1, Math.min(first * .39, center * .035)) + 1
+        : Math.max(multiple, Math.ceil(center * .035));
+      const lo = Math.max(endLag, Math.floor(center - width)), high = Math.min(hi, Math.ceil(center + width));
+      if (high - lo < 2) continue;
+      let candidate = lo;
+      for (let lag = lo; lag <= high; lag++) {
+        raw[lag] = difference(lag);
+        if (raw[lag] < raw[candidate]) candidate = lag;
+      }
+      if (candidate === lo || candidate === high) continue;
+      const other = floorAt(candidate);
+      if (floor - other <= improvement) continue;
+      const f = sr / candidate;
+      const muchBetter = other < floor * .55;
+      // A smaller gain is enough only for a clean fifth-dominant spectrum with an audible fundamental.
+      const supported = muchBetter ? (multiple <= 3 || supportsFundamental(buf, sr, f))
+        : multiple === 5 && other < floor * .76
+          && supportsFundamental(evidence?.samples ?? buf, evidence?.sampleRate ?? sr, f, 'clean-fifth');
+      if (supported) { floor = other; best = candidate; }
+    }
+  }
+  const radius = Math.max(1, Math.min(48, Math.round(best * .035), best - 1, hi - best));
+  let s2 = 0, s4 = 0, sy = 0, sxy = 0, sx2y = 0;
+  for (let x = -radius; x <= radius; x++) {
+    const lag = best + x;
+    const y = lag <= endLag ? raw[lag] : difference(lag);
+    const x2 = x * x;
+    s2 += x2; s4 += x2 * x2; sy += y; sxy += x * y; sx2y += x2 * y;
+  }
+  const count = 2 * radius + 1, a = (count * sx2y - s2 * sy) / (count * s4 - s2 * s2);
+  const delta = a > 1e-12 ? Math.max(-radius, Math.min(radius, -sxy / (2 * s2 * a))) : 0;
+  const f = sr / (best + delta);
+  if (!Number.isFinite(f) || f < 54.5 || f > 1507.5) return null;
+  return {f, quality: Math.max(0, Math.min(1, 1 - floor)), rms};
 }
-const tracker=createTracker();
-let perf={sampleRate:null,window:null,frames:0,times:[]};function resetPerf(sr,n){perf={sampleRate:sr,window:n,frames:0,times:[]};$('perf').textContent=`معدل العينات ${sr} Hz · النافذة ${(1000*n/sr).toFixed(1)} ms`;}function perfSummary(){const sorted=perf.times.slice().sort((a,b)=>a-b);const q=p=>sorted.length?sorted[Math.ceil(p*sorted.length)-1]:null;return {sampleRate:perf.sampleRate,windowSamples:perf.window,windowMs:perf.sampleRate?1000*perf.window/perf.sampleRate:null,intervalMs:85,frames:perf.frames,dspMedianMs:q(.5),dspP95Ms:q(.95)}}function measurePerf(ms){perf.frames++;perf.times.push(ms);if(perf.times.length>120)perf.times.shift();if(perf.frames%10===0){const p=perfSummary();$('perf').textContent=`${p.sampleRate} Hz · نافذة ${p.windowMs.toFixed(1)} ms · DSP p95: ${p.dspP95Ms.toFixed(1)} ms`+(p.dspP95Ms>85?' · المعالجة أبطأ من فترة التحديث':'')}}
-$('stability').onchange=()=>tracker.reset();
-const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];let ctx=null,stream=null,analyser=null,source=null,timer=null,generation=0,starting=false,stats={min:null,max:null,count:0},last=null;function noteName(m){let base=Math.floor(m+1e-7);let i=((base%12)+12)%12;return names[i]+(m-base>.25?' +¼':'')+(Math.floor(base/12)-1)}function targets(){let step=$('tuning').value==='24'?.5:1;let old=$('target').value;$('target').replaceChildren();for(let m=33;m<=96;m+=step){let o=document.createElement('option');o.value=m;o.textContent=noteName(m);$('target').append(o)}$('target').value=Array.from($('target').options).some(o=>o.value===old)?old:'69'}targets();$('tuning').onchange=targets;function secureInfo(){ $('env').textContent=window.isSecureContext&&navigator.mediaDevices?.getUserMedia?'المتصفح يدعم طلب الميكروفون؛ يلزم الإذن.':'الميكروفون غير متاح في سياق هذه الصفحة. افتحها مباشرة عبر HTTPS في المتصفح.'}secureInfo();function draw(buf){const c=$('wave'),r=c.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,Math.round(r.width*dpr));c.height=Math.max(1,Math.round(r.height*dpr));let g=c.getContext('2d'),w=c.width,h=c.height;g.strokeStyle='#293b51';g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();if(!buf)return;g.strokeStyle='#72e0ce';g.lineWidth=1.5*dpr;g.beginPath();let n=Math.min(buf.length,Math.round(w));for(let i=0;i<n;i++){let y=h/2-buf[Math.floor(i*buf.length/n)]*h*.42;let x=i*w/Math.max(1,n-1);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
-function show(p,buf,isDemo=false,confirmed=null){draw(buf);let sum=0;for(let x of buf)sum+=x*x;let rms=Math.sqrt(sum/buf.length);$('level').textContent=(20*Math.log10(Math.max(rms,1e-8))).toFixed(1)+' dBFS';if(!p){$('note').textContent='—';$('hz').textContent='— Hz';$('cents').textContent='—';$('quality').textContent='—';$('feedback').textContent='لا توجد طبقة مستقرة قابلة للقياس';$('needle').style.left='50%';last=null;return}let f=p.f,ref=Number($('ref').value),m=69+12*Math.log2(f/ref),step=$('tuning').value==='24'?.5:1,nearest=Math.round(m/step)*step,target=$('practice').value==='target'?Number($('target').value):nearest,cents=(m-target)*100;$('note').textContent=noteName(nearest);$('hz').textContent=f.toFixed(2)+' Hz';$('cents').textContent=(cents>0?'+':'')+cents.toFixed(1)+' ¢';$('quality').textContent=Math.round(p.quality*100)+'%';$('needle').style.left=(50+Math.max(-50,Math.min(50,cents)))+'%';$('feedback').textContent=(isDemo?'إشارة اصطناعية · ':'')+(Math.abs(cents)<=10?'قريب من المرجع':cents>0?'أعلى من المرجع':'أخفض من المرجع');if(!isDemo){if(confirmed!==null){stats.min=stats.min===null?confirmed:Math.min(stats.min,confirmed);stats.max=stats.max===null?confirmed:Math.max(stats.max,confirmed);stats.count++;}last={f,cents,quality:p.quality};renderStats()}}function renderStats(){$('min').textContent=stats.min===null?'—':stats.min.toFixed(1)+' Hz';$('max').textContent=stats.max===null?'—':stats.max.toFixed(1)+' Hz'}function controls(active){$('start').disabled=active||starting;$('stop').disabled=!active&&!starting;$('demo').disabled=active||starting}async function stop(){tracker.reset();generation++;starting=false;clearInterval(timer);timer=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(source)try{source.disconnect()}catch(e){}source=null;analyser=null;const old=ctx;ctx=null;if(old&&old.state!=='closed')try{await old.close()}catch(e){}$('micStatus').textContent='متوقف';controls(false)}function errorText(e){return ({NotAllowedError:'رُفض إذن الميكروفون أو حجبته بيئة العرض. اسمح به وافتح الرابط مباشرة في المتصفح.',NotFoundError:'لم يتم العثور على ميكروفون.',NotReadableError:'الميكروفون مشغول أو تعذر الوصول إليه. أغلق التطبيقات الأخرى وجرب مجدداً.',SecurityError:'حُجب الميكروفون لأسباب أمنية.'})[e.name]||('تعذر بدء الصوت: '+(e.message||e.name||'خطأ غير معروف'))}async function start(){if(starting||stream)return;tracker.reset();$('error').textContent='';if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){$('error').textContent='افتح الصفحة مباشرة عبر HTTPS في Chrome أو Safari؛ معاينة الملفات قد تحجب الميكروفون.';return}const token=++generation;starting=true;controls(false);$('micStatus').textContent='طلب الإذن…';try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw new Error('Web Audio غير مدعوم');const local=new Audio();ctx=local;await local.resume();const acquired=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(token!==generation){acquired.getTracks().forEach(t=>t.stop());if(local.state!=='closed')await local.close();return}stream=acquired;analyser=local.createAnalyser();analyser.fftSize=windowSize(local.sampleRate);source=local.createMediaStreamSource(stream);source.connect(analyser);const buf=new Float32Array(analyser.fftSize);resetPerf(local.sampleRate,buf.length);starting=false;controls(true);$('micStatus').textContent='الميكروفون يعمل';timer=setInterval(()=>{if(!analyser)return;analyser.getFloatTimeDomainData(buf);const began=performance.now();const estimated=livePitch(buf,local.sampleRate,yin);measurePerf(performance.now()-began);const reading=tracker.push(estimated,$('stability').value==='stable');show(reading.display,buf,false,reading.range)},85);stream.getAudioTracks().forEach(t=>t.addEventListener('ended',()=>{if(token===generation)stop()}))}catch(e){if(token!==generation)return;await stop();$('error').textContent=errorText(e)}}$('start').onclick=start;$('stop').onclick=stop;$('demo').onclick=()=>{const sr=48000,buf=Float32Array.from({length:4096},(_,i)=>.3*Math.sin(2*Math.PI*440*i/sr));$('micStatus').textContent='اختبار اصطناعي';$('error').textContent='';show(yin(buf,sr),buf,true)};$('clear').onclick=()=>{tracker.reset();stats={min:null,max:null,count:0};last=null;renderStats()};$('save').onclick=()=>download('audio-session.json',JSON.stringify({observed:stats,last,reference:Number($('ref').value),divisions:Number($('tuning').value),performance:perfSummary(),stability:$('stability').value,scope:'monophonic live estimates; range/count from confirmed frames; synthetic demo excluded'},null,2));window.addEventListener('pagehide',stop);window.addEventListener('resize',()=>draw(null));draw(null);
-</script></body></html>
+// Six cycles make integer harmonics nearly orthogonal. An isolated upper partial cannot
+// establish its subharmonic; two distinct low harmonics may support a missing fundamental.
+function scratchArray(scratch, name, length, ArrayType) {
+  if (!scratch) return new ArrayType(length);
+  const key = name + ':' + length;
+  return scratch[key] ?? (scratch[key] = new ArrayType(length));
+}
+function supportsFundamental(buf, sr, f, mode = 'usual') {
+  const n = Math.min(buf.length, Math.round(6 * sr / f)), start = (buf.length - n) >> 1;
+  let sum = 0, squares = 0;
+  for (let i = start; i < start + n; i++) { sum += buf[i]; squares += buf[i] * buf[i]; }
+  const mean = sum / n, energy = squares - sum * mean;
+  if (energy <= 0) return false;
+  function fraction(harmonic) {
+    if (harmonic * f >= sr / 2) return 0;
+    const coeff = 2 * Math.cos(2 * Math.PI * harmonic * f / sr);
+    let last = 0, prev = 0;
+    for (let i = start; i < start + n; i++) {
+      const next = buf[i] - mean + coeff * last - prev;
+      prev = last; last = next;
+    }
+    return 2 * (last * last + prev * prev - coeff * last * prev) / (n * energy);
+  }
+  const fundamental = fraction(1);
+  if (mode === 'clean-fifth') {
+    const fifth = fraction(5);
+    return fundamental >= .004 && fifth >= .55 && fundamental + fifth >= .94;
+  }
+  if (mode === 'recovery') return fundamental >= .004 && (fraction(5) >= .12 || fraction(3) >= .12);
+  return fundamental >= .004 || (fraction(2) >= .012 && fraction(3) >= .012);
+}
+function windowSize(sr) {
+  return Math.max(2048, Math.min(16384, 2 ** Math.round(Math.log2(sr * .08))));
+}
+function livePitch(buf, sr, pitch, scratch = null) {
+  if (!buf || buf.length < 16 || !Number.isFinite(sr) || sr <= 0) return null;
+  let input = buf, rate = sr, previousInput = null;
+  if (rate >= 32000) {
+    // Check even discarded edge samples before each filtered decimation chain.
+    for (let i = 0; i < buf.length; i++) if (!Number.isFinite(buf[i])) return null;
+  }
+  while (rate >= 32000 && input.length >= 32) {
+    const out = scratchArray(scratch, 'decimated', Math.floor((input.length - 8) / 2), Float32Array);
+    for (let i = 0; i < out.length; i++) {
+      const j = 2 * i;
+      out[i] = ((input[j] + input[j + 8]) + 8 * (input[j + 1] + input[j + 7])
+        + 28 * (input[j + 2] + input[j + 6]) + 56 * (input[j + 3] + input[j + 5]) + 70 * input[j + 4]) / 256;
+    }
+    previousInput = input; input = out;
+    rate /= 2;
+  }
+  const evidence = {hasBasin: false, samples: buf, sampleRate: sr, scratch};
+  const estimate = pitch(input, rate, false, evidence);
+  // Check the unfiltered input so a folded high-frequency tone cannot validate itself.
+  if (estimate && supportsFundamental(buf, sr, estimate.f)) return estimate;
+  // A short harmonic period can land between samples at the reduced rate.
+  if (estimate && previousInput) {
+    const refined = pitch(previousInput, rate * 2, false, evidence);
+    if (refined && supportsFundamental(buf, sr, refined.f)) return refined;
+  }
+  // For unsupported cases, verify the recovered fundamental and a strong upper partial.
+  // Skip silent input and keep the recovery at the coarse rate.
+  if (!evidence.hasBasin) return null;
+  const recovered = pitch(input, rate, true, evidence);
+  return recovered && supportsFundamental(buf, sr, recovered.f, 'recovery') ? recovered : null;
+}
+function createPitchAnalyzer() {
+  let scratch, sampleRate, length;
+  return function analyze(buf, sr, decision = null) {
+    if (decision) decision.tailRejected = false;
+    if (!buf || buf.length < 16 || !Number.isFinite(sr) || sr <= 0) return null;
+    if (sr !== sampleRate || buf.length !== length) {
+      scratch = Object.create(null); sampleRate = sr; length = buf.length;
+    }
+    const pitch = livePitch(buf, sr, yin, scratch);
+    // Compare signal power near the timestamp with that of the entire window.
+    // A periodic sound in the window's tail can still give YIN a strong minimum.
+    const center = buf.length >> 1, radius = Math.min(center, Math.round(.010 * sr));
+    let sum = 0, squares = 0;
+    for (let i = center - radius; i < center + radius; i++) {
+      const sample = buf[i];
+      sum += sample; squares += sample * sample;
+    }
+    const n = 2 * radius;
+    const power = squares / n - (sum / n) ** 2;
+    if (power < .002 ** 2 || (pitch && power < .10 * pitch.rms ** 2)) {
+      if (decision && pitch) decision.tailRejected = true;
+      return null;
+    }
+    if (pitch) return pitch;
+
+    // A shorter, centered window can resolve a steady note between neighboring notes.
+    const half = Math.round(.021 * sr);
+    if (half >= center || !buf.every(Number.isFinite)) return null;
+    const local = livePitch(buf.subarray(center - half, center + half), sr, yin, scratch);
+    return local && local.f >= 135 && local.quality >= .94 ? {...local, shortWindow: true} : null;
+  };
+}
+const ANALYSIS_INTERVAL_MS = 50;
+function createTracker(intervalMs = 85) {
+  const normalRangeFrames = 1 + Math.ceil(170 / intervalMs);
+  const jumpRangeFrames = 1 + Math.ceil(340 / intervalMs);
+  let accepted, pending, recent, rangeHistory, rangeAnchor, lastTime;
+  const distance = (a, b) => Math.abs(1200 * Math.log2(a / b));
+  const median = values => values.slice().sort((a, b) => a - b)[Math.floor(values.length / 2)];
+  function interrupt() {
+    accepted = null; pending = []; recent = []; rangeHistory = []; lastTime = null;
+  }
+  function reset() { interrupt(); rangeAnchor = null; }
+  reset();
+  function confirmRange(p) {
+    if (p.shortWindow || p.quality < .92) { rangeHistory = []; return null; }
+    if (rangeHistory.some(f => distance(p.f, f) > 35)) rangeHistory = [];
+    rangeHistory.push(p.f);
+    if (rangeHistory.length > jumpRangeFrames) rangeHistory.shift();
+    // Large excursions need two extra corroborating frames, independent of display mode.
+    const required = rangeAnchor !== null && distance(p.f, rangeAnchor) >= 700 ? jumpRangeFrames : normalRangeFrames;
+    if (rangeHistory.length < required) return null;
+    rangeAnchor = median(rangeHistory.slice(-required));
+    return rangeAnchor;
+  }
+  function push(p, stable = true, timeMs = null, tailRejected = false) {
+    if (lastTime !== null && timeMs !== null && (timeMs <= lastTime || timeMs - lastTime > 200)) interrupt();
+    // Keep one brief tail rejection out of the trace and the range while preserving
+    // continuity for the already established voice in the next window.
+    if (!p && tailRejected && accepted !== null && timeMs !== null && lastTime !== null && timeMs - lastTime <= 75) {
+      pending = []; recent = []; rangeHistory = [];
+      return {display: null, range: null};
+    }
+    if (!p || !Number.isFinite(p.f) || p.f < 54.5 || p.f > 1507.5 || !Number.isFinite(p.quality) || p.quality < .85 || p.quality > 1) {
+      interrupt();
+      return {display: null, range: null};
+    }
+    lastTime = timeMs;
+    const range = confirmRange(p);
+    if (!stable) return {display: p, range};
+    const jump = accepted === null ? Infinity : distance(p.f, accepted);
+    const octaveLike = jump >= 1100 && Math.abs(jump - 1200 * Math.round(jump / 1200)) <= 100;
+    if (accepted === null || octaveLike || (jump > 70 && p.quality < .90)) {
+      if (pending.length && distance(p.f, pending[0]) > 50) pending = [];
+      pending.push(p.f);
+      if (pending.length < 2) return {display: null, range};
+      recent = [p.f]; accepted = p.f; pending = [];
+    } else {
+      pending = [];
+      if (jump > 35) recent = [];
+      recent.push(p.f);
+      if (recent.length > 3) recent.shift();
+      accepted = recent.length === 3 && distance(Math.max(...recent), Math.min(...recent)) <= 12 ? median(recent) : p.f;
+    }
+    return {display: {...p, f: accepted}, range};
+  }
+  return {push, reset, interrupt};
+}
+const tracker=createTracker(ANALYSIS_INTERVAL_MS);
+</script>
+<script id="melody-engine">
+const noteNames = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+function noteName(midi) {
+  const base = Math.floor(midi + 1e-7);
+  return noteNames[((base % 12) + 12) % 12] + (Math.floor(base / 12) - 1) + (midi - base > .25 ? ' +¼' : '');
+}
+function noteFrequency(midi, referenceHz) { return referenceHz * 2 ** ((midi - 69) / 12); }
+function describePitch(pitch, settings) {
+  if (!pitch) return null;
+  const midi = 69 + 12 * Math.log2(pitch.f / settings.referenceHz);
+  const steps = settings.divisions / 12;
+  const nearestMidi = Math.round(midi * steps) / steps;
+  return {f: pitch.f, midi, nearestMidi, note: noteName(nearestMidi), quality: pitch.quality, ...(pitch.shortWindow ? {shortWindow: true} : {}),
+    noteCents: (midi - nearestMidi) * 100, cents: (midi - (settings.targetMidi ?? nearestMidi)) * 100};
+}
+// Approximate degree positions for the represented lower/upper ajnas.
+// Upper variants compete within a family before the inter-family comparison.
+const maqamProfiles = [
+  {id: 'rast', name: 'راست', lower: 'راست', pivot: 700, degrees: [0, 200, 350, 500, 700, 900, 1050], upper: 'راست',
+    alternate: {upper: 'نهاوند', degrees: [0, 200, 350, 500, 700, 900, 1000]}},
+  {id: 'bayati', name: 'بياتي', lower: 'بياتي', pivot: 500, degrees: [0, 150, 300, 500, 700, 800, 1000], upper: 'نهاوند',
+    alternate: {upper: 'راست', degrees: [0, 150, 300, 500, 700, 850, 1000]}},
+  {id: 'hijaz', name: 'حجاز', lower: 'حجاز', pivot: 500, degrees: [0, 100, 400, 500, 700, 800, 1000], upper: 'نهاوند',
+    alternate: {upper: 'راست', degrees: [0, 100, 400, 500, 700, 850, 1000]}},
+  {id: 'nahawand', name: 'نهاوند', lower: 'نهاوند', pivot: 700, degrees: [0, 200, 300, 500, 700, 800, 1000], upper: 'كرد',
+    alternate: {upper: 'حجاز', degrees: [0, 200, 300, 500, 700, 800, 1100]}},
+  {id: null, degrees: [0, 100, 300, 500, 700, 800, 1000]}, // Kurd
+  {id: null, degrees: [0, 200, 400, 500, 700, 900, 1100]}  // Ajam
+];
+function unknownMaqam(reason) { return {status: 'unknown', id: null, name: null, confidence: null, matchScore: null, calibratedConfidence: null, reason}; }
+function assessMaqam(events, tonic) {
+  if (!Number.isFinite(tonic)) return unknownMaqam('tonic');
+  if (events.length < 7) return unknownMaqam('short');
+  const pitches = events.map(e => ((100 * (e.midi - tonic) % 1200) + 1200) % 1200);
+  const circular = (a, b) => Math.min(Math.abs(a - b), 1200 - Math.abs(a - b));
+  const tonicVisits = pitches.filter((c, i) => circular(c, 0) <= 28 && (!i || circular(pitches[i - 1], 0) > 28));
+  const ascends = events.some((e, i) => i && e.midi - events[i - 1].midi > .35);
+  const descends = events.some((e, i) => i && events[i - 1].midi - e.midi > .35);
+  if (tonicVisits.length < 2 || !pitches.slice(-3).some(c => circular(c, 0) <= 28) || !ascends || !descends) {
+    return unknownMaqam('cadence');
+  }
+  function fitVariant(profile, variant) {
+    const visited = new Set();
+    let total = 0, worst = 0;
+    for (const value of pitches) {
+      const distances = variant.degrees.map(c => circular(value, c));
+      const error = Math.min(...distances);
+      if (error <= 28) visited.add(distances.indexOf(error));
+      worst = Math.max(worst, error);
+      total += Math.max(0, 1 - (error / 45) ** 2);
+    }
+    return {profile, variant, fit: total / pitches.length, visited, worst};
+  }
+  const ranked = maqamProfiles.map(profile => fitVariant(profile, profile)).sort((a, b) => b.fit - a.fit);
+  const [best, runner] = ranked;
+  const margin = best.fit - runner.fit;
+  if (!best.profile.id || best.worst > 38 || best.fit < .86) return unknownMaqam('outside');
+  if (best.visited.size < 5 || ![0, 1, 2, 3].every(index => best.visited.has(index))) return unknownMaqam('degrees');
+  if (margin < .075) return unknownMaqam('ambiguous');
+  // A playable scale alone does not establish a phrase: require a local approach
+  // to the tonic within the recent cadence, rather than an octave-only return.
+  const cadence = pitches.some((p, i) => i > 0 && i >= pitches.length - 3 && circular(p, 0) <= 28
+    && Math.abs(events[i].midi - events[i - 1].midi) >= .65
+    && Math.abs(events[i].midi - events[i - 1].midi) <= 4.3);
+  const alternate = fitVariant(best.profile, best.profile.alternate);
+  // Require an observed distinguishing degree before naming an upper pattern.
+  const upper = [best, alternate].filter(candidate => candidate.variant.degrees.some((degree, i) =>
+    ![best, alternate].some(other => other !== candidate && other.variant.degrees.includes(degree))
+    && candidate.visited.has(i) && degree > best.profile.pivot));
+  const matchScore = Math.round(100 * (.5 * best.fit + .25 * best.visited.size / 7 + .25 * Math.min(1, margin / .25)));
+  return {status: 'match', id: best.profile.id, name: best.profile.name, confidence: matchScore, matchScore, calibratedConfidence: null, reason: null,
+    cadentialApproach: cadence, ajnas: {lower: best.profile.lower, upper: upper.length === 1 ? upper[0].variant.upper : null, pivotCents: best.profile.pivot},
+    noteEvents: events.length, distinctDegrees: best.visited.size, margin};
+}
+function createPhrase() {
+  let notes, active, pending, lastReliable, lastMode, candidateId, confirmations, assessment;
+  function reset(tonic = null) {
+    notes = []; active = null; pending = null; lastReliable = null;
+    lastMode = null; candidateId = null; confirmations = 0;
+    assessment = unknownMaqam(tonic === null ? 'tonic' : 'short');
+  }
+  reset();
+  function push(p, t, tonic) {
+    if (lastReliable !== null && t - lastReliable > 1100) reset(tonic);
+    const cutoff = t - 12000;
+    if (notes.length && notes[0].t < cutoff) {
+      notes = notes.filter(n => n.t >= cutoff);
+      assessment = unknownMaqam(tonic === null ? 'tonic' : 'short');
+      candidateId = null; confirmations = 0;
+      if (!notes.length) lastMode = null;
+    }
+    if (!p || p.shortWindow || p.quality < .90) {
+      active = null; pending = null;
+      return {};
+    }
+    lastReliable = t;
+    if (active && Math.abs(p.midi - active.midi) <= .28) { pending = null; return {}; }
+    if (!pending || Math.abs(p.midi - pending.midi) > .20) {
+      pending = {midi: p.midi, t};
+      return {};
+    }
+    // A pair of overlapping fast readings alone supplies too little temporal evidence for the phrase.
+    if (t - pending.t < 80) return {};
+    const event = {midi: (pending.midi + p.midi) / 2, t: pending.t};
+    const previous = active;
+    active = event; pending = null;
+    // Rest-separated repeated pitches supply no new scale degree or tonic return.
+    if (!notes.length || Math.abs(notes[notes.length - 1].midi - event.midi) > .28) notes.push(event);
+    if (notes.length > 16) notes.shift();
+    const result = {};
+    if (previous) {
+      const name = m => noteName(Math.round(2 * m) / 2);
+      result.transition = {timeMs: event.t, from: name(previous.midi), to: name(event.midi),
+        cents: Math.round(100 * (event.midi - previous.midi))};
+    }
+    const match = assessMaqam(notes, tonic);
+    if (match.status === 'unknown') { candidateId = null; confirmations = 0; assessment = match; return result; }
+    if (candidateId !== match.id) { candidateId = match.id; confirmations = 0; }
+    if (notes[notes.length - 1] === event) confirmations++;
+    if (confirmations < 2) { assessment = unknownMaqam('confirm'); return result; }
+    assessment = match;
+    if (lastMode && lastMode.id !== match.id && match.cadentialApproach) {
+      result.maqamChange = {timeMs: event.t, from: lastMode.id, to: match.id, confidence: match.confidence, matchScore: match.matchScore, calibratedConfidence: null};
+    }
+    if (!lastMode || lastMode.id === match.id || result.maqamChange) lastMode = match;
+    return result;
+  }
+  return {reset, push, get assessment() { return assessment; }};
+}
+const TIMELINE_CAPACITY = 20400;
+function createTimeline(capacity = TIMELINE_CAPACITY) {
+  const buffer = new Array(capacity);
+  let first = 0, size = 0, dropped = 0;
+  function at(index) { return index >= 0 && index < size ? buffer[(first + index) % capacity] : null; }
+  function push(frame) {
+    buffer[(first + size) % capacity] = frame;
+    if (size === capacity) { first = (first + 1) % capacity; dropped++; } else size++;
+  }
+  function clear() { buffer.fill(undefined); first = 0; size = 0; dropped = 0; }
+  return {at, push, clear, get size() { return size; }, get dropped() { return dropped; },
+    toArray: () => Array.from({length: size}, (_, i) => at(i))};
+}
+function createSession(capacity = TIMELINE_CAPACITY) {
+  const timeline = createTimeline(capacity), phrase = createPhrase();
+  let origin = null, segment = 0, lastTime = null, last = null, configKey = '';
+  let observed = {min: null, max: null, count: 0}, lastTransition = null, lastChange = null;
+  function interrupt(tonic = null) {
+    segment++; configKey = ''; lastTime = null; last = null; lastTransition = null; lastChange = null;
+    phrase.reset(tonic);
+  }
+  function begin(t, tonic) { if (origin === null) origin = t; interrupt(tonic); }
+  function clear() {
+    timeline.clear(); origin = null; segment = 0; configKey = '';
+    observed = {min: null, max: null, count: 0}; interrupt();
+  }
+  function record(now, display, range, settings, reason = null) {
+    if (origin === null) begin(now, settings.tonic);
+    const t = Math.max(0, Math.round(now - origin));
+    const key = [settings.referenceHz, settings.divisions, settings.targetMidi, settings.tonic, settings.stability].join('/');
+    if ((lastTime !== null && (t <= lastTime || t - lastTime > 200)) || (configKey && key !== configKey)) interrupt(settings.tonic);
+    configKey = key; lastTime = t;
+    last = reason ? null : describePitch(display, settings);
+    if (Number.isFinite(range) && last && !reason) {
+      observed.min = observed.min === null ? range : Math.min(observed.min, range);
+      observed.max = observed.max === null ? range : Math.max(observed.max, range);
+      observed.count++;
+    }
+    const prior = phrase.assessment;
+    const events = phrase.push(last, t, settings.tonic);
+    const current = phrase.assessment;
+    if (prior.id !== current.id || prior.confidence !== current.confidence || prior.reason !== current.reason) {
+      events.maqamAssessment = current;
+    }
+    if (events.transition) lastTransition = events.transition;
+    if (events.maqamChange) lastChange = events.maqamChange;
+    const frame = {timeMs: t, segment, f: null, note: null, cents: null, noteCents: null, quality: null,
+      ...last, ...settings, reason: last ? null : (reason || 'unvoiced'), ...events};
+    timeline.push(frame);
+    return frame;
+  }
+  return {begin, interrupt, clear, record, timeline, phrase,
+    get last() { return last; }, get observed() { return observed; },
+    get lastTransition() { return lastTransition; }, get lastChange() { return lastChange; }};
+}
+</script>
+<script id="interface">
+const $ = id => document.getElementById(id);
+const session = createSession();
+const INTERVAL_MS = ANALYSIS_INTERVAL_MS;
+const viewMode = $('viewMode'), modeKey = 'lab-view-' + document.body.dataset.app;
+try { viewMode.value = localStorage.getItem(modeKey) || 'auto'; } catch {}
+if (!['auto', 'mobile', 'desktop'].includes(viewMode.value)) viewMode.value = 'auto';
+function applyMode() {
+  document.body.dataset.mode = viewMode.value;
+  $('modeNote').textContent = viewMode.value === 'desktop' && innerWidth <= 650 ? 'عمود واحد لعرض الشاشة الحالي.' : '';
+}
+viewMode.onchange = () => {
+  applyMode();
+  try { localStorage.setItem(modeKey, viewMode.value); } catch {}
+  drawWave(null); renderTimeline();
+};
+function settings() {
+  return {referenceHz: Number($('ref').value), divisions: Number($('tuning').value),
+    targetMidi: $('practice').value === 'target' ? Number($('target').value) : null,
+    tonic: $('tonic').value === '' ? null : Number($('tonic').value), stability: $('stability').value};
+}
+function options(select, first, last, step, label) {
+  for (let i = first; i <= last; i += step) select.add(new Option(label(i), String(i)));
+}
+function targets() {
+  const select = $('target'), old = select.value || '69';
+  select.replaceChildren();
+  options(select, 33, 96, $('tuning').value === '24' ? .5 : 1, noteName);
+  select.value = old;
+  if (!select.value) select.value = String(Math.round(Number(old)));
+}
+function pcName(pc) { return noteNames[Math.floor(pc)] + (pc % 1 ? ' +¼' : ''); }
+options($('tonic'), 0, 11.5, .5, pcName);
+targets(); applyMode();
+const audioType = window.AudioContext || window.webkitAudioContext;
+let ctx = null, stream = null, analyser = null, source = null, timer = null, generation = 0, starting = false;
+let tone = null, guardUntil = -Infinity, cursor = null;
+let perf = blankPerformance(null, null);
+const analyzePitch = createPitchAnalyzer();
+const pitchDecision = {};
+function blankPerformance(sr, size) { return {sampleRate: sr, window: size, frames: 0, dsp: [], work: [], gaps: [], prev: null}; }
+function recent(array, value) { array.push(value); if (array.length > 120) array.shift(); }
+function percentile(array, p) {
+  if (!array.length) return null;
+  return array.slice().sort((a, b) => a - b)[Math.ceil(p * array.length) - 1];
+}
+function perfSummary() {
+  return {sampleRate: perf.sampleRate, windowSamples: perf.window,
+    windowMs: perf.sampleRate ? 1000 * perf.window / perf.sampleRate : null,
+    intervalMs: INTERVAL_MS, frames: perf.frames, dspMedianMs: percentile(perf.dsp, .5),
+    dspP95Ms: percentile(perf.dsp, .95), callbackP95Ms: percentile(perf.work, .95), intervalP95Ms: percentile(perf.gaps, .95)};
+}
+function setupCanvas(canvas) {
+  const width = Math.max(1, canvas.clientWidth), height = Math.max(1, canvas.clientHeight);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.round(width * dpr), h = Math.round(height * dpr);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  const g = canvas.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, width, height);
+  return {g, width, height};
+}
+function showLevel(buf) {
+  let sum = 0;
+  for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+  $('level').textContent = (10 * Math.log10(Math.max(sum / buf.length, 1e-16))).toFixed(1) + ' dBFS';
+}
+function drawWave(buf) {
+  const {g, width, height} = setupCanvas($('wave'));
+  g.strokeStyle = '#293b51'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, height / 2); g.lineTo(width, height / 2); g.stroke();
+  if (!buf) return;
+  g.strokeStyle = '#72e0ce'; g.lineWidth = 1.5; g.beginPath();
+  const n = Math.min(buf.length, width);
+  for (let i = 0; i < n; i++) {
+    const x = i * width / Math.max(1, n - 1), y = height * (.5 - .42 * buf[Math.floor(i * buf.length / n)]);
+    if (i) g.lineTo(x, y); else g.moveTo(x, y);
+  }
+  g.stroke();
+}
+function signed(value, digits = 1) { return (value > 0 ? '+' : '') + value.toFixed(digits); }
+function chart(points, endTime) {
+  const {g, width, height} = setupCanvas($('trace'));
+  const left = 40, right = width - 10, top = 13, mid = height * .54, lower = mid + 16, bottom = height - 23;
+  const pointsHz = points.filter(p => p.f !== null).map(p => 12 * Math.log2(p.f / 440));
+  const min = pointsHz.length ? Math.floor(Math.min(...pointsHz)) - 1 : -13;
+  const max = pointsHz.length ? Math.max(min + 4, Math.ceil(Math.max(...pointsHz)) + 1) : 1;
+  const start = Math.max(0, endTime - 12000), span = Math.max(1000, endTime - start);
+  const x = p => left + (p.timeMs - start) / span * (right - left);
+  g.font = '11px system-ui'; g.direction = 'ltr'; g.textAlign = 'right'; g.fillStyle = '#b0bfd1';
+  for (const [y, label] of [[top, String(Math.round(440 * 2 ** (max / 12)))], [mid, String(Math.round(440 * 2 ** (min / 12)))], [lower, '+50'], [(lower + bottom) / 2, '0'], [bottom, '−50']]) {
+    g.strokeStyle = '#293b51'; g.lineWidth = 1; g.beginPath(); g.moveTo(left, y); g.lineTo(right, y); g.stroke();
+    g.fillText(label, left - 6, y + 4);
+  }
+  function line(color, valueY) {
+    g.strokeStyle = color; g.fillStyle = color; g.lineWidth = 1.7;
+    let segment = null;
+    g.beginPath();
+    for (const point of points) {
+      if (point.f === null) { segment = null; continue; }
+      const px = x(point), py = valueY(point);
+      if (segment === point.segment) g.lineTo(px, py);
+      else { g.moveTo(px, py); g.fillRect(px - 1, py - 1, 2, 2); }
+      segment = point.segment;
+    }
+    g.stroke();
+  }
+  line('#72e0ce', p => mid - (12 * Math.log2(p.f / 440) - min) / (max - min) * (mid - top));
+  line('#9abaff', p => (lower + bottom) / 2 - p.noteCents / 100 * (bottom - lower));
+  g.fillStyle = '#b0bfd1'; g.textAlign = 'left'; g.fillText((start / 1000).toFixed(1) + ' s', left, height - 5);
+  g.textAlign = 'right'; g.fillText(((start + span) / 1000).toFixed(1) + ' s', right, height - 5);
+}
+function renderTimeline() {
+  const history = session.timeline;
+  const end = history.dropped + Math.max(0, history.size - 1);
+  if (cursor !== null) cursor = Math.max(history.dropped, Math.min(end, cursor));
+  const selected = cursor ?? end, index = selected - history.dropped;
+  const slider = $('cursor');
+  slider.min = history.dropped; slider.max = end; slider.value = selected; slider.disabled = history.size < 2;
+  $('follow').disabled = cursor === null;
+  const time = history.at(index)?.timeMs ?? 0, points = [];
+  for (let i = index; i >= 0; i--) {
+    const p = history.at(i);
+    if (!p || p.timeMs < time - 12000) break;
+    points.push(p);
+  }
+  points.reverse(); chart(points, time);
+  $('traceCount').textContent = history.size + ' قراءة' + (history.dropped ? ' · حُذفت أقدم ' + history.dropped : '');
+  $('traceTime').textContent = history.size ? 'آخر القراءات حتى ' + (time / 1000).toFixed(2) + ' ث' : 'تظهر القراءات هنا عند بدء الميكروفون';
+  slider.setAttribute('aria-valuetext', (time / 1000).toFixed(2) + ' ثانية');
+  const fragment = document.createDocumentFragment();
+  for (const p of points.slice(-5).reverse()) {
+    const row = document.createElement('tr');
+    const values = [(p.timeMs / 1000).toFixed(2), p.f?.toFixed(2) ?? '—',
+      p.note ?? (p.reason === 'reference' ? 'نوتة مرجعية' : '—'), p.noteCents === null ? '—' : signed(p.noteCents)];
+    for (const value of values) { const td = row.insertCell(); td.dir = 'auto'; td.textContent = value; }
+    fragment.append(row);
+  }
+  $('traceRows').replaceChildren(fragment);
+}
+$('cursor').oninput = () => { cursor = Number($('cursor').value); renderTimeline(); };
+$('follow').onclick = () => { cursor = null; renderTimeline(); };
+const reasons = {
+  tonic: 'حدّد قرار التمرين، ثم اعزف أو غنِّ عبارة تعود إليه.',
+  short: 'في انتظار عبارة تضم درجات متنوّعة.', cadence: 'نحتاج إلى تنوّع في الاتجاه وعودة واضحة إلى القرار.',
+  degrees: 'لم تظهر درجات كافية تميّز الجنس الأساسي.', outside: 'تشمل العبارة درجات خارج النماذج المدعومة.',
+  ambiguous: 'تتقارب نتائج أكثر من نموذج.', confirm: 'بانتظار انتقال آخر يؤيّد النتيجة.'
+};
+function renderAnalysis() {
+  const a = session.phrase.assessment;
+  $('maqam').textContent = a.name ? 'توافق مع ' + a.name : 'غير محسوم';
+  $('confidence').textContent = a.matchScore === null ? 'مؤشر التوافق غير متاح' : 'مؤشر التوافق ' + a.matchScore + ' / 100';
+  $('maqamReason').textContent = a.name ? a.distinctDegrees + ' درجات متوافقة ضمن ' + a.noteEvents + ' نوتات مستقرة. الجنس الأساس في القالب ' + a.ajnas.lower + (a.ajnas.upper ? '، والأعلى ' + a.ajnas.upper : '') + '.' : reasons[a.reason];
+  const edge = session.lastTransition;
+  $('transition').textContent = edge ? edge.from + ' → ' + edge.to + ' (' + signed(edge.cents, 0) + ' ¢) · ' + (edge.timeMs / 1000).toFixed(1) + ' s' : '—';
+  const change = session.lastChange;
+  const label = id => maqamProfiles.find(p => p.id === id)?.name;
+  $('modalChange').textContent = change ? 'من ' + label(change.from) + ' إلى ' + label(change.to) + ' · ' + (change.timeMs / 1000).toFixed(1) + ' ث' : '—';
+  $('min').textContent = session.observed.min === null ? '—' : session.observed.min.toFixed(1) + ' Hz';
+  $('max').textContent = session.observed.max === null ? '—' : session.observed.max.toFixed(1) + ' Hz';
+}
+function showReading(p, message = '') {
+  const feedback = message || (!p ? 'لا توجد طبقة مستقرة قابلة للقياس' :
+    Math.abs(p.cents) <= 10 ? 'قريب من المرجع' : p.cents > 0 ? 'أعلى من المرجع' : 'أخفض من المرجع');
+  const fields = [['note', p?.note ?? '—'], ['hz', p ? p.f.toFixed(2) + ' Hz' : '— Hz'],
+    ['cents', p ? signed(p.cents) + ' ¢' : '—'], ['quality', p ? Math.round(p.quality * 100) + '%' : '—'],
+    ['feedback', feedback]];
+  for (const [id, value] of fields) {
+    const element = $(id);
+    if (element.textContent !== value) element.textContent = value;
+  }
+  const left = (50 + Math.max(-50, Math.min(50, p?.cents ?? 0))).toFixed(1) + '%';
+  const needle = $('needle');
+  if (needle.style.left !== left) needle.style.left = left;
+}
+function updateReference() {
+  const midi = Number($('target').value), hz = noteFrequency(midi, Number($('ref').value));
+  $('refStatus').textContent = tone ? 'تُستبعد نوتة التدريب من القياس أثناء تشغيلها.' : 'نوتة التدريب ' + noteName(midi) + ' · ' + hz.toFixed(2) + ' Hz' + (hz < 54.5 || hz > 1507.5 ? ' · خارج مجال القياس الصوتي.' : '');
+  $('playRef').textContent = tone ? 'إيقاف النوتة' : 'تشغيل النوتة';
+  $('playRef').setAttribute('aria-pressed', String(Boolean(tone)));
+  $('centsLabel').textContent = $('practice').value === 'target' ? 'الانحراف عن نوتة التدريب' : 'الانحراف عن أقرب نوتة';
+}
+function closeContext(context) {
+  if (context && context.state !== 'closed') return context.close().catch(() => {});
+}
+function releaseTone(player) {
+  if (player.finished) return;
+  player.finished = true;
+  if (player.osc) {
+    player.osc.onended = null;
+    try { player.osc.stop(); } catch {}
+    player.osc.disconnect(); player.gain.disconnect();
+  }
+  if (player.owned) closeContext(player.context);
+  if (tone === player) {
+    tone = null;
+    guardUntil = performance.now() + 250 + (analyser && ctx ? analyser.fftSize * 1000 / ctx.sampleRate : 0);
+    updateReference();
+  }
+}
+async function playReference() {
+  if (tone) { releaseTone(tone); return; }
+  if (!audioType) { $('refStatus').textContent = 'تشغيل الصوت غير مدعوم في هذا المتصفح.'; return; }
+  const player = {context: null, owned: !ctx, finished: false};
+  tone = player; updateReference();
+  if (stream) { tracker.interrupt(); session.interrupt(settings().tonic); renderAnalysis(); }
+  try {
+    player.context = ctx || new audioType();
+    await player.context.resume();
+    if (player.finished) return;
+    const audio = player.context, t = audio.currentTime;
+    player.gain = audio.createGain(); player.osc = audio.createOscillator();
+    player.osc.type = 'sine';
+    player.osc.frequency.setValueAtTime(noteFrequency(Number($('target').value), Number($('ref').value)), t);
+    player.gain.gain.setValueAtTime(0, t); player.gain.gain.linearRampToValueAtTime(.12, t + .025);
+    player.gain.gain.setValueAtTime(.12, t + .72); player.gain.gain.linearRampToValueAtTime(0, t + .80);
+    player.osc.connect(player.gain); player.gain.connect(audio.destination);
+    player.osc.onended = () => releaseTone(player);
+    player.osc.start(t); player.osc.stop(t + .81);
+  } catch {
+    if (player.finished) return;
+    releaseTone(player); $('refStatus').textContent = 'تعذّر تشغيل النوتة المرجعية.';
+  }
+}
+$('playRef').onclick = playReference;
+function controls() {
+  $('start').disabled = Boolean(stream) || starting;
+  $('stop').disabled = !stream && !starting;
+  $('demo').disabled = starting || Boolean(stream);
+}
+function stop() {
+  generation++; starting = false;
+  if (tone) releaseTone(tone);
+  clearInterval(timer); timer = null;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  if (source) source.disconnect();
+  const old = ctx; ctx = null; source = null; analyser = null; stream = null;
+  tracker.interrupt();
+  $('micStatus').textContent = 'متوقف'; controls();
+  $('level').textContent = '— dBFS'; showReading(null, 'توقف القياس.'); drawWave(null); renderTimeline(); renderAnalysis();
+  return closeContext(old);
+}
+function errorText(e) {
+  return ({NotAllowedError: 'رُفض إذن الميكروفون. تحقّق من أذونات المتصفح.',
+    NotFoundError: 'لم يتم العثور على ميكروفون.', NotReadableError: 'تعذّر الوصول إلى الميكروفون. قد يكون مشغولًا.',
+    SecurityError: 'حجب المتصفح الميكروفون في هذه الصفحة.'})[e.name] || 'تعذّر بدء الصوت. ' + (e.message || e.name || '');
+}
+function tick(buf, sr) {
+  const began = performance.now(), config = settings();
+  const suspended = ctx.state !== 'running';
+  if (suspended) buf.fill(0); else analyser.getFloatTimeDomainData(buf);
+  const excluded = suspended || Boolean(tone) || began < guardUntil;
+  const dspBegan = performance.now();
+  const pitch = excluded ? null : analyzePitch(buf, sr, pitchDecision);
+  if (!excluded) recent(perf.dsp, performance.now() - dspBegan);
+  const centerTime = began - 500 * buf.length / sr;
+  const {display, range} = tracker.push(pitch, config.stability === 'stable', centerTime, !excluded && pitchDecision.tailRejected);
+  session.record(centerTime, display, range, config, suspended ? 'suspended' : excluded ? 'reference' : pitch && !display ? 'unconfirmed' : null);
+  showReading(session.last, suspended ? 'علّق المتصفح إدخال الصوت.' : excluded ? 'القياس معلّق أثناء نوتة التدريب.' : '');
+  if (perf.frames % 2 === 0) { drawWave(buf); showLevel(buf); }
+  perf.frames++;
+  if (perf.prev !== null) recent(perf.gaps, began - perf.prev);
+  perf.prev = began;
+  if (perf.frames % 5 === 1) { renderTimeline(); renderAnalysis(); }
+  if (perf.frames % 17 === 0) {
+    const p = perfSummary();
+    $('perf').textContent = sr + ' Hz · نافذة ' + p.windowMs.toFixed(1) + ' ms' + (p.dspP95Ms === null ? '' : ' · زمن التحليل P95 ' + p.dspP95Ms.toFixed(1) + ' ms');
+  }
+  recent(perf.work, performance.now() - began);
+}
+async function start() {
+  if (starting || stream) return;
+  $('error').textContent = '';
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || !audioType) {
+    $('error').textContent = 'يتطلب الميكروفون متصفحًا يدعم Web Audio وصفحة آمنة عبر HTTPS أو localhost.'; return;
+  }
+  const token = ++generation;
+  starting = true; controls(); $('micStatus').textContent = 'طلب الإذن…';
+  try {
+    const local = new audioType(); ctx = local;
+    await local.resume();
+    if (token !== generation) return;
+    const acquired = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}});
+    if (token !== generation) { acquired.getTracks().forEach(t => t.stop()); return; }
+    stream = acquired;
+    analyser = local.createAnalyser(); analyser.fftSize = windowSize(local.sampleRate);
+    source = local.createMediaStreamSource(acquired); source.connect(analyser);
+    const buf = new Float32Array(analyser.fftSize);
+    perf = blankPerformance(local.sampleRate, buf.length);
+    tracker.interrupt(); session.begin(performance.now(), settings().tonic);
+    starting = false; controls(); $('micStatus').textContent = 'الميكروفون يعمل';
+    timer = setInterval(() => { if (token === generation) tick(buf, local.sampleRate); }, INTERVAL_MS);
+    acquired.getAudioTracks().forEach(t => t.addEventListener('ended', () => { if (token === generation) stop(); }));
+  } catch (e) {
+    if (token !== generation) return;
+    stop(); $('error').textContent = errorText(e);
+  }
+}
+$('start').onclick = start; $('stop').onclick = stop;
+$('demo').onclick = () => {
+  const sr = 48000, buf = Float32Array.from({length: windowSize(sr)}, (_, i) => .3 * Math.sin(2 * Math.PI * 440 * i / sr));
+  $('error').textContent = ''; $('micStatus').textContent = 'اختبار اصطناعي'; drawWave(buf);
+  showLevel(buf);
+  showReading(describePitch(livePitch(buf, sr, yin), settings()), 'إشارة 440 Hz اصطناعية خارج سجل الجلسة.');
+};
+for (const id of ['ref', 'tuning', 'tonic', 'target', 'stability', 'practice']) {
+  $(id).onchange = () => {
+    if (id === 'tuning') targets();
+    if (tone) releaseTone(tone);
+    updateReference(); tracker.interrupt(); session.interrupt(settings().tonic);
+    showReading(null, 'في انتظار قراءة بالإعدادات الجديدة.'); renderAnalysis();
+  };
+}
+$('clear').onclick = () => {
+  tracker.reset(); session.clear(); session.phrase.reset(settings().tonic); cursor = null;
+  perf = blankPerformance(ctx?.sampleRate ?? null, analyser?.fftSize ?? null);
+  $('perf').textContent = 'يظهر زمن المعالجة عند بدء القياس.'; showReading(null, 'صُفّرت الجلسة.');
+  if (!stream) $('micStatus').textContent = 'متوقف';
+  $('level').textContent = '— dBFS'; drawWave(null); renderTimeline(); renderAnalysis();
+};
+$('save').onclick = () => {
+  const config = settings();
+  const payload = {version: 5, source: 'microphone', scope: 'monophonic live estimates; range/count from confirmed frames; synthetic demo excluded', tonic: config.tonic, observed: session.observed, last: session.last,
+    reference: config.referenceHz, divisions: config.divisions, stability: config.stability, performance: perfSummary(),
+    maqam: session.phrase.assessment, timelineDropped: session.timeline.dropped, timelineCapacity: TIMELINE_CAPACITY,
+    timeBasis: 'milliseconds since session start at estimated window center', timeline: session.timeline.toArray()};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'}));
+  const link = document.createElement('a'); link.href = url; link.download = 'audio-session.json';
+  document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+};
+$('env').textContent = window.isSecureContext && navigator.mediaDevices?.getUserMedia ? 'يمكن طلب إذن الميكروفون من هذا المتصفح.' : 'افتح الصفحة عبر HTTPS أو localhost لاستخدام الميكروفون.';
+window.addEventListener('pagehide', stop);
+window.addEventListener('resize', () => { applyMode(); drawWave(null); renderTimeline(); });
+updateReference(); drawWave(null); renderTimeline(); renderAnalysis();
+</script>
+</body></html>

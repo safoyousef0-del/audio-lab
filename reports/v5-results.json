@@ -1,0 +1,938 @@
+{
+  "date": "2026-11-29",
+  "appCommit": "aa1f9c43083ada98729937a0134e00332c315892",
+  "appSha256": "42b371b0df70c344a09ef151573c1de5b42c535bd964aa01180a47a978f02d70",
+  "baselineTag": "audio-lab-v4.1-baseline",
+  "legacy": {
+    "baseline": {
+      "pitch-regression": {
+        "passed": 138,
+        "total": 138,
+        "detected": 120,
+        "maxError": 2.0830552574203844,
+        "failures": []
+      },
+      "pitch-v4": {
+        "passed": 243,
+        "total": 243,
+        "detected": 225,
+        "maxError": 6.6566629108442585,
+        "failures": []
+      },
+      "pitch-v41": {
+        "extra": 150,
+        "negativeRejected": 54,
+        "adaptive": 108,
+        "trackerChecks": 15
+      }
+    },
+    "after": {
+      "pitch-regression": {
+        "passed": 138,
+        "total": 138,
+        "detected": 120,
+        "maxError": 2.0153382576837875,
+        "failures": []
+      },
+      "pitch-v4": {
+        "passed": 243,
+        "total": 243,
+        "detected": 225,
+        "maxError": 2.0153382576837875,
+        "failures": []
+      },
+      "pitch-v41": {
+        "extra": 150,
+        "negativeRejected": 54,
+        "adaptive": 108,
+        "trackerChecks": 15
+      }
+    }
+  },
+  "passingV5RegressionTests": [
+    "unseen phases and dominant third harmonic resolve to their weak fundamental",
+    "invalid input and near-Nyquist tones stay unvoiced after decimation",
+    "range rejects weak plateaus and transient octave errors in stable and raw modes",
+    "range and initial display reacquire across a dropped callback or silence",
+    "half steps, quarter tones, target cents, octaves and reference share the same tuning",
+    "session snapshots settings, time gaps and missing pitch, clears atomically, bounds memory",
+    "four template phrases require independent notes, cadence and a selected tonic; transpose by quarters",
+    "abstains for sparse, common, out-of-model, ascending-only, detuned and uncertain phrases",
+    "transitions require a held new pitch and cannot cross a rest or interrupted session",
+    "a sustained change of model yields one timestamped event; silence expires the result",
+    "isolated out-of-band partials cannot validate subharmonics; missing fundamentals with two harmonics can",
+    "microphone analysis path preserves a quarter-tone phrase even on a 12-note display",
+    "undersampled harmonic basins can be refined at the preceding sample rate",
+    "a verified weak fundamental can coexist with a dominant fifth partial"
+  ],
+  "comparison": {
+    "baseline": "1d7a34f1bdcc8d112d049e0b28a8867afdc6b212",
+    "node": "v24.22.3",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "platform": "linux",
+    "seed": "0x51da6e3",
+    "stressSeed": "0x653a8fc1",
+    "intervalMs": 85,
+    "synthetic": {
+      "v41": {
+        "total": {
+          "voiced": 240,
+          "detected": 210,
+          "within15": 177,
+          "over100": 33,
+          "medianAbsCents": 1.7179833829319169,
+          "p95AbsCents": 1905.1260995513007,
+          "unvoiced": 28,
+          "falseVoiced": 0
+        },
+        "byKind": {
+          "steady": {
+            "voiced": 40,
+            "detected": 40,
+            "within15": 40,
+            "over100": 0,
+            "medianAbsCents": 0.030202646691210384,
+            "p95AbsCents": 0.13255226701742276,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          },
+          "second": {
+            "voiced": 40,
+            "detected": 40,
+            "within15": 40,
+            "over100": 0,
+            "medianAbsCents": 0.08359482896718909,
+            "p95AbsCents": 0.22658949906218315,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          },
+          "third": {
+            "voiced": 40,
+            "detected": 28,
+            "within15": 0,
+            "over100": 28,
+            "medianAbsCents": 1904.465004647658,
+            "p95AbsCents": 1906.6026590900228,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          },
+          "breathy": {
+            "voiced": 40,
+            "detected": 22,
+            "within15": 17,
+            "over100": 5,
+            "medianAbsCents": 1.7008171493937483,
+            "p95AbsCents": 3369.152492674242,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          },
+          "vibrato": {
+            "voiced": 40,
+            "detected": 40,
+            "within15": 40,
+            "over100": 0,
+            "medianAbsCents": 5.357536219555129,
+            "p95AbsCents": 7.027520797067241,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          },
+          "slide": {
+            "voiced": 40,
+            "detected": 40,
+            "within15": 40,
+            "over100": 0,
+            "medianAbsCents": 2.790138683036291,
+            "p95AbsCents": 3.503312064799311,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          }
+        },
+        "failures": [
+          {
+            "sr": 32000,
+            "expectedHz": 55,
+            "kind": "third",
+            "detectedHz": 165.97463542928918
+          },
+          {
+            "sr": 32000,
+            "expectedHz": 55,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 32000,
+            "expectedHz": 75.56745061019491,
+            "kind": "third",
+            "detectedHz": 227.31177295854147
+          },
+          {
+            "sr": 32000,
+            "expectedHz": 75.56745061019491,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 32000,
+            "expectedHz": 110,
+            "kind": "third",
+            "detectedHz": 330.7378954121158
+          },
+          {
+            "sr": 32000,
+            "expectedHz": 151.1349012203898,
+            "kind": "third",
+            "detectedHz": 454.17685227797807
+          },
+          {
+            "sr": 32000,
+            "expectedHz": 151.1349012203898,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 32000,
+            "expectedHz": 220,
+            "kind": "third",
+            "detectedHz": 660.5977959141707
+          },
+          {
+            "sr": 32000,
+            "expectedHz": 220,
+            "kind": "breathy",
+            "detectedHz": 73.29491552055185
+          },
+          {
+            "sr": 32000,
+            "expectedHz": 320.24370022528126,
+            "kind": "third",
+            "detectedHz": 961.8556700196586
+          },
+          {
+            "sr": 32000,
+            "expectedHz": 440,
+            "kind": "third",
+            "detectedHz": 1322.2417956776437
+          },
+          {
+            "sr": 32000,
+            "expectedHz": 440,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 32000,
+            "expectedHz": 678.5727631794939,
+            "kind": "third",
+            "detectedHz": null
+          },
+          {
+            "sr": 32000,
+            "expectedHz": 987.7666025122483,
+            "kind": "third",
+            "detectedHz": null
+          },
+          {
+            "sr": 32000,
+            "expectedHz": 1357.1455263589878,
+            "kind": "third",
+            "detectedHz": null
+          },
+          {
+            "sr": 32000,
+            "expectedHz": 1357.1455263589878,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 55,
+            "kind": "third",
+            "detectedHz": 165.19972222665075
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 75.56745061019491,
+            "kind": "third",
+            "detectedHz": 227.18749050394035
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 75.56745061019491,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 110,
+            "kind": "third",
+            "detectedHz": 330.4808066963979
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 110,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 151.1349012203898,
+            "kind": "third",
+            "detectedHz": 454.1235940840176
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 151.1349012203898,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 220,
+            "kind": "third",
+            "detectedHz": 660.7339840093703
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 320.24370022528126,
+            "kind": "third",
+            "detectedHz": 961.5763149789257
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 320.24370022528126,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 440,
+            "kind": "third",
+            "detectedHz": 1321.4945713558097
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 440,
+            "kind": "breathy",
+            "detectedHz": 87.98360015046259
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 678.5727631794939,
+            "kind": "third",
+            "detectedHz": null
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 987.7666025122483,
+            "kind": "third",
+            "detectedHz": null
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 987.7666025122483,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 1357.1455263589878,
+            "kind": "third",
+            "detectedHz": null
+          },
+          {
+            "sr": 44100,
+            "expectedHz": 1357.1455263589878,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 55,
+            "kind": "third",
+            "detectedHz": 165.08299893744254
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 55,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 75.56745061019491,
+            "kind": "third",
+            "detectedHz": 226.72628591835417
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 75.56745061019491,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 110,
+            "kind": "third",
+            "detectedHz": 330.81212955918176
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 110,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 151.1349012203898,
+            "kind": "third",
+            "detectedHz": 453.75441503526235
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 151.1349012203898,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 220,
+            "kind": "third",
+            "detectedHz": 661.0301448520437
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 220,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 320.24370022528126,
+            "kind": "third",
+            "detectedHz": 962.2368151900372
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 320.24370022528126,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 440,
+            "kind": "third",
+            "detectedHz": 1321.5049978804548
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 440,
+            "kind": "breathy",
+            "detectedHz": 88.0052292637901
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 678.5727631794939,
+            "kind": "third",
+            "detectedHz": null
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 678.5727631794939,
+            "kind": "breathy",
+            "detectedHz": 96.92068097871399
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 987.7666025122483,
+            "kind": "third",
+            "detectedHz": null
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 987.7666025122483,
+            "kind": "breathy",
+            "detectedHz": null
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 1357.1455263589878,
+            "kind": "third",
+            "detectedHz": null
+          },
+          {
+            "sr": 48000,
+            "expectedHz": 1357.1455263589878,
+            "kind": "breathy",
+            "detectedHz": 104.38092147249213
+          },
+          {
+            "sr": 96000,
+            "expectedHz": 55,
+            "kind": "third",
+            "detectedHz": 164.78934353931646
+          },
+          {
+            "sr": 96000,
+            "expectedHz": 75.56745061019491,
+            "kind": "third",
+            "detectedHz": 227.13266940133624
+          },
+          {
+            "sr": 96000,
+            "expectedHz": 110,
+            "kind": "third",
+            "detectedHz": 330.5508802235938
+          },
+          {
+            "sr": 96000,
+            "expectedHz": 151.1349012203898,
+            "kind": "third",
+            "detectedHz": 453.65798892000413
+          },
+          {
+            "sr": 96000,
+            "expectedHz": 220,
+            "kind": "third",
+            "detectedHz": 660.9575851271773
+          },
+          {
+            "sr": 96000,
+            "expectedHz": 320.24370022528126,
+            "kind": "third",
+            "detectedHz": 962.4924829906746
+          },
+          {
+            "sr": 96000,
+            "expectedHz": 440,
+            "kind": "third",
+            "detectedHz": 1321.4035426994665
+          },
+          {
+            "sr": 96000,
+            "expectedHz": 678.5727631794939,
+            "kind": "third",
+            "detectedHz": null
+          },
+          {
+            "sr": 96000,
+            "expectedHz": 987.7666025122483,
+            "kind": "third",
+            "detectedHz": null
+          },
+          {
+            "sr": 96000,
+            "expectedHz": 1357.1455263589878,
+            "kind": "third",
+            "detectedHz": null
+          }
+        ],
+        "response": {
+          "initialDisplayMs": 170,
+          "changedDisplayMs": 85
+        },
+        "stress": {
+          "partial2": {
+            "voiced": 70,
+            "detected": 69,
+            "within15": 69,
+            "over100": 0,
+            "medianAbsCents": 0.10541925211266182,
+            "p95AbsCents": 0.527265835561895,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          },
+          "partial3": {
+            "voiced": 70,
+            "detected": 52,
+            "within15": 9,
+            "over100": 43,
+            "medianAbsCents": 1905.6744337111345,
+            "p95AbsCents": 1911.1069884762635,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          },
+          "partial5": {
+            "voiced": 70,
+            "detected": 32,
+            "within15": 2,
+            "over100": 30,
+            "medianAbsCents": 2789.3138751477377,
+            "p95AbsCents": 2792.529736115165,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          }
+        },
+        "changes": {
+          "330": [
+            {
+              "offsetMs": 0,
+              "delayMs": 85
+            },
+            {
+              "offsetMs": 20,
+              "delayMs": 150
+            },
+            {
+              "offsetMs": 40,
+              "delayMs": 130
+            },
+            {
+              "offsetMs": 60,
+              "delayMs": 110
+            }
+          ],
+          "440": [
+            {
+              "offsetMs": 0,
+              "delayMs": 170
+            },
+            {
+              "offsetMs": 20,
+              "delayMs": 235
+            },
+            {
+              "offsetMs": 40,
+              "delayMs": 215
+            },
+            {
+              "offsetMs": 60,
+              "delayMs": 195
+            }
+          ]
+        },
+        "heldNote": {
+          "frames": 100,
+          "displayed": 99,
+          "adjacentPairs": 98,
+          "p95AdjacentChangeCents": 1.9546478060188959
+        },
+        "controlledRange": {
+          "trueMin": 196,
+          "trueMax": 330,
+          "observedMin": 82,
+          "observedMax": 440
+        },
+        "highToneSweep": {
+          "total": 1252,
+          "falseVoiced": 1
+        }
+      },
+      "v5": {
+        "total": {
+          "voiced": 240,
+          "detected": 240,
+          "within15": 240,
+          "over100": 0,
+          "medianAbsCents": 0.11427055159835814,
+          "p95AbsCents": 1.856922794170107,
+          "unvoiced": 28,
+          "falseVoiced": 0
+        },
+        "byKind": {
+          "steady": {
+            "voiced": 40,
+            "detected": 40,
+            "within15": 40,
+            "over100": 0,
+            "medianAbsCents": 0.0047985231526538235,
+            "p95AbsCents": 0.227795638979454,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          },
+          "second": {
+            "voiced": 40,
+            "detected": 40,
+            "within15": 40,
+            "over100": 0,
+            "medianAbsCents": 0.06771617844127681,
+            "p95AbsCents": 0.8902256600043909,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          },
+          "third": {
+            "voiced": 40,
+            "detected": 40,
+            "within15": 40,
+            "over100": 0,
+            "medianAbsCents": 0.060499208655195154,
+            "p95AbsCents": 1.8670997468695565,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          },
+          "breathy": {
+            "voiced": 40,
+            "detected": 40,
+            "within15": 40,
+            "over100": 0,
+            "medianAbsCents": 0.7881452041165972,
+            "p95AbsCents": 2.7479683294525303,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          },
+          "vibrato": {
+            "voiced": 40,
+            "detected": 40,
+            "within15": 40,
+            "over100": 0,
+            "medianAbsCents": 0.18815340154786026,
+            "p95AbsCents": 0.5582057934697466,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          },
+          "slide": {
+            "voiced": 40,
+            "detected": 40,
+            "within15": 40,
+            "over100": 0,
+            "medianAbsCents": 0.06710469327287456,
+            "p95AbsCents": 0.4281444823571255,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          }
+        },
+        "failures": [],
+        "response": {
+          "initialDisplayMs": 170,
+          "changedDisplayMs": 85
+        },
+        "stress": {
+          "partial2": {
+            "voiced": 70,
+            "detected": 70,
+            "within15": 70,
+            "over100": 0,
+            "medianAbsCents": 0.13931881297135965,
+            "p95AbsCents": 0.556621944344251,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          },
+          "partial3": {
+            "voiced": 70,
+            "detected": 69,
+            "within15": 69,
+            "over100": 0,
+            "medianAbsCents": 0.13556104759301285,
+            "p95AbsCents": 1.3521654759996362,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          },
+          "partial5": {
+            "voiced": 70,
+            "detected": 69,
+            "within15": 68,
+            "over100": 1,
+            "medianAbsCents": 0.23263003150005218,
+            "p95AbsCents": 1.1305323842231982,
+            "unvoiced": 0,
+            "falseVoiced": 0
+          }
+        },
+        "changes": {
+          "330": [
+            {
+              "offsetMs": 0,
+              "delayMs": 85
+            },
+            {
+              "offsetMs": 20,
+              "delayMs": 150
+            },
+            {
+              "offsetMs": 40,
+              "delayMs": 130
+            },
+            {
+              "offsetMs": 60,
+              "delayMs": 110
+            }
+          ],
+          "440": [
+            {
+              "offsetMs": 0,
+              "delayMs": 170
+            },
+            {
+              "offsetMs": 20,
+              "delayMs": 235
+            },
+            {
+              "offsetMs": 40,
+              "delayMs": 215
+            },
+            {
+              "offsetMs": 60,
+              "delayMs": 195
+            }
+          ]
+        },
+        "heldNote": {
+          "frames": 100,
+          "displayed": 99,
+          "adjacentPairs": 98,
+          "p95AdjacentChangeCents": 1.3130100140997032
+        },
+        "controlledRange": {
+          "trueMin": 196,
+          "trueMax": 330,
+          "observedMin": 196,
+          "observedMax": 330
+        },
+        "highToneSweep": {
+          "total": 1252,
+          "falseVoiced": 0
+        }
+      }
+    },
+    "timing": {
+      "v41": {
+        "calls": 1340,
+        "medianMs": 0.700890999999956,
+        "p95Ms": 3.4579780000003666,
+        "over85ms": 0
+      },
+      "v5": {
+        "calls": 1340,
+        "medianMs": 0.27121100000022125,
+        "p95Ms": 0.9529680000005101,
+        "over85ms": 0
+      }
+    },
+    "real": {
+      "v41": {
+        "piano": {
+          "keys": [
+            "A2",
+            "C3",
+            "A3",
+            "C4",
+            "A4",
+            "C5",
+            "A5"
+          ],
+          "windows": 140,
+          "detected": 137,
+          "within50OfNominal": 137
+        },
+        "vocals": {
+          "raw": {
+            "voiced": 252,
+            "unvoiced": 138,
+            "falseVoiced": 6,
+            "detectedVoiced": 229,
+            "within15": 192,
+            "within50": 220,
+            "medianAbsCents": 5.479708737943167,
+            "p95AbsCents": 39.87812934550304
+          },
+          "displayed": {
+            "voiced": 252,
+            "unvoiced": 138,
+            "falseVoiced": 6,
+            "detectedVoiced": 175,
+            "within15": 147,
+            "within50": 170,
+            "medianAbsCents": 5.359368310062855,
+            "p95AbsCents": 39.31201228395961
+          }
+        }
+      },
+      "v5": {
+        "piano": {
+          "keys": [
+            "A2",
+            "C3",
+            "A3",
+            "C4",
+            "A4",
+            "C5",
+            "A5"
+          ],
+          "windows": 140,
+          "detected": 137,
+          "within50OfNominal": 137
+        },
+        "vocals": {
+          "raw": {
+            "voiced": 252,
+            "unvoiced": 138,
+            "falseVoiced": 1,
+            "detectedVoiced": 233,
+            "within15": 204,
+            "within50": 226,
+            "medianAbsCents": 4.424687024972112,
+            "p95AbsCents": 34.405149841409994
+          },
+          "displayed": {
+            "voiced": 252,
+            "unvoiced": 138,
+            "falseVoiced": 1,
+            "detectedVoiced": 177,
+            "within15": 155,
+            "within50": 173,
+            "medianAbsCents": 4.6747108255162875,
+            "p95AbsCents": 34.405149841409994
+          }
+        }
+      }
+    }
+  },
+  "browser": {
+    "chromium": "156.0.8078.79",
+    "viewportsPx": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "desktop": {
+      "referenceHzMeasured": 444.7452229299363,
+      "maskedFrames": 14,
+      "capturedFrames": 25
+    },
+    "mobileEmulation": {
+      "referenceHzMeasured": 444.7452229299363,
+      "maskedFrames": 14,
+      "capturedFrames": 25
+    },
+    "lifecycle": "passed",
+    "browserTiming": {
+      "v41": {
+        "work": {
+          "n": 90,
+          "medianMs": 1.4000000022351742,
+          "p95Ms": 2.899999998509884
+        },
+        "interval": {
+          "n": 88,
+          "medianMs": 85.0,
+          "p95Ms": 85.10000000149012
+        }
+      },
+      "v5": {
+        "work": {
+          "n": 90,
+          "medianMs": 1.6000000014901161,
+          "p95Ms": 3.5
+        },
+        "interval": {
+          "n": 88,
+          "medianMs": 85.0,
+          "p95Ms": 85.20000000298023
+        }
+      }
+    },
+    "uncaughtPageErrors": []
+  },
+  "realFixtureSha256": {
+    "A2.mp3": "20601d890f44a3c22499c7b61f52e571795df1fe5a01fac553dded7b6379e1d4",
+    "A3.mp3": "8e108fe228e34e32f6b4e61efff732eec53058a9e6f05a8d8e719598b132c4f9",
+    "A4.mp3": "a62df24a2c84cea8d18c1fa8aca7c18c877ba2b76a00a591256fa74d3ce54ac3",
+    "A5.mp3": "9e5cee1fe9cf68b7193623d46a27c8956e572c1ff234ca0e11599b556050dec6",
+    "C3.mp3": "bb70dd921d81b3dda561c19b5c029292ae5a6fba1947e364bf274218ce19a9d1",
+    "C4.mp3": "689eaa4c2fd7f29a2cc0e386eec462156d523a87d701269e5e2458e66056f4f6",
+    "C5.mp3": "2f5b0f7422063010fb379e684bfdf2daa3911dcd2251413d79fa2a53029fdc30",
+    "vocadito_1.wav": "b509768315efad8120183b48e01d6090f1649d5bcc691241940dc7a100274ab8",
+    "vocadito_1_f0.csv": "dd10beba57b94d37b1d3263f5deca3b780adc7ec90f1d43bb00099b02c2878e5"
+  }
+}
