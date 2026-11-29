@@ -53,6 +53,29 @@ for (const sr of [32000, 44100, 48000, 96000]) {
   }
 }
 
+// Broader stress set with unseen frequencies, phases, envelopes, and a dominant fifth partial.
+const stress = [];
+let stressSeed = 0x653a8fc1;
+function unit() {
+  stressSeed = (Math.imul(1664525, stressSeed) + 1013904223) >>> 0;
+  return stressSeed / 2 ** 32;
+}
+for (const sr of [22050, 32000, 44100, 48000, 88200, 96000, 192000]) {
+  const n = before.windowSize(sr);
+  for (const harmonic of [2, 3, 5]) {
+    for (let k = 0; k < 10; k++) {
+      const f = 57 * (1450 / 57) ** unit(), phase = unit() * 2 * Math.PI, overtonePhase = unit() * 2 * Math.PI;
+      const fundamental = .035 + .055 * unit(), noiseAmp = .015 + .025 * unit();
+      const buf = Float32Array.from({length: n}, (_, i) => {
+        const x = 2 * Math.PI * f * i / sr + phase;
+        return (.45 + .55 * i / n) * (fundamental * Math.sin(x) + .25 * Math.sin(harmonic * x + overtonePhase))
+          + noiseAmp * (2 * unit() - 1);
+      });
+      stress.push({kind: 'partial' + harmonic, sr, f, buf});
+    }
+  }
+}
+
 function estimate(engine, c) { return engine.livePitch(c.buf, c.sr, engine.yin); }
 function score(engine, cases) {
   const errors = [];
@@ -67,11 +90,11 @@ function score(engine, cases) {
     over100: errors.filter(e => e > 100).length, medianAbsCents: quantile(errors, .5),
     p95AbsCents: quantile(errors, .95), unvoiced: cases.length - voiced, falseVoiced};
 }
-function stepResponse(engine) {
+function stepResponse(engine, offsetMs = 0, to = 330) {
   const sr = 48000, hop = Math.round(.085 * sr), size = engine.windowSize(sr);
-  const change = 6 * hop;
+  const change = 6 * hop + Math.round(offsetMs * sr / 1000);
   const buffer = Float32Array.from({length: 12 * hop}, (_, i) =>
-    .2 * Math.sin(2 * Math.PI * (i < change ? 220 * i : 220 * change + 330 * (i - change)) / sr));
+    .2 * Math.sin(2 * Math.PI * (i < change ? 220 * i : 220 * change + to * (i - change)) / sr));
   const tracker = engine.createTracker();
   let first220 = null, first330 = null;
   for (let end = hop; end <= buffer.length; end += hop) {
@@ -81,9 +104,55 @@ function stepResponse(engine) {
     const p = tracker.push(estimate(engine, {sr, buf: frame}), true, end * 1000 / sr).display;
     if (!p) continue;
     if (first220 === null && end <= change && Math.abs(cents(p.f, 220)) < 15) first220 = end * 1000 / sr;
-    if (first330 === null && end > change && Math.abs(cents(p.f, 330)) < 15) first330 = (end - change) * 1000 / sr;
+    if (first330 === null && end > change && Math.abs(cents(p.f, to)) < 15) first330 = (end - change) * 1000 / sr;
   }
   return {initialDisplayMs: first220, changedDisplayMs: first330};
+}
+function heldNote(engine) {
+  // One continuous noisy note; local PRNG makes its waveform identical in each invocation.
+  let state = 70481;
+  const sr = 48000, size = engine.windowSize(sr), hop = 4080;
+  const audio = Float32Array.from({length: 100 * hop + size}, (_, i) => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return .18 * Math.sin(2 * Math.PI * 220 * i / sr) + .072 * (state / 2 ** 31 - 1);
+  });
+  const tracker = engine.createTracker(), shifts = [];
+  let last = null, displayed = 0;
+  for (let i = 0; i < 100; i++) {
+    const start = i * hop;
+    const raw = estimate(engine, {buf: audio.subarray(start, start + size), sr});
+    const now = tracker.push(raw, true, i * 85).display;
+    if (now && last) shifts.push(Math.abs(cents(now.f, last.f)));
+    if (now) displayed++;
+    last = now;
+  }
+  return {frames: 100, displayed, adjacentPairs: shifts.length, p95AdjacentChangeCents: quantile(shifts, .95)};
+}
+function controlledRange(engine) {
+  const tracker = engine.createTracker();
+  const script = [[220, .98, 8], [82, .88, 8], [220, .98, 8], [440, .98, 3],
+    [220, .98, 8], [196, .98, 8], [330, .98, 8]];
+  const values = [];
+  let t = 0;
+  for (const [f, quality, count] of script) {
+    for (let i = 0; i < count; i++) {
+      const reading = tracker.push({f, quality}, true, t);
+      if (reading.range !== null) values.push(reading.range);
+      t += 85;
+    }
+  }
+  return {trueMin: 196, trueMax: 330, observedMin: Math.min(...values), observedMax: Math.max(...values)};
+}
+function highToneSweep(engine) {
+  let total = 0, falseVoiced = 0;
+  for (const sr of [32000, 44100, 48000, 96000]) {
+    for (let f = 1575; f < sr / 2; f += 83) {
+      const buf = Float32Array.from({length: engine.windowSize(sr)}, (_, i) => .32 * Math.sin(2 * Math.PI * f * i / sr));
+      total++;
+      if (estimate(engine, {sr, buf})) falseVoiced++;
+    }
+  }
+  return {total, falseVoiced};
 }
 function timing() {
   const samples = Object.fromEntries(Object.keys(engines).map(key => [key, []]));
@@ -102,11 +171,20 @@ function timing() {
   return Object.fromEntries(Object.entries(samples).map(([k, v]) =>
     [k, {calls: v.length, medianMs: quantile(v, .5), p95Ms: quantile(v, .95), over85ms: v.filter(t => t > 85).length}]));
 }
-const result = {baseline, node: process.version, cpu: os.cpus()[0].model, platform: process.platform, seed: '0x51da6e3', intervalMs: 85, synthetic: {}};
+const result = {baseline, node: process.version, cpu: os.cpus()[0].model, platform: process.platform, seed: '0x51da6e3', stressSeed: '0x653a8fc1', intervalMs: 85, synthetic: {}};
 for (const [key, engine] of Object.entries(engines)) {
   const byKind = {};
   for (const kind of new Set(fixtures.filter(c => c.f !== null).map(c => c.kind))) byKind[kind] = score(engine, fixtures.filter(c => c.kind === kind));
-  result.synthetic[key] = {total: score(engine, fixtures), byKind, response: stepResponse(engine)};
+  const failures = [];
+  for (const c of fixtures.filter(row => row.f !== null)) {
+    const p = estimate(engine, c);
+    if (!p || Math.abs(cents(p.f, c.f)) > 15) failures.push({sr: c.sr, expectedHz: c.f, kind: c.kind, detectedHz: p?.f ?? null});
+  }
+  const changes = {};
+  for (const to of [330, 440]) changes[to] = [0, 20, 40, 60].map(offsetMs => ({offsetMs, delayMs: stepResponse(engine, offsetMs, to).changedDisplayMs}));
+  result.synthetic[key] = {total: score(engine, fixtures), byKind, failures, response: stepResponse(engine),
+    stress: Object.fromEntries(['partial2', 'partial3', 'partial5'].map(kind => [kind, score(engine, stress.filter(c => c.kind === kind))])),
+    changes, heldNote: heldNote(engine), controlledRange: controlledRange(engine), highToneSweep: highToneSweep(engine)};
 }
 result.timing = timing();
 const realDir = process.argv.indexOf('--real');
