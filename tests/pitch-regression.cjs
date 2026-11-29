@@ -1,7 +1,7 @@
 // Run: node tests/pitch-regression.cjs
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'../audio_lab.html'),'utf8');
-const start=html.indexOf('function yin('),end=html.indexOf('const names=',start);
+const start=html.indexOf('function yin('),end=html.indexOf('function createTracker(',start);
 if(start<0||end<0)throw new Error('Pitch engine not found');
 const ctx=vm.createContext({});vm.runInContext(html.slice(start,end)+'\nthis.pitch=yin;',ctx);
 function baseline(buf,sr){let n=buf.length,lo=Math.max(2,Math.floor(sr/1500)),hi=Math.min(Math.floor(sr/55),Math.floor(n/2)-1),len=n-hi;let mean=0;for(let x of buf)mean+=x;mean/=n;let e=0;for(let x of buf)e+=(x-mean)**2;let rms=Math.sqrt(e/n);if(rms<.002||hi<=lo)return null;let d=new Float64Array(hi+1),sum=0;for(let t=1;t<=hi;t++){let v=0;for(let i=0;i<len;i++){let x=buf[i]-buf[i+t];v+=x*x}sum+=v;d[t]=sum?v*t/sum:1}let t=lo;while(t<hi&&d[t]>=.15)t++;if(t===hi)return null;while(t<hi&&d[t+1]<d[t])t++;let a=d[t-1],b=d[t],c=d[t+1],den=a-2*b+c;let delta=t<hi&&Number.isFinite(den)&&Math.abs(den)>1e-12?Math.max(-.5,Math.min(.5,.5*(a-c)/den)):0;let f=sr/(t+delta);return Number.isFinite(f)&&f>=55&&f<=1500?{f,quality:1-d[t],rms}:null}
