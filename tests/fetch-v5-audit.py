@@ -97,7 +97,7 @@ def fetch_nahawand(destination):
 
 def main():
     cli = argparse.ArgumentParser()
-    cli.add_argument("dataset", choices=["mir1k", "mir1k-confirmation", "cairo", "nahawand"])
+    cli.add_argument("dataset", choices=["mir1k", "mir1k-confirmation", "mir1k-beta", "cairo", "nahawand"])
     cli.add_argument("directory", type=Path)
     args = cli.parse_args()
     args.directory.mkdir(parents=True, exist_ok=True)
@@ -106,7 +106,7 @@ def main():
     elif args.dataset == "nahawand":
         fetch_nahawand(args.directory)
     else:
-        fetch_mir(args.directory, "confirmationFiles" if args.dataset.endswith("confirmation") else "mirFiles")
+        fetch_mir(args.directory, {"mir1k": "mirFiles", "mir1k-confirmation": "confirmationFiles", "mir1k-beta": "betaFiles"}[args.dataset])
 
 
 if __name__ == "__main__":

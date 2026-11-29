@@ -1,10 +1,10 @@
-// node tests/final-v5.cjs --development | --holdout | --confirmation [--mir1k DIRECTORY]
+// node tests/final-v5.cjs --development | --holdout | --confirmation | --beta [--mir1k DIRECTORY]
 const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const {performance} = require('node:perf_hooks');
-const previous = 'f95491a';
+const previous = process.env.AUDIO_LAB_BASELINE || 'f95491a';
 const root = path.resolve(__dirname, '..');
 
 function loadEngine(html) {
@@ -143,6 +143,10 @@ const confirmationFiles = ['Ani_2_05', 'Kenshin_1_04', 'abjones_5_05', 'amy_6_08
   'ariel_4_04', 'bobon_2_08', 'bug_2_03', 'davidson_5_04', 'fdps_2_02', 'geniusturtle_2_07',
   'heycat_4_02', 'jmzen_4_04', 'khair_5_01', 'leon_3_02', 'stool_2_01', 'tammy_1_04', 'titon_1_02',
   'yifen_1_03'];
+const betaFiles = ['Ani_3_03', 'Kenshin_5_06', 'abjones_4_01', 'amy_3_07', 'annar_5_07',
+  'ariel_2_05', 'bobon_3_02', 'bug_5_03', 'davidson_3_11', 'fdps_4_02', 'geniusturtle_7_04',
+  'heycat_3_05', 'jmzen_2_12', 'khair_2_06', 'leon_2_10', 'stool_4_01', 'tammy_1_05', 'titon_2_09',
+  'yifen_3_01'];
 function realStats(engine, dir, files) {
   const totals = {voiced: 0, unvoiced: 0, rawWithin15: 0, rawWithin50: 0, rawFalseVoiced: 0,
     shownWithin15: 0, shownWithin50: 0, shownFalseVoiced: 0};
@@ -186,7 +190,8 @@ function main() {
   const groups = {
     '--development': {fifth: 0x237a1f80, notes: 0xb7e59f81},
     '--holdout': {fifth: 0x89bd6813, notes: 0x4eeacf63},
-    '--confirmation': {fifth: 0x69e5cda1, notes: 0xca38e6fd}
+    '--confirmation': {fifth: 0x69e5cda1, notes: 0xca38e6fd},
+    '--beta': {fifth: 0x27fc9e31, notes: 0xe184b506}
   };
   const groupsRequested = Object.keys(groups).filter(group => process.argv.includes(group));
   assert.equal(groupsRequested.length, 1, 'Select one dataset before running.');
@@ -199,10 +204,10 @@ function main() {
   for (const [key, engine] of Object.entries({old, next})) {
     const resultForVersion = {hopMs: engine.hop, fifth: pitchStats(engine, cases), shortNotes: shortStats(engine, timeline),
       stressTiming: timedPitch(engine, cases)};
-    if (independent && folder >= 0) resultForVersion.mir1k = realStats(engine, process.argv[folder + 1], dataset === '--confirmation' ? confirmationFiles : mirFiles);
+    if (independent && folder >= 0) resultForVersion.mir1k = realStats(engine, process.argv[folder + 1], dataset === '--beta' ? betaFiles : dataset === '--confirmation' ? confirmationFiles : mirFiles);
     result.versions[key] = resultForVersion;
   }
   console.log(JSON.stringify(result, null, 2));
 }
-module.exports = {loadEngine, observations, mirFiles, confirmationFiles, old, next};
+module.exports = {loadEngine, observations, mirFiles, confirmationFiles, betaFiles, old, next};
 if (require.main === module) main();
