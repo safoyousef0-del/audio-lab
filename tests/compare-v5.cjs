@@ -16,7 +16,7 @@ function loadEngine(html) {
 const before = loadEngine(execFileSync('git', ['show', baseline + ':audio_lab.html'], {cwd: root, encoding: 'utf8'}));
 const engines = {v41: before};
 if (process.argv.includes('--previous-v5')) {
-  const previousV5 = 'f95491a';
+  const previousV5 = process.env.AUDIO_LAB_COMPATIBILITY_BASELINE || 'f95491a';
   engines.v5previous = loadEngine(execFileSync('git', ['show', previousV5 + ':audio_lab.html'], {cwd: root, encoding: 'utf8'}));
 }
 if (!process.argv.includes('--baseline-only')) engines.v5 = loadEngine(fs.readFileSync(path.join(root, 'audio_lab.html'), 'utf8'));
