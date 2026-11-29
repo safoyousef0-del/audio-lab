@@ -5,7 +5,7 @@ mode=${1:-self}
 if (( $# )); then shift; fi
 case "$mode" in
   self)
-    exec node --test tests/pitch-regression.cjs tests/pitch-v4.cjs tests/pitch-v41.cjs tests/pitch-v5.cjs "$@"
+    exec node --test "$@" tests/pitch-regression.cjs tests/pitch-v4.cjs tests/pitch-v41.cjs tests/pitch-v5.cjs
     ;;
   browser)
     exec python3 tests/browser-v5.py "$@"
