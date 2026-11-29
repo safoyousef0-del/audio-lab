@@ -22,9 +22,9 @@ def get(url):
                                     "--max-filesize", "16000000", url])
 
 
-def fetch_mir(destination):
+def fetch_mir(destination, variable):
     script = (ROOT / "tests" / "final-v5.cjs").read_text()
-    ids = re.findall(r"'(\w+_\d+_\d+)'", script.split("const mirFiles = [", 1)[1].split("];", 1)[0])
+    ids = re.findall(r"'(\w+_\d+_\d+)'", script.split("const " + variable + " = [", 1)[1].split("];", 1)[0])
 
     def pair(name):
         for folder, extension in [("Wavfile", ".wav"), ("PitchLabel", ".pv")]:
@@ -78,11 +78,14 @@ def fetch_cairo(destination):
 
 def main():
     cli = argparse.ArgumentParser()
-    cli.add_argument("dataset", choices=["mir1k", "cairo"])
+    cli.add_argument("dataset", choices=["mir1k", "mir1k-confirmation", "cairo"])
     cli.add_argument("directory", type=Path)
     args = cli.parse_args()
     args.directory.mkdir(parents=True, exist_ok=True)
-    (fetch_mir if args.dataset == "mir1k" else fetch_cairo)(args.directory)
+    if args.dataset == "cairo":
+        fetch_cairo(args.directory)
+    else:
+        fetch_mir(args.directory, "confirmationFiles" if args.dataset.endswith("confirmation") else "mirFiles")
 
 
 if __name__ == "__main__":

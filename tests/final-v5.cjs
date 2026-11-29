@@ -1,4 +1,4 @@
-// node tests/final-v5.cjs --development | --holdout [--mir1k DIRECTORY]
+// node tests/final-v5.cjs --development | --holdout | --confirmation [--mir1k DIRECTORY]
 const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const fs = require('node:fs');
@@ -139,11 +139,15 @@ const mirFiles = ['Ani_1_01', 'Kenshin_1_01', 'abjones_1_01', 'amy_10_01', 'anna
   'ariel_1_01', 'bobon_1_01', 'bug_1_07', 'davidson_1_01', 'fdps_1_01', 'geniusturtle_1_01',
   'heycat_1_01', 'jmzen_1_01', 'khair_1_01', 'leon_1_01', 'stool_1_01', 'tammy_1_01', 'titon_1_01',
   'yifen_1_01'];
-function realStats(engine, dir) {
+const confirmationFiles = ['Ani_2_05', 'Kenshin_1_04', 'abjones_5_05', 'amy_6_08', 'annar_2_07',
+  'ariel_4_04', 'bobon_2_08', 'bug_2_03', 'davidson_5_04', 'fdps_2_02', 'geniusturtle_2_07',
+  'heycat_4_02', 'jmzen_4_04', 'khair_5_01', 'leon_3_02', 'stool_2_01', 'tammy_1_04', 'titon_1_02',
+  'yifen_1_03'];
+function realStats(engine, dir, files) {
   const totals = {voiced: 0, unvoiced: 0, rawWithin15: 0, rawWithin50: 0, rawFalseVoiced: 0,
     shownWithin15: 0, shownWithin50: 0, shownFalseVoiced: 0};
   const tracks = {};
-  for (const stem of mirFiles) {
+  for (const stem of files) {
     const sr = 44100;
     const bytes = execFileSync('ffmpeg', ['-v', 'error', '-i', path.join(dir, stem + '.wav'), '-af', 'pan=mono|c0=c1',
       '-ar', String(sr), '-f', 'f32le', 'pipe:1'], {maxBuffer: 32 * 1024 * 1024});
@@ -179,20 +183,26 @@ function realStats(engine, dir) {
 }
 
 function main() {
-  const independent = process.argv.includes('--holdout');
-  assert.ok(independent !== process.argv.includes('--development'), 'Select one dataset before running.');
-  const seeds = independent ? {fifth: 0x89bd6813, notes: 0x4eeacf63} : {fifth: 0x237a1f80, notes: 0xb7e59f81};
+  const groups = {
+    '--development': {fifth: 0x237a1f80, notes: 0xb7e59f81},
+    '--holdout': {fifth: 0x89bd6813, notes: 0x4eeacf63},
+    '--confirmation': {fifth: 0x69e5cda1, notes: 0xca38e6fd}
+  };
+  const groupsRequested = Object.keys(groups).filter(group => process.argv.includes(group));
+  assert.equal(groupsRequested.length, 1, 'Select one dataset before running.');
+  const dataset = groupsRequested[0], seeds = groups[dataset];
+  const independent = dataset !== '--development';
   const cases = fifthCases(seeds.fifth, independent);
   const timeline = shortCases(seeds.notes, independent);
   const folder = process.argv.indexOf('--mir1k');
-  const result = {previous, dataset: independent ? 'holdout' : 'development', seeds, versions: {}};
+  const result = {previous, dataset: dataset.slice(2), seeds, versions: {}};
   for (const [key, engine] of Object.entries({old, next})) {
     const resultForVersion = {hopMs: engine.hop, fifth: pitchStats(engine, cases), shortNotes: shortStats(engine, timeline),
       stressTiming: timedPitch(engine, cases)};
-    if (independent && folder >= 0) resultForVersion.mir1k = realStats(engine, process.argv[folder + 1]);
+    if (independent && folder >= 0) resultForVersion.mir1k = realStats(engine, process.argv[folder + 1], dataset === '--confirmation' ? confirmationFiles : mirFiles);
     result.versions[key] = resultForVersion;
   }
   console.log(JSON.stringify(result, null, 2));
 }
-module.exports = {loadEngine, observations, mirFiles, old, next};
+module.exports = {loadEngine, observations, mirFiles, confirmationFiles, old, next};
 if (require.main === module) main();
