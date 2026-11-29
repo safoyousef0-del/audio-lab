@@ -76,14 +76,35 @@ def fetch_cairo(destination):
         ensure_ascii=False, indent=2) + "\n")
 
 
+def fetch_nahawand(destination):
+    import numpy as np
+    audio = ("https://raw.githubusercontent.com/FatimaALzahrani/"
+             "Quranic-Maqam-Classification-using-Deep-Learning/886ef7439d9e5030bcd8646129a143eec9c0364d/uploads/")
+    pitch = ("https://raw.githubusercontent.com/josephbakarji/maqamnet/"
+             "a6554e4f4cfa0ed741fffddfb6b7ccdc291ba5e8/data/maqam478/pitch_cache/")
+
+    def pair(number):
+        wav = destination / f"Nahawand_{number}.wav"
+        wav.write_bytes(get(audio + wav.name))
+        contour = np.load(io.BytesIO(get(pitch + f"Nahawand_Nahawand_{number}.npy")), allow_pickle=False)
+        if contour.dtype.kind != "f" or contour.ndim != 1:
+            raise ValueError("Expected a pitch array")
+        np.where(np.isfinite(contour) & (contour > 0), contour, 0).astype("<f4").tofile(wav.with_suffix(".f32le"))
+
+    with ThreadPoolExecutor(3) as work:
+        list(work.map(pair, [51, 54, 55]))
+
+
 def main():
     cli = argparse.ArgumentParser()
-    cli.add_argument("dataset", choices=["mir1k", "mir1k-confirmation", "cairo"])
+    cli.add_argument("dataset", choices=["mir1k", "mir1k-confirmation", "cairo", "nahawand"])
     cli.add_argument("directory", type=Path)
     args = cli.parse_args()
     args.directory.mkdir(parents=True, exist_ok=True)
     if args.dataset == "cairo":
         fetch_cairo(args.directory)
+    elif args.dataset == "nahawand":
+        fetch_nahawand(args.directory)
     else:
         fetch_mir(args.directory, "confirmationFiles" if args.dataset.endswith("confirmation") else "mirFiles")
 
