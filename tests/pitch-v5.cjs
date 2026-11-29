@@ -207,3 +207,23 @@ test('a verified weak fundamental can coexist with a dominant fifth partial', ()
     }
   }
 });
+test('the quicker cadence preserves the time needed to expand the range', () => {
+  const tracker = createTracker(50);
+  let time = 0;
+  const push = f => tracker.push(p(f), true, (time += 50));
+  for (let i = 0; i < 4; i++) assert.equal(push(220).range, null);
+  assert.equal(push(220).range, 220);
+  for (let i = 0; i < 7; i++) assert.equal(push(440).range, null);
+  assert.equal(push(440).range, 440);
+});
+test('fractional lag recovery resolves strong fifths at low sample rate', () => {
+  const sr = 22050;
+  for (const f of [94.067, 814.981, 885.299, 1059.869]) {
+    const buf = Float32Array.from({length: windowSize(sr)}, (_, i) => {
+      const x = 2 * Math.PI * f * i / sr;
+      return (.5 + .5 * i / windowSize(sr)) * (.049 * Math.sin(x + .8) + .25 * Math.sin(5 * x + 1.31));
+    });
+    const supported = livePitch(buf, sr, yin);
+    assert.ok(supported && tuningError(supported.f, f) <= 15, JSON.stringify({sr, f, supported}));
+  }
+});

@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '..');
 
 function loadEngine(html) {
   const start = html.indexOf('function yin(');
-  const end = html.indexOf('const tracker=createTracker()', start);
+  const end = html.indexOf('const tracker=createTracker(', start);
   const hop = Number(html.match(/const (?:ANALYSIS_)?INTERVAL_MS = (\d+);/)?.[1] ?? 85);
   const dsp = Function(html.slice(start, end) + '\nreturn {yin, livePitch, createTracker, windowSize};')();
   const melody = html.match(/<script id="melody-engine">([\s\S]*?)<\/script>/);

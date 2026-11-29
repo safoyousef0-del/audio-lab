@@ -20,7 +20,7 @@ body[data-mode=desktop] .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.2
     </section>
     <section class="panel">
       <div class="panel-title"><h2>المسار اللحني</h2><span id="traceCount" class="pill">0 قراءة</span></div>
-      <p class="hint">يسجّل الميكروفون التردد والنوتة والانحراف. تمثّل الفراغات فترات غياب القراءة. يحتفظ السجل بآخر 12,000 قراءة، أي نحو 17 دقيقة من القياس المتواصل.</p>
+      <p class="hint">يسجّل الميكروفون التردد والنوتة والانحراف. تمثّل الفراغات فترات غياب القراءة. يحتفظ السجل بآخر 20,400 قراءة، أي نحو 17 دقيقة من القياس المتواصل.</p>
       <div class="legend"><span>التردد بالهرتز</span><span>الانحراف عن أقرب نوتة بالسنت</span></div>
       <canvas id="trace" role="img" aria-label="التردد والانحراف عبر الزمن؛ القيم الرقمية في الجدول"></canvas>
       <div class="timeline-nav"><label for="cursor">تصفّح الزمن</label><input id="cursor" type="range" min="0" max="0" value="0" step="1" disabled><button id="follow" disabled>العودة للحاضر</button></div>
@@ -54,13 +54,13 @@ body[data-mode=desktop] .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.2
         <div class="metric"><span>دورية الإشارة</span><strong id="quality">—</strong></div>
         <div class="metric"><span>أدنى تردد مستقر</span><strong id="min" dir="ltr">—</strong></div>
         <div class="metric"><span>أعلى تردد مستقر</span><strong id="max" dir="ltr">—</strong></div>
-      </div><p class="hint">يحتاج المدى إلى ثلاث قراءات متقاربة عالية الدورية، وإلى خمس عند القفز سبعة أنصاف تون أو أكثر.</p>
+      </div><p class="hint">يلزم للمدى نحو 0.2 ثانية من القراءات المتقاربة عالية الدورية، ونحو 0.35 ثانية عند قفزة تبلغ سبعة أنصاف تون أو أكثر.</p>
       <div class="actions"><button id="save">تصدير الجلسة والمسار (JSON)</button></div>
     </section>
   </div>
 </div><p class="footer">تجري المعالجة على جهازك. يحفظ التصدير القياسات والتوقيت فقط. يتطلب الميكروفون إذن المتصفح وسياقًا آمنًا.</p></main>
 <script id="pitch-engine">
-function yin(buf, sr) {
+function yin(buf, sr, fractional = false, evidence = null) {
   if (!buf || !Number.isFinite(sr) || sr <= 0 || buf.length < 16) return null;
   const n = buf.length;
   const hi = Math.min(Math.ceil(sr / 55 * 1.12) + 2, Math.floor(n / 2) - 1);
@@ -80,7 +80,7 @@ function yin(buf, sr) {
   if (rms < .002) return null;
 
   // Center each pair of equal-length windows on the same analysis time, even on a slide.
-  const len = n - hi, raw = new Float64Array(hi + 1), cm = new Float64Array(hi + 1);
+  const len = n - hi, raw = new Float64Array(hi + 1);
   function difference(lag) {
     const start = (hi - lag) >> 1, end = start + len;
     const product = (energy[end] - energy[start]) * (energy[end + lag] - energy[start + lag]);
@@ -89,30 +89,47 @@ function yin(buf, sr) {
     for (let i = start; i < end; i++) cross += samples[i] * samples[i + lag];
     return Math.max(0, 1 - cross / Math.sqrt(product));
   }
+  // Compare fitted basin floors. Sample-grid rounding alone is not harmonic evidence.
+  function basinOffset(lag) {
+    const a = raw[lag - 1], b = raw[lag], c = raw[lag + 1], curvature = a + c - 2 * b;
+    return curvature > 1e-12 ? .5 * (a - c) / curvature : 0;
+  }
+  function floorAt(lag) {
+    const gradient = raw[lag + 1] - raw[lag - 1];
+    return Math.max(0, raw[lag] + gradient * basinOffset(lag) / 4);
+  }
   let sum = 0, first = 0, endLag = 0;
   for (let lag = 1; lag <= hi; lag++) {
     const value = raw[lag] = difference(lag);
+    const previousSum = sum;
     sum += value;
-    cm[lag] = sum > 0 ? value * lag / sum : 1;
     endLag = lag;
-    if (lag >= 2 && cm[lag] < .15 && (!first || value < raw[first])) first = lag;
-    if (first && cm[lag] > .25) break;
+    if (fractional) {
+      const center = lag - 1;
+      if (center >= 2 && raw[center] <= Math.min(raw[center - 1], value)
+          && previousSum > 0 && floorAt(center) * center / previousSum < .18) {
+        first = center;
+        break;
+      }
+    } else {
+      const normalized = sum > 0 ? value * lag / sum : 1;
+      if (lag >= 2 && normalized < .15 && (!first || value < raw[first])) first = lag;
+      if (first && normalized > .25) break;
+    }
   }
   if (!first || first >= endLag) return null;
+  if (evidence) evidence.hasBasin = true;
 
-  // Compare fitted basin floors. Sample-grid rounding alone is not harmonic evidence.
-  function floorAt(lag) {
-    const a = raw[lag - 1], b = raw[lag], c = raw[lag + 1], curvature = a + c - 2 * b;
-    return curvature > 1e-12 ? Math.max(0, b - (a - c) ** 2 / (8 * curvature)) : b;
-  }
   let best = first, floor = floorAt(first);
   if (floor > .009) {
     for (const multiple of [2, 3, 4, 5]) {
       const improvement = multiple <= 3 ? .016 : .009;
       if (floor <= improvement) continue;
-      const center = first * multiple;
-      const width = Math.max(multiple, Math.ceil(center * .035));
-      const lo = Math.max(endLag, center - width), high = Math.min(hi, center + width);
+      const center = (first + (fractional ? basinOffset(first) : 0)) * multiple;
+      // Ignore nearby repetitions of the upper partial in the fractional search.
+      const width = fractional ? Math.max(1, Math.min(first * .39, center * .035)) + 1
+        : Math.max(multiple, Math.ceil(center * .035));
+      const lo = Math.max(endLag, Math.floor(center - width)), high = Math.min(hi, Math.ceil(center + width));
       if (high - lo < 2) continue;
       let candidate = lo;
       for (let lag = lo; lag <= high; lag++) {
@@ -121,7 +138,9 @@ function yin(buf, sr) {
       }
       if (candidate === lo || candidate === high) continue;
       const other = floorAt(candidate);
-      if (other < floor * .55 && floor - other > improvement
+      // Higher-order candidates already need independent spectral evidence.
+      const maxRatio = multiple <= 3 ? .55 : .76;
+      if (other < floor * maxRatio && floor - other > improvement
           && (multiple <= 3 || supportsFundamental(buf, sr, sr / candidate))) {
         floor = other;
         best = candidate;
@@ -144,7 +163,7 @@ function yin(buf, sr) {
 }
 // Six cycles make integer harmonics nearly orthogonal. An isolated upper partial cannot
 // establish its subharmonic; two distinct low harmonics may support a missing fundamental.
-function supportsFundamental(buf, sr, f) {
+function supportsFundamental(buf, sr, f, requireUpperPartial = false) {
   const n = Math.min(buf.length, Math.round(6 * sr / f)), start = (buf.length - n) >> 1;
   let sum = 0, squares = 0;
   for (let i = start; i < start + n; i++) { sum += buf[i]; squares += buf[i] * buf[i]; }
@@ -160,6 +179,7 @@ function supportsFundamental(buf, sr, f) {
     }
     return 2 * (last * last + prev * prev - coeff * last * prev) / (n * energy);
   }
+  if (requireUpperPartial) return fraction(1) >= .004 && (fraction(5) >= .12 || fraction(3) >= .12);
   return fraction(1) >= .004 || (fraction(2) >= .012 && fraction(3) >= .012);
 }
 function windowSize(sr) {
@@ -182,16 +202,25 @@ function livePitch(buf, sr, pitch) {
     previousInput = input; input = out;
     rate /= 2;
   }
-  const estimate = pitch(input, rate);
+  const evidence = {hasBasin: false};
+  const estimate = pitch(input, rate, false, evidence);
   // Check the unfiltered input so a folded high-frequency tone cannot validate itself.
-  if (!estimate || supportsFundamental(buf, sr, estimate.f)) return estimate;
+  if (estimate && supportsFundamental(buf, sr, estimate.f)) return estimate;
   // A short harmonic period can land between samples at the reduced rate.
-  // Revisit it one stage earlier only when the coarse candidate lacks spectral support.
-  if (!previousInput) return null;
-  const refined = pitch(previousInput, rate * 2);
-  return refined && supportsFundamental(buf, sr, refined.f) ? refined : null;
+  if (estimate && previousInput) {
+    const refined = pitch(previousInput, rate * 2);
+    if (refined && supportsFundamental(buf, sr, refined.f)) return refined;
+  }
+  // For unsupported cases, verify the recovered fundamental and a strong upper partial.
+  // Skip silent input and keep the recovery at the coarse rate.
+  if (!evidence.hasBasin) return null;
+  const recovered = pitch(input, rate, true);
+  return recovered && supportsFundamental(buf, sr, recovered.f, true) ? recovered : null;
 }
-function createTracker() {
+const ANALYSIS_INTERVAL_MS = 50;
+function createTracker(intervalMs = 85) {
+  const normalRangeFrames = 1 + Math.ceil(170 / intervalMs);
+  const jumpRangeFrames = 1 + Math.ceil(340 / intervalMs);
   let accepted, pending, recent, rangeHistory, rangeAnchor, lastTime;
   const distance = (a, b) => Math.abs(1200 * Math.log2(a / b));
   const median = values => values.slice().sort((a, b) => a - b)[Math.floor(values.length / 2)];
@@ -204,9 +233,9 @@ function createTracker() {
     if (p.quality < .92) { rangeHistory = []; return null; }
     if (rangeHistory.some(f => distance(p.f, f) > 35)) rangeHistory = [];
     rangeHistory.push(p.f);
-    if (rangeHistory.length > 5) rangeHistory.shift();
+    if (rangeHistory.length > jumpRangeFrames) rangeHistory.shift();
     // Large excursions need two extra corroborating frames, independent of display mode.
-    const required = rangeAnchor !== null && distance(p.f, rangeAnchor) >= 700 ? 5 : 3;
+    const required = rangeAnchor !== null && distance(p.f, rangeAnchor) >= 700 ? jumpRangeFrames : normalRangeFrames;
     if (rangeHistory.length < required) return null;
     rangeAnchor = median(rangeHistory.slice(-required));
     return rangeAnchor;
@@ -238,7 +267,7 @@ function createTracker() {
   }
   return {push, reset, interrupt};
 }
-const tracker=createTracker();
+const tracker=createTracker(ANALYSIS_INTERVAL_MS);
 </script>
 <script id="melody-engine">
 const noteNames = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
@@ -350,7 +379,8 @@ function createPhrase() {
   }
   return {reset, push, get assessment() { return assessment; }};
 }
-function createTimeline(capacity = 12000) {
+const TIMELINE_CAPACITY = 20400;
+function createTimeline(capacity = TIMELINE_CAPACITY) {
   const buffer = new Array(capacity);
   let first = 0, size = 0, dropped = 0;
   function at(index) { return index >= 0 && index < size ? buffer[(first + index) % capacity] : null; }
@@ -362,7 +392,7 @@ function createTimeline(capacity = 12000) {
   return {at, push, clear, get size() { return size; }, get dropped() { return dropped; },
     toArray: () => Array.from({length: size}, (_, i) => at(i))};
 }
-function createSession(capacity = 12000) {
+function createSession(capacity = TIMELINE_CAPACITY) {
   const timeline = createTimeline(capacity), phrase = createPhrase();
   let origin = null, segment = 0, lastTime = null, last = null, configKey = '';
   let observed = {min: null, max: null, count: 0}, lastTransition = null, lastChange = null;
@@ -408,7 +438,7 @@ function createSession(capacity = 12000) {
 <script id="interface">
 const $ = id => document.getElementById(id);
 const session = createSession();
-const INTERVAL_MS = 85;
+const INTERVAL_MS = ANALYSIS_INTERVAL_MS;
 const viewMode = $('viewMode'), modeKey = 'lab-view-' + document.body.dataset.app;
 try { viewMode.value = localStorage.getItem(modeKey) || 'auto'; } catch {}
 if (!['auto', 'mobile', 'desktop'].includes(viewMode.value)) viewMode.value = 'auto';
@@ -564,13 +594,18 @@ function renderAnalysis() {
   $('max').textContent = session.observed.max === null ? '—' : session.observed.max.toFixed(1) + ' Hz';
 }
 function showReading(p, message = '') {
-  $('note').textContent = p?.note ?? '—';
-  $('hz').textContent = p ? p.f.toFixed(2) + ' Hz' : '— Hz';
-  $('cents').textContent = p ? signed(p.cents) + ' ¢' : '—';
-  $('quality').textContent = p ? Math.round(p.quality * 100) + '%' : '—';
-  $('needle').style.left = (50 + Math.max(-50, Math.min(50, p?.cents ?? 0))) + '%';
-  $('feedback').textContent = message || (!p ? 'لا توجد طبقة مستقرة قابلة للقياس' :
+  const feedback = message || (!p ? 'لا توجد طبقة مستقرة قابلة للقياس' :
     Math.abs(p.cents) <= 10 ? 'قريب من المرجع' : p.cents > 0 ? 'أعلى من المرجع' : 'أخفض من المرجع');
+  const fields = [['note', p?.note ?? '—'], ['hz', p ? p.f.toFixed(2) + ' Hz' : '— Hz'],
+    ['cents', p ? signed(p.cents) + ' ¢' : '—'], ['quality', p ? Math.round(p.quality * 100) + '%' : '—'],
+    ['feedback', feedback]];
+  for (const [id, value] of fields) {
+    const element = $(id);
+    if (element.textContent !== value) element.textContent = value;
+  }
+  const left = (50 + Math.max(-50, Math.min(50, p?.cents ?? 0))).toFixed(1) + '%';
+  const needle = $('needle');
+  if (needle.style.left !== left) needle.style.left = left;
 }
 function updateReference() {
   const midi = Number($('target').value), hz = noteFrequency(midi, Number($('ref').value));
@@ -656,13 +691,12 @@ function tick(buf, sr) {
   const {display, range} = tracker.push(pitch, config.stability === 'stable', centerTime);
   session.record(centerTime, display, range, config, suspended ? 'suspended' : excluded ? 'reference' : pitch && !display ? 'unconfirmed' : null);
   showReading(session.last, suspended ? 'علّق المتصفح إدخال الصوت.' : excluded ? 'القياس معلّق أثناء نوتة التدريب.' : '');
-  drawWave(buf);
-  showLevel(buf);
+  if (perf.frames % 2 === 0) { drawWave(buf); showLevel(buf); }
   perf.frames++;
   if (perf.prev !== null) recent(perf.gaps, began - perf.prev);
   perf.prev = began;
-  if (perf.frames % 3 === 1) { renderTimeline(); renderAnalysis(); }
-  if (perf.frames % 10 === 0) {
+  if (perf.frames % 5 === 1) { renderTimeline(); renderAnalysis(); }
+  if (perf.frames % 17 === 0) {
     const p = perfSummary();
     $('perf').textContent = sr + ' Hz · نافذة ' + p.windowMs.toFixed(1) + ' ms' + (p.dspP95Ms === null ? '' : ' · زمن التحليل P95 ' + p.dspP95Ms.toFixed(1) + ' ms');
   }
@@ -722,7 +756,7 @@ $('save').onclick = () => {
   const config = settings();
   const payload = {version: 5, source: 'microphone', scope: 'monophonic live estimates; range/count from confirmed frames; synthetic demo excluded', tonic: config.tonic, observed: session.observed, last: session.last,
     reference: config.referenceHz, divisions: config.divisions, stability: config.stability, performance: perfSummary(),
-    maqam: session.phrase.assessment, timelineDropped: session.timeline.dropped, timelineCapacity: 12000,
+    maqam: session.phrase.assessment, timelineDropped: session.timeline.dropped, timelineCapacity: TIMELINE_CAPACITY,
     timeBasis: 'milliseconds since session start at estimated window center', timeline: session.timeline.toArray()};
   const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'}));
   const link = document.createElement('a'); link.href = url; link.download = 'audio-session.json';

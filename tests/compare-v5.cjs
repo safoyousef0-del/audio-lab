@@ -1,4 +1,4 @@
-// node tests/compare-v5.cjs [--baseline-only] [--real DIRECTORY]
+// node tests/compare-v5.cjs [--baseline-only] [--previous-v5] [--real DIRECTORY]
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -9,12 +9,16 @@ const baseline = '1d7a34f1bdcc8d112d049e0b28a8867afdc6b212';
 
 function loadEngine(html) {
   const start = html.indexOf('function yin(');
-  const end = html.indexOf('const tracker=createTracker()', start);
+  const end = html.indexOf('const tracker=createTracker(', start);
   if (start < 0 || end < 0) throw Error('Pitch engine boundary missing');
   return Function(html.slice(start, end) + '\nreturn {yin, livePitch, createTracker, windowSize};')();
 }
 const before = loadEngine(execFileSync('git', ['show', baseline + ':audio_lab.html'], {cwd: root, encoding: 'utf8'}));
 const engines = {v41: before};
+if (process.argv.includes('--previous-v5')) {
+  const previousV5 = 'f95491a';
+  engines.v5previous = loadEngine(execFileSync('git', ['show', previousV5 + ':audio_lab.html'], {cwd: root, encoding: 'utf8'}));
+}
 if (!process.argv.includes('--baseline-only')) engines.v5 = loadEngine(fs.readFileSync(path.join(root, 'audio_lab.html'), 'utf8'));
 
 const cents = (f, target) => 1200 * Math.log2(f / target);

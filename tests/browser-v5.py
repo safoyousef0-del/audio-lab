@@ -15,11 +15,12 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "1d7a34f1bdcc8d112d049e0b28a8867afdc6b212"
+PREVIOUS_V5 = "f95491a"
 OBSERVE = """
 const originalInterval = window.setInterval;
 window.callbacks = [];
 window.setInterval = function(fn, delay, ...args) {
-  if (delay !== 85) return originalInterval(fn, delay, ...args);
+  if (delay !== 85 && delay !== 50) return originalInterval(fn, delay, ...args);
   return originalInterval(function() {
     const t = performance.now(); fn(...args);
     window.callbacks.push({start: t, work: performance.now()-t});
@@ -39,9 +40,10 @@ AudioContext.prototype.createGain = function(...args) {
 def served_pages():
     current = (ROOT / "audio_lab.html").read_bytes()
     baseline = subprocess.check_output(["git", "show", BASE + ":audio_lab.html"], cwd=ROOT)
+    previous = subprocess.check_output(["git", "show", PREVIOUS_V5 + ":audio_lab.html"], cwd=ROOT)
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            data = {"/v5": current, "/v41": baseline}.get(self.path)
+            data = {"/v5": current, "/v5previous": previous, "/v41": baseline}.get(self.path)
             if data is None:
                 self.send_error(404)
                 return
@@ -64,6 +66,37 @@ def synthetic_mic(filename):
         output.setparams((1, 2, sr, 0, "NONE", ""))
         second = b"".join(struct.pack("<h", round(7000 * math.sin(2 * math.pi * 220 * i / sr))) for i in range(sr))
         output.writeframes(second * 8)
+
+
+def short_note_workflow(pw, executable, capture_file, origin, errors):
+    # Repeated bursts cover varied offsets between microphone start and timer callbacks.
+    sr = 44100
+    phrases = ((.55, 220.), (.13, 330.), (.28, 0.), (.12, 550.), (.36, 0.))
+    source = bytearray()
+    for duration, frequency in phrases:
+        n = round(sr * duration)
+        for i in range(n):
+            envelope = min(1, i / (sr * .008), (n - i) / (sr * .008))
+            source.extend(struct.pack("<h", round(7000 * envelope * math.sin(2 * math.pi * frequency * i / sr))))
+    with wave.open(str(capture_file), "wb") as output:
+        output.setparams((1, 2, sr, 0, "NONE", ""))
+        output.writeframes(source * 7)
+    with pw.chromium.launch(executable_path=executable,
+            args=["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream",
+                  "--use-file-for-fake-audio-capture=" + str(capture_file)]) as browser:
+        page = browser.new_page(permissions=["microphone"])
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(origin + "/v5")
+        page.click("#start")
+        page.wait_for_function("""() => {
+          const hz = session.timeline.toArray().map(frame => frame.f ?? 0);
+          return hz.some(f => Math.abs(f - 330) < 2) && hz.some(f => Math.abs(f - 550) < 3);
+        }""", timeout=10000)
+        page.click("#stop")
+        frames = export(page)["timeline"]
+        assert any(frame["reason"] == "unvoiced" for frame in frames)
+        return {str(hz): sum(frame["f"] is not None and abs(frame["f"] - hz) < 3 for frame in frames)
+                for hz in (330, 550)}
 
 
 def export(page):
@@ -138,6 +171,8 @@ def capture_workflow(browser, origin, errors, mobile=False):
     page.click("#stop")
     first = export(page)
     assert first["version"] == 5 and first["source"] == "microphone"
+    assert first["performance"]["intervalMs"] == 50
+    assert first["timelineCapacity"] >= 12000 * 85 / 50
     assert 215 < first["observed"]["min"] <= first["observed"]["max"] < 225
     frames = first["timeline"]
     assert any(f["reason"] == "suspended" and f["f"] is None for f in frames)
@@ -200,23 +235,29 @@ def lifecycle(browser, origin, errors):
 
 
 def timing(browser, origin, errors, rounds=2):
-    values = {version: {"work": [], "interval": []} for version in ("v41", "v5")}
+    versions = ("v41", "v5previous", "v5")
+    values = {version: {"work": [], "interval": [], "workPerSecond": []} for version in versions}
     for r in range(rounds):
-        for version in (("v41", "v5") if r % 2 == 0 else ("v5", "v41")):
+        for version in (versions if r % 2 == 0 else reversed(versions)):
             page = browser.new_page(viewport={"width": 1280, "height": 800}, permissions=["microphone"])
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.add_init_script(OBSERVE)
             page.goto(origin + "/" + version)
             page.click("#start")
-            page.wait_for_function("window.callbacks.length >= 50", timeout=15000)
-            data = page.evaluate("window.callbacks.slice(5, 50)")
+            page.wait_for_function("window.callbacks.length >= 8 && callbacks.at(-1).start - callbacks[0].start > 4500",
+                                   timeout=15000)
+            data = page.evaluate("window.callbacks.filter(x => x.start - callbacks[0].start >= 500)")
             page.click("#stop")
             page.close()
             values[version]["work"].extend(x["work"] for x in data)
-            values[version]["interval"].extend(b["start"] - a["start"] for a, b in zip(data, data[1:]))
-    return {key: {metric: {"n": len(data), "medianMs": sorted(data)[math.ceil(len(data)*.5)-1],
-                            "p95Ms": sorted(data)[math.ceil(len(data)*.95)-1]}
-                  for metric, data in metrics.items()} for key, metrics in values.items()}
+            intervals = [b["start"] - a["start"] for a, b in zip(data, data[1:])]
+            values[version]["interval"].extend(intervals)
+            values[version]["workPerSecond"].append(sum(x["work"] for x in data[:-1]) * 1000 / sum(intervals))
+    def stats(data):
+        ordered = sorted(data)
+        return {"n": len(data), "medianMs": ordered[math.ceil(len(data) * .5) - 1],
+                "p95Ms": ordered[math.ceil(len(data) * .95) - 1], "meanMs": sum(data) / len(data)}
+    return {key: {metric: stats(data) for metric, data in metrics.items()} for key, metrics in values.items()}
 
 
 def main():
@@ -238,6 +279,7 @@ def main():
                       "desktop": capture_workflow(browser, origin, errors),
                       "mobileEmulation": capture_workflow(browser, origin, errors, mobile=True)}
             lifecycle(browser, origin, errors)
+            result["shortNoteCaptureFrames"] = short_note_workflow(pw, args.chromium, Path(tmp) / "short.wav", origin, errors)
             result["lifecycle"] = "passed"
             if args.timing:
                 result["browserTiming"] = timing(browser, origin, errors)

@@ -1,7 +1,7 @@
 // Run: node tests/pitch-v4.cjs
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
 const html=fs.readFileSync(path.join(__dirname,'../audio_lab.html'),'utf8');
-const start=html.indexOf('function yin('),end=html.indexOf('const tracker=createTracker()',start);
+const start=html.indexOf('function yin('),end=html.indexOf('const tracker=createTracker(',start);
 const ctx=vm.createContext({});vm.runInContext(html.slice(start,end)+'\nthis.pitch=yin;this.makeTracker=createTracker;',ctx);
 function baseline(buf,sr){
   const n=buf.length;
