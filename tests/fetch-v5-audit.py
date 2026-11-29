@@ -116,7 +116,7 @@ def fetch_maqam_beta(destination):
 
 def main():
     cli = argparse.ArgumentParser()
-    cli.add_argument("dataset", choices=["mir1k", "mir1k-confirmation", "mir1k-beta", "mir1k-beta-final", "cairo", "nahawand", "maqam-beta"])
+    cli.add_argument("dataset", choices=["mir1k", "mir1k-confirmation", "mir1k-beta", "mir1k-beta-final", "mir1k-v6", "cairo", "nahawand", "maqam-beta"])
     cli.add_argument("directory", type=Path)
     args = cli.parse_args()
     args.directory.mkdir(parents=True, exist_ok=True)
@@ -127,7 +127,7 @@ def main():
     elif args.dataset == "nahawand":
         fetch_nahawand(args.directory)
     else:
-        fetch_mir(args.directory, {"mir1k": "mirFiles", "mir1k-confirmation": "confirmationFiles", "mir1k-beta": "betaFiles", "mir1k-beta-final": "betaFinalFiles"}[args.dataset])
+        fetch_mir(args.directory, {"mir1k": "mirFiles", "mir1k-confirmation": "confirmationFiles", "mir1k-beta": "betaFiles", "mir1k-beta-final": "betaFinalFiles", "mir1k-v6": "v6Files"}[args.dataset])
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-// node tests/final-v5.cjs --development | --holdout | --confirmation | --beta | --beta-final [--mir1k DIRECTORY]
+// node tests/final-v5.cjs --development | --holdout | --confirmation | --beta | --beta-final | --v6 [--mir1k DIRECTORY]
 const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const fs = require('node:fs');
@@ -13,7 +13,7 @@ function loadEngine(html) {
   const hop = Number(html.match(/const (?:ANALYSIS_)?INTERVAL_MS = (\d+);/)?.[1] ?? 85);
   const dsp = Function(html.slice(start, end) + '\nreturn {yin, livePitch, createTracker, windowSize, createPitchAnalyzer: typeof createPitchAnalyzer === \'function\' ? createPitchAnalyzer : null};')();
   const melody = html.match(/<script id="melody-engine">([\s\S]*?)<\/script>/);
-  const phrase = Function(melody[1] + '\nreturn {createPhrase};')();
+  const phrase = melody ? Function(melody[1] + '\nreturn {createPhrase};')() : {};
   return {...dsp, ...phrase, hop};
 }
 const old = loadEngine(execFileSync('git', ['show', previous + ':audio_lab.html'], {cwd: root, encoding: 'utf8'}));
@@ -153,15 +153,43 @@ const betaFinalFiles = ['Ani_5_06', 'Kenshin_2_02', 'abjones_2_04', 'amy_1_05', 
   'ariel_5_02', 'bobon_4_06', 'bug_3_04', 'davidson_4_04', 'fdps_3_05', 'geniusturtle_6_03',
   'heycat_5_03', 'jmzen_3_02', 'khair_6_01', 'leon_9_02', 'stool_3_08', 'tammy_1_07', 'titon_4_09',
   'yifen_2_11'];
-function realStats(engine, dir, files) {
+const v6Files = [
+  'Ani_4_07',
+  'Kenshin_3_03',
+  'abjones_3_01',
+  'amy_4_07',
+  'annar_4_01',
+  'ariel_3_03',
+  'bobon_5_12',
+  'bug_4_03',
+  'davidson_2_08',
+  'fdps_5_05',
+  'geniusturtle_4_07',
+  'heycat_2_02',
+  'jmzen_5_06',
+  'khair_4_04',
+  'leon_5_10',
+  'stool_5_05',
+  'tammy_1_03',
+  'titon_5_06',
+  'yifen_4_08'
+];
+function realStats(engine, dir, files, noisy = false) {
   const totals = {voiced: 0, unvoiced: 0, rawWithin15: 0, rawWithin50: 0, rawFalseVoiced: 0,
-    shownWithin15: 0, shownWithin50: 0, shownFalseVoiced: 0, rawOctaveErrors: 0, shownOctaveErrors: 0};
-  const tracks = {};
+    shownWithin15: 0, shownWithin50: 0, shownFalseVoiced: 0, rawOctaveErrors: 0, shownOctaveErrors: 0, rawAbstentions: 0, shownAbstentions: 0};
+  const tracks = {}, errors = {raw: [], shown: []};
   for (const stem of files) {
     const sr = 44100;
     const bytes = execFileSync('ffmpeg', ['-v', 'error', '-i', path.join(dir, stem + '.wav'), '-af', 'pan=mono|c0=c1',
       '-ar', String(sr), '-f', 'f32le', 'pipe:1'], {maxBuffer: 32 * 1024 * 1024});
     const audio = new Float32Array(bytes.buffer, bytes.byteOffset, bytes.byteLength / 4);
+    if (noisy) {
+      // Fixed pseudo-random interference at 12 dB measured over the entire clip.
+      const random = rng([...stem].reduce((seed, c) => Math.imul(31, seed) + c.charCodeAt(0), 0x6792));
+      const power = audio.reduce((sum, v) => sum + v * v, 0) / audio.length;
+      const amplitude = Math.sqrt(3 * power / 10 ** 1.2);
+      for (let i = 0; i < audio.length; i++) audio[i] += amplitude * (2 * random() - 1);
+    }
     const label = fs.readFileSync(path.join(dir, stem + '.pv'), 'utf8').trim().split(/\s+/).map(Number);
     const raw = observations(engine, audio, sr, 85), native = observations(engine, audio, sr);
     const perTrack = Object.fromEntries(Object.keys(totals).map(key => [key, 0]));
@@ -180,8 +208,9 @@ function realStats(engine, dir, files) {
       perTrack.voiced++;
       const ref = 440 * 2 ** ((semitone - 69) / 12);
       for (const [key, p] of [['raw', frame.raw], ['shown', shown]]) {
-        if (!p) continue;
+        if (!p) { perTrack[key + 'Abstentions']++; continue; }
         const err = absCents(p.f, ref);
+        errors[key].push(err);
         if (err <= 15) perTrack[key + 'Within15']++;
         if (err <= 50) perTrack[key + 'Within50']++;
         if (err >= 600 && Math.abs(err - Math.round(err / 1200) * 1200) <= 50) perTrack[key + 'OctaveErrors']++;
@@ -190,7 +219,12 @@ function realStats(engine, dir, files) {
     for (const key of Object.keys(totals)) totals[key] += perTrack[key];
     tracks[stem] = perTrack;
   }
-  return {totals, tracks};
+  const cents = Object.fromEntries(Object.entries(errors).map(([key, data]) => {
+    const sorted = data.slice().sort((a, b) => a - b);
+    return [key, {frames: data.length, mean: sorted.length ? sorted.reduce((sum, e) => sum + e, 0) / sorted.length : null,
+      median: sorted[Math.ceil(sorted.length / 2) - 1] ?? null, p95: sorted[Math.ceil(sorted.length * .95) - 1] ?? null}];
+  }));
+  return {totals, tracks, cents};
 }
 
 function main() {
@@ -199,7 +233,8 @@ function main() {
     '--holdout': {fifth: 0x89bd6813, notes: 0x4eeacf63},
     '--confirmation': {fifth: 0x69e5cda1, notes: 0xca38e6fd},
     '--beta': {fifth: 0x27fc9e31, notes: 0xe184b506},
-    '--beta-final': {fifth: 0x22d861b1, notes: 0xe11a961f}
+    '--beta-final': {fifth: 0x22d861b1, notes: 0xe11a961f},
+    '--v6': {fifth: 0xcad13a72, notes: 0x7bd6e426}
   };
   const groupsRequested = Object.keys(groups).filter(group => process.argv.includes(group));
   assert.equal(groupsRequested.length, 1, 'Select one dataset before running.');
@@ -209,10 +244,19 @@ function main() {
   const timeline = shortCases(seeds.notes, independent);
   const folder = process.argv.indexOf('--mir1k');
   const result = {previous, dataset: dataset.slice(2), seeds, versions: {}};
-  for (const [key, engine] of Object.entries({old, next})) {
+  const engines = {old, next};
+  if (process.argv.includes('--include-v41')) {
+    engines.v41 = loadEngine(execFileSync('git', ['show', '1d7a34f:audio_lab.html'], {cwd: root, encoding: 'utf8'}));
+  }
+  for (const [key, engine] of Object.entries(engines)) {
     const resultForVersion = {hopMs: engine.hop, fifth: pitchStats(engine, cases), shortNotes: shortStats(engine, timeline),
       stressTiming: timedPitch(engine, cases)};
-    if (independent && folder >= 0) resultForVersion.mir1k = realStats(engine, process.argv[folder + 1], dataset === '--beta-final' ? betaFinalFiles : dataset === '--beta' ? betaFiles : dataset === '--confirmation' ? confirmationFiles : mirFiles);
+    if (independent && folder >= 0) {
+      const cohort = {'--beta-final': betaFinalFiles, '--beta': betaFiles, '--confirmation': confirmationFiles, '--v6': v6Files};
+      const files = cohort[dataset] ?? mirFiles;
+      resultForVersion.mir1k = realStats(engine, process.argv[folder + 1], files);
+      if (process.argv.includes('--noisy')) resultForVersion.mir1kNoisy12dB = realStats(engine, process.argv[folder + 1], files, true);
+    }
     result.versions[key] = resultForVersion;
   }
   console.log(JSON.stringify(result, null, 2));
