@@ -259,3 +259,14 @@ test('maqam match scores are exported with uncalibrated confidence and explicit 
   assert.deepEqual(result.ajnas, {lower: 'راست', upper: null, pivotCents: 700});
   assert.equal(result.cadentialApproach, true);
 });
+
+test('a rejected window stays empty without delaying the return of an established note', () => {
+  const tracker = createTracker(50);
+  tracker.push(p(220), true, 0);
+  assert.ok(tracker.push(p(220), true, 50).display);
+  assert.deepEqual(tracker.push(null, true, 100, true), {display: null, range: null});
+  assert.ok(tracker.push(p(220), true, 150).display);
+  tracker.push(null, true, 200, true);
+  tracker.push(null, true, 250, true);
+  assert.equal(tracker.push(p(220), true, 300).display, null);
+});

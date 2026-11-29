@@ -89,11 +89,12 @@ function observations(engine, audio, sr, interval = engine.hop) {
   const size = engine.windowSize(sr), hop = Math.round(interval * sr / 1000);
   const tracker = engine.createTracker(interval);
   const rows = [];
+  const decision = {};
   const analyze = engine.createPitchAnalyzer?.() ?? (buf => engine.livePitch(buf, sr, engine.yin));
   for (let i = 0; i + size <= audio.length; i += hop) {
     const t = (i + size / 2) / sr;
-    const raw = analyze(audio.subarray(i, i + size), sr);
-    const reading = tracker.push(raw, true, t * 1000);
+    const raw = analyze(audio.subarray(i, i + size), sr, decision);
+    const reading = tracker.push(raw, true, t * 1000, decision.tailRejected);
     rows.push({t, raw, display: reading.display, range: reading.range});
   }
   return rows;

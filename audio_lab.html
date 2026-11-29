@@ -232,7 +232,8 @@ function livePitch(buf, sr, pitch, scratch = null) {
 }
 function createPitchAnalyzer() {
   let scratch, sampleRate, length;
-  return function analyze(buf, sr) {
+  return function analyze(buf, sr, decision = null) {
+    if (decision) decision.tailRejected = false;
     if (!buf || buf.length < 16 || !Number.isFinite(sr) || sr <= 0) return null;
     if (sr !== sampleRate || buf.length !== length) {
       scratch = Object.create(null); sampleRate = sr; length = buf.length;
@@ -248,7 +249,10 @@ function createPitchAnalyzer() {
     }
     const n = 2 * radius;
     const power = squares / n - (sum / n) ** 2;
-    if (power < .002 ** 2 || (pitch && power < .10 * pitch.rms ** 2)) return null;
+    if (power < .002 ** 2 || (pitch && power < .10 * pitch.rms ** 2)) {
+      if (decision && pitch) decision.tailRejected = true;
+      return null;
+    }
     if (pitch) return pitch;
 
     // A shorter, centered window can resolve a steady note between neighboring notes.
@@ -281,8 +285,14 @@ function createTracker(intervalMs = 85) {
     rangeAnchor = median(rangeHistory.slice(-required));
     return rangeAnchor;
   }
-  function push(p, stable = true, timeMs = null) {
+  function push(p, stable = true, timeMs = null, tailRejected = false) {
     if (lastTime !== null && timeMs !== null && (timeMs <= lastTime || timeMs - lastTime > 200)) interrupt();
+    // Keep one brief tail rejection out of the trace and the range while preserving
+    // continuity for the already established voice in the next window.
+    if (!p && tailRejected && accepted !== null && timeMs !== null && lastTime !== null && timeMs - lastTime <= 75) {
+      pending = []; recent = []; rangeHistory = [];
+      return {display: null, range: null};
+    }
     if (!p || !Number.isFinite(p.f) || p.f < 54.5 || p.f > 1507.5 || !Number.isFinite(p.quality) || p.quality < .85 || p.quality > 1) {
       interrupt();
       return {display: null, range: null};
@@ -534,6 +544,7 @@ let ctx = null, stream = null, analyser = null, source = null, timer = null, gen
 let tone = null, guardUntil = -Infinity, cursor = null;
 let perf = blankPerformance(null, null);
 const analyzePitch = createPitchAnalyzer();
+const pitchDecision = {};
 function blankPerformance(sr, size) { return {sampleRate: sr, window: size, frames: 0, dsp: [], work: [], gaps: [], prev: null}; }
 function recent(array, value) { array.push(value); if (array.length > 120) array.shift(); }
 function percentile(array, p) {
@@ -746,10 +757,10 @@ function tick(buf, sr) {
   if (suspended) buf.fill(0); else analyser.getFloatTimeDomainData(buf);
   const excluded = suspended || Boolean(tone) || began < guardUntil;
   const dspBegan = performance.now();
-  const pitch = excluded ? null : analyzePitch(buf, sr);
+  const pitch = excluded ? null : analyzePitch(buf, sr, pitchDecision);
   if (!excluded) recent(perf.dsp, performance.now() - dspBegan);
   const centerTime = began - 500 * buf.length / sr;
-  const {display, range} = tracker.push(pitch, config.stability === 'stable', centerTime);
+  const {display, range} = tracker.push(pitch, config.stability === 'stable', centerTime, !excluded && pitchDecision.tailRejected);
   session.record(centerTime, display, range, config, suspended ? 'suspended' : excluded ? 'reference' : pitch && !display ? 'unconfirmed' : null);
   showReading(session.last, suspended ? 'علّق المتصفح إدخال الصوت.' : excluded ? 'القياس معلّق أثناء نوتة التدريب.' : '');
   if (perf.frames % 2 === 0) { drawWave(buf); showLevel(buf); }
