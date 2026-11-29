@@ -1,4 +1,4 @@
-// node tests/final-v5.cjs --development | --holdout | --confirmation | --beta [--mir1k DIRECTORY]
+// node tests/final-v5.cjs --development | --holdout | --confirmation | --beta | --beta-final [--mir1k DIRECTORY]
 const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const fs = require('node:fs');
@@ -148,6 +148,10 @@ const betaFiles = ['Ani_3_03', 'Kenshin_5_06', 'abjones_4_01', 'amy_3_07', 'anna
   'ariel_2_05', 'bobon_3_02', 'bug_5_03', 'davidson_3_11', 'fdps_4_02', 'geniusturtle_7_04',
   'heycat_3_05', 'jmzen_2_12', 'khair_2_06', 'leon_2_10', 'stool_4_01', 'tammy_1_05', 'titon_2_09',
   'yifen_3_01'];
+const betaFinalFiles = ['Ani_5_06', 'Kenshin_2_02', 'abjones_2_04', 'amy_1_05', 'annar_3_05',
+  'ariel_5_02', 'bobon_4_06', 'bug_3_04', 'davidson_4_04', 'fdps_3_05', 'geniusturtle_6_03',
+  'heycat_5_03', 'jmzen_3_02', 'khair_6_01', 'leon_9_02', 'stool_3_08', 'tammy_1_07', 'titon_4_09',
+  'yifen_2_11'];
 function realStats(engine, dir, files) {
   const totals = {voiced: 0, unvoiced: 0, rawWithin15: 0, rawWithin50: 0, rawFalseVoiced: 0,
     shownWithin15: 0, shownWithin50: 0, shownFalseVoiced: 0, rawOctaveErrors: 0, shownOctaveErrors: 0};
@@ -193,7 +197,8 @@ function main() {
     '--development': {fifth: 0x237a1f80, notes: 0xb7e59f81},
     '--holdout': {fifth: 0x89bd6813, notes: 0x4eeacf63},
     '--confirmation': {fifth: 0x69e5cda1, notes: 0xca38e6fd},
-    '--beta': {fifth: 0x27fc9e31, notes: 0xe184b506}
+    '--beta': {fifth: 0x27fc9e31, notes: 0xe184b506},
+    '--beta-final': {fifth: 0x22d861b1, notes: 0xe11a961f}
   };
   const groupsRequested = Object.keys(groups).filter(group => process.argv.includes(group));
   assert.equal(groupsRequested.length, 1, 'Select one dataset before running.');
@@ -206,7 +211,7 @@ function main() {
   for (const [key, engine] of Object.entries({old, next})) {
     const resultForVersion = {hopMs: engine.hop, fifth: pitchStats(engine, cases), shortNotes: shortStats(engine, timeline),
       stressTiming: timedPitch(engine, cases)};
-    if (independent && folder >= 0) resultForVersion.mir1k = realStats(engine, process.argv[folder + 1], dataset === '--beta' ? betaFiles : dataset === '--confirmation' ? confirmationFiles : mirFiles);
+    if (independent && folder >= 0) resultForVersion.mir1k = realStats(engine, process.argv[folder + 1], dataset === '--beta-final' ? betaFinalFiles : dataset === '--beta' ? betaFiles : dataset === '--confirmation' ? confirmationFiles : mirFiles);
     result.versions[key] = resultForVersion;
   }
   console.log(JSON.stringify(result, null, 2));
