@@ -1,0 +1,58 @@
+{
+  "node": "v24.22.3",
+  "sr": 48000,
+  "results": {
+    "v5": {
+      "byKind": {
+        "tone": {
+          "total": 18,
+          "pass": 18
+        },
+        "noisy": {
+          "total": 18,
+          "pass": 18
+        },
+        "second": {
+          "total": 18,
+          "pass": 18
+        },
+        "fifth": {
+          "total": 18,
+          "pass": 18
+        },
+        "unvoiced": {
+          "total": 18,
+          "pass": 18
+        }
+      },
+      "warmCalls": 450,
+      "p95Ms": 1.0348749999999995
+    },
+    "nsdf": {
+      "byKind": {
+        "tone": {
+          "total": 18,
+          "pass": 18
+        },
+        "noisy": {
+          "total": 18,
+          "pass": 8
+        },
+        "second": {
+          "total": 18,
+          "pass": 18
+        },
+        "fifth": {
+          "total": 18,
+          "pass": 0
+        },
+        "unvoiced": {
+          "total": 18,
+          "pass": 18
+        }
+      },
+      "warmCalls": 450,
+      "p95Ms": 5.980129000000034
+    }
+  }
+}

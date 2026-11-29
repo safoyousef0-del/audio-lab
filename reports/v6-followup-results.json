@@ -1,0 +1,2752 @@
+{
+  "refs": {
+    "v41": "1d7a34f",
+    "v5": "c4c16aa",
+    "v6Reference": "9ad5bc3",
+    "v6Candidate": "3fe280e",
+    "researchProtocol": "ebb0c76"
+  },
+  "runtime": {
+    "node": "24.22.3",
+    "python": "3.12",
+    "platform": "Debian GNU/Linux 13"
+  },
+  "checks": {
+    "self": {
+      "passed": 26,
+      "failed": 0
+    },
+    "appSha256": {
+      "candidate": "52aeb5f0d21cbee8003aa0a583f7318b7609cff2f66001d881bcfa5e867d16b9",
+      "reference": "5fca39317337f523e91099598b8d05b6018735c121c27fc0706cfca63a28f720"
+    },
+    "unchangedEngineBlocksSha256": {
+      "pitch-engine": "fb80a9525df239187b97f3c9be8eae1f6a89eff2e6a545521d0af3d78a619f56",
+      "melody-engine": "1bec26573791d8674752e8674498d60230cdb1e7cea4be834f31db6380f575c0"
+    },
+    "fixtureSha256": {
+      "mir1k": {
+        "Ani_4_07.pv": "751e1c419ab34d0b7334dbf78d3318698461d0dbd4bd6b0f4306daece1f6f317",
+        "Ani_4_07.wav": "2685a453cc612bb7438e76f6c47d40d7981485cea1f1f503daaff6b6ff7afb67",
+        "Kenshin_3_03.pv": "8c4cf072204a9bc99156762dad4c790b9197206fecea45657a1f8458257d46ed",
+        "Kenshin_3_03.wav": "ce51bdc015c2d65a3f340329281af9086ef72cda153e0caa922bd34dce382cde",
+        "abjones_3_01.pv": "8a49ea52423c3cb364bb2cc41d9ea13ba47f4de601ceee9635204d27a3cba9ce",
+        "abjones_3_01.wav": "4cede7edcba1da7d9b3eddc86cb191e993add1ad0d7843d98553488764e61b8c",
+        "amy_4_07.pv": "d06000c646f582e175f9de01177f6182e8c9c33309b32fdec74577599daed4dd",
+        "amy_4_07.wav": "05bec750549c5e5984cc31e84d3844c04f581569038f7e5c5c82d5dd5e89310d",
+        "annar_4_01.pv": "c6850a13e2081e6f0310d578a108f518d2194c556d5c3698ee0e345eaf676511",
+        "annar_4_01.wav": "10ee3013c1909f485db1117dac7a4448bcfa3732282e23cdda52a5e00aff1c73",
+        "ariel_3_03.pv": "46ff01efe43a1feb650659be93a39683ccbb4b79badbcab6ddc314452ee4b68c",
+        "ariel_3_03.wav": "5994b161df5844852981dac0f9f1595d458874594f9ee00b90e3d2b674f6a7cd",
+        "bobon_5_12.pv": "385c22a271d65d0ff84f15199c03fa808fa8b83ad9f16080bef2a54a6ef2c28f",
+        "bobon_5_12.wav": "cd6bda05ca20ab0b721293640dba0f9b72cb3225836c7b3ed3a83d99d5ded31c",
+        "bug_4_03.pv": "e9c63d3a0b226f205ecbea3889959b7b358e60f1b85a375214e96485f59a3a15",
+        "bug_4_03.wav": "127ed88c1601c9f477c6e1987edec6bbe53497e4f9221ea405c045faaaf0d058",
+        "davidson_2_08.pv": "26fd2f97551ae763bfc5f61e2d2383bb7c312f8aeb42c23bdaa87705f93b774b",
+        "davidson_2_08.wav": "720321f8e54f61e9f524fe713f0742b354ec64d28a37e6e9ca7988375f4362c4",
+        "fdps_5_05.pv": "2938aee3d3799b74585679386f8868cb4d27f8ec6009cdfd2bb13e0e6529f11c",
+        "fdps_5_05.wav": "6cb17f36521f23b566782628e7fdbb6c033034b83e1f57fa8faa353c0f177081",
+        "geniusturtle_4_07.pv": "0463addf3953039d54b594436deb72c3c92a3f67270e6a46c426fe059db68202",
+        "geniusturtle_4_07.wav": "46f94908d0564ad4ce08bbb1f567e22c4afde927c5fc06be01d80a81b61288f1",
+        "heycat_2_02.pv": "372198fab38e1513bd440ec4dfadff044d1055a578804bc3afe1e30124389537",
+        "heycat_2_02.wav": "b8614950059371fc9e840a90dc7bdb9af9fb2d3793aa3819dc4a415d628de6ca",
+        "jmzen_5_06.pv": "50d1be09aec5505e67f58325db366b18d6378a2cb43f9712d28d42295ac7ffe0",
+        "jmzen_5_06.wav": "751b01f46054384d1b99d987eda68330b3ecf63055eda94371ea54accdd7caad",
+        "khair_4_04.pv": "61b1886b0a78fbc58ae2a2d57125fc7b3185a5600f652ce486da6aa819083dde",
+        "khair_4_04.wav": "05c70a71bc7ed03c378d4b79f1cedc910bc5290d0741d8ccae6cd7582b1b93c3",
+        "leon_5_10.pv": "cc530353c5a4b37a40d7cb2ae62b1d58dbf2671b13a8788b62bdc996b8fce2a4",
+        "leon_5_10.wav": "041ff48325463d7ce2dafd7a926b9a6b82fc38b0862e584d0cbfec6246ec1f2c",
+        "stool_5_05.pv": "907cdefb948e465c4613004c85d2c8c09e8ce8d0af33c8b1547897b4b6209097",
+        "stool_5_05.wav": "0c3593ca714f56690acb94dc5bf89bcb1b204bd34fcd4617032f82c1b70132a6",
+        "tammy_1_03.pv": "5dee38e79a3958450e1831cfe713ef4fde8e12486f0e5f3109aac1c3ba5d876c",
+        "tammy_1_03.wav": "277a97250f854a0ad2add47f310f49c0162a96cd16e9b4f1c3865514cd9db35e",
+        "titon_5_06.pv": "76166c9b86b2b3afd5858fa4fecfa7406f82369bd532a63b7badeaa311120a4a",
+        "titon_5_06.wav": "5af66945d717a2f51c0cd7137d1f1afa546f7e3b8cae8b6962df1000057f5bb8",
+        "yifen_4_08.pv": "96beb5c117cc76a244497e66c22c157bc7e84998f2b7139eff71dbd94ffd6251",
+        "yifen_4_08.wav": "ff99de68d8b323c65d161c2921e410c8163c45239ee77fda724af4ded64d4061"
+      },
+      "cairo": {
+        "012f6d72-4d78-44b5-8512-3204dd08d5a2.f32le": "635b949ff10dbbe6b968eb3b3f538c6ade09ac18e25469c7a672ea3a7404e1e3",
+        "0c251af0-e287-4eaf-ae23-449b21adc765.f32le": "b121dc9d98629d01836beff6fb8ea9783dd62ec344a94d68686346675251595d",
+        "1525d25a-f47a-4f6c-bc61-5c07da9574b2.f32le": "f5d651bfb1798da4d1b2c79cc81755248812156e59334dcf6eae55995d3042cb",
+        "165ff51a-aa22-4684-86a4-cb17df06fd0e.f32le": "77ab47c0afce106f8771cb2a046fc49575f82dbd0f9784a370db01e80bba9ba4",
+        "1c1415c7-b868-4c46-bed0-7563c6b38a9f.f32le": "a6c0e59053808aa5041b89edb55e9415ab06436c81e006d2b91d84c09f98a505",
+        "1c27d069-a791-42c1-9c4a-460c54383dc2.f32le": "5fcf4ef40692d56418503b3efd0bf600d8bfe156828b4948548c711879248d66",
+        "1f30773c-6699-484a-8f56-d9a2704f53cb.f32le": "b5cd42a8f0d5a03d1064121aed282d3019546bde90c8d20cfb3f7a9d00d89e65",
+        "1fe279ab-eb35-4eb5-a629-d59ee46f96fb.f32le": "409cb12d4f5478820d791a26739753df2cc5e24061ed2fa60a4a7e0667b4786f",
+        "2271ee46-99d6-410f-9364-1274e7ee4c70.f32le": "278eee83c4096ae203839cb2be1e9af78aeeb2a80bc81afaa3d2fe2fdbfb144b",
+        "293fecc2-7ca9-4d7d-a8e1-b3421fcb274b.f32le": "9c6fbe63b1620d88e5ad5c98e1d64904c4037dcb264df066812f340fc53a06ed",
+        "2aec11ac-0506-41e9-98ca-de06c846b69f.f32le": "b1bec695265e9cf2c6de275d1bfe34f6d6e38ca610b65e8ed5a1ee800a185d40",
+        "2cfd6f79-a10b-424a-b227-1c158869ce60.f32le": "9eee4029549c6d6d5b2c87277a33da6dbac343feb8fe409e8036eacc9230a34a",
+        "36c9cf02-b495-45e5-91e1-b25adaf40db2.f32le": "9ba9d814834e3f3bb48043d7f7ffd3b025df6998df71d37b753d7f98aa316e9e",
+        "36d29aff-8f8b-40b6-bbe3-e8fa0c2dead0.f32le": "e2294c212af858b99898e2d5c4722d8915c96d59814623a877d4d69230067d1f",
+        "394ec60d-8245-46a1-b4d1-2029e745bb4d.f32le": "1b5df75027a6b2c2f4897d6736898d4f7af4edb02751bbd8315e3d856e33af77",
+        "3f34d595-4135-46da-ba8a-d26b22071a8a.f32le": "367ff557336a9c7314d53c39d49c707e151de81a1adbfb902aaebb96f325d7d8",
+        "408a02eb-84d9-48ce-953d-1928dd12e097.f32le": "cf7d5ee85e9bd1535fc7ba7a64ee06d043d65cca99b946cc1c30ac4d59a90eb9",
+        "47464c7a-7f47-4289-afe3-d26cd588d19e.f32le": "5e4479fe3e3a18854c8a7615d94419ec1e46f0ed1224bd6a521be4a547e546fa",
+        "4915da10-62ab-460f-9e1f-99426eee83d2.f32le": "b95b047b2a47959257568673b88dccc0dd005f66efc2e8ec3f4ce1f1094a1161",
+        "4cf54a59-ee90-4fb2-88cd-e67e5c963918.f32le": "d95d6aaaa5bb7620882adf68816658aa9daf5ddd005e45409aec8a2431762821",
+        "5a385a47-1dfe-4b7b-9cf9-5f4a8ce4989f.f32le": "088e6616783f850dd999be4f5937530553ff1919d9c3040bf0b899baa626e1d7",
+        "5a75bab9-c171-4452-a835-aa19f6693b2f.f32le": "bd769db5618f175dc0e167c0acc5d4d64578df25408e1b99189a48176b8ef8a8",
+        "612a7f0f-489a-44c0-9a18-d70c30a91a15.f32le": "92f759e7fd7f00039dacc6e8da38a076e15b2447a09adb011d364636592e65ff",
+        "6868562d-f3b7-43a2-91b8-d0431cece5b6.f32le": "3de129084955c2136c5fd419891e0eb7cfaa78a2a95552f9ce97a23557f0402b",
+        "68abf28e-c906-4c72-b462-be8c2f213a66.f32le": "dd001b6b1e7dcf9d2d4f5f5b694cfee7fc22128d5d5e0ad73275a321a7060850",
+        "78999ffe-2e44-4790-b67a-7a54714ced98.f32le": "b2b24f0b40cd65283949d58b2bcafd2cb13fc98390a7887daf713073bdf09c7e",
+        "82066976-d2e1-4f4b-88f6-1bd9656b947b.f32le": "87afdde626aa09a7f1cb7e4237e7e6538225ac2a670f33ccfd14e60ca7d447af",
+        "83f132ee-1116-4dcf-9e68-73a7876d1289.f32le": "5625d40e263cce9fcf9836d52c12d437e59931ab3d9eb5b4bbd507afe6b66339",
+        "85b203e0-c8f5-497f-807b-c46146f61cda.f32le": "b1efd3d0df46361ec424256350dfde12243c194e4b2c501f11b02d2fe96fc37e",
+        "86fb578b-b33b-4bbd-a8ce-029d6b1e451d.f32le": "f12f7b07fe6828c867c9c51a0c0b8b0ceb413ae5751c3ecbe2bb65b5a4c32b2d",
+        "8beca646-a433-47bb-aede-af1cdbc4e4b8.f32le": "071592f5176e6c34a235a8702ab212c7f876901ed591a09423a99417ad11cb52",
+        "8ce73b56-30ae-4314-ae55-621a53527dec.f32le": "dfd4167685d88c0961b79949bf0570f60d25118a068f95c639787d9132028a94",
+        "8d8c02e9-e461-4df8-9d7e-6034b6b8025e.f32le": "369386d129323016470083ad9c6d7e3095ed583e8b3187881187145ed685debb",
+        "9483542f-2015-4ce8-a5e9-269226266873.f32le": "cc6fbf484a7daccf55d253b9e4605c1803bf33a1155e39308e95d36815c1fbe7",
+        "9fc77964-728b-4997-8eb3-589e7af01930.f32le": "daff67a4d1ac9ae0fd60e39e8f1c13599d598720e4dbe6916539543445711dcf",
+        "a1970ff0-9181-41a4-9cd3-6df7451413ec.f32le": "efcb632eeb1b3d6b4c57480e6612d8240cc71193ff4a2cb453b01aba5319c602",
+        "a21bc93b-87a8-48da-ac7e-d9347ab16e9c.f32le": "fa4daad7e1cebe580fdf3d6700880b6f480f814ad1bba637366ba88512ef4b24",
+        "a31bec85-990c-4085-9f30-ddd0915ada07.f32le": "cf81268696cb2ae78cb8e4f66a37220528f41c4553f119cf9f7375e12c855201",
+        "a7c2e105-e6c1-419a-a0a4-a4da75aba88c.f32le": "f982bc28f77601616a03d48e9c95fee9e5787e78d7227ff5b3c16902f64696e4",
+        "a95e07e8-e87c-46aa-8870-9b431ebe8ae0.f32le": "5dcd0c0a8064970327e7667f21aff5c82ccc14bacda370d28ab4c160012a5218",
+        "a9d0752e-0fee-4ab1-8bb6-84cf416f4ef1.f32le": "2603e3aacede7130da5194624aabf3817b962281f40c6ca816f86956b1d622e3",
+        "ac62ce25-bdfe-4377-9177-c09ce2def5c2.f32le": "0dafb4298be4c6363f4cf283709e5d5e74535bccf66fc0d69fab0af40083b259",
+        "aed35543-2368-4a14-a27d-532e2a5b4529.f32le": "74644f2f0c469fe25f1e93a04a0a8b4c9f9ec023949521ee456dece5c63ccabf",
+        "b18cbbae-6cc0-44b1-a29e-9d5dd0597977.f32le": "2ae0b7e0afd9e798b362ca0d59b733a3dda2c6eab3c93435c2bf62cdcfd0e768",
+        "b46fb7d4-c854-49e1-8fda-967f99597674.f32le": "1c96e9345778b9816faf81fcda498c0261c7e12e3618534d23f16a9d4de92809",
+        "b58e6104-450f-4591-ac21-4d5ff867f0e1.f32le": "7fdb0e3e8bcd19dc43002cba86313d9a236642ca7e05d3f14705ca4144e749c8",
+        "b5a5790c-4eea-4619-928c-45ec2bf00b4c.f32le": "9b767aae4d465d770c2613b973774d42c2588aebf1c244a209c7ace4b832f975",
+        "c3290ecf-da88-418b-98f8-39b5e72995d9.f32le": "eb176eae0f86c4b7725688687e4be0ad715b0e065264ee1908856d909261b498",
+        "c9d6673a-e6e9-43d8-b60b-8666cd433e94.f32le": "65097928e35ca78bf79651de63a70cce0e63f65110ff23b70feb60a7c93a3077",
+        "ce1c9cde-699d-4970-bd42-c200affa0872.f32le": "ad25df8065e6b01ff6a40d3cf50d0a8ab35ce3cb1f9f22707bc06a46f15e6744",
+        "cffc5643-bed9-430f-bdb1-631d4ff05b82.f32le": "3b1d0a72cfd677d6b436a116e8318526e10a54aa269af464e64c7f74d4e87da8",
+        "d45c7b60-1266-4f62-bfba-5c0058c6a1e7.f32le": "cc96bca7c71afe00c0d82984d0130cf5c1573167cc68b2a4c646043afe51e760",
+        "d46a0df0-65d7-4adb-b06f-6a6e5ee1ab7f.f32le": "4bc3d014c1a3f0f6c480d193264c7311d4153704393013d660c4743e1101426b",
+        "d64461bb-c41b-4396-a671-caf846205b34.f32le": "e85e19e2ff7bbdf02e1255e393798464e25ad1856602317b701f5ba54664ce0c",
+        "d65dd592-ca4c-4ceb-8f08-760cdc185d6c.f32le": "fa9b203fe2541b2cae5bfabfdd9ac2b75d997eeef351a2cfd3c01666fd167389",
+        "d80c1ff1-62a8-48b2-948f-0fe8ffd8daf0.f32le": "e15d8f0013b4d06d3d052043bdf67a01b49949cdcc7bb5b2adc8ab129cbac9ab",
+        "d919fca4-f466-4fa3-b73c-ad2e7c425c4d.f32le": "54f26e32d43d023a5cc53df68ff45bd9506a88b0fdc5eb8f2cc90ef7c39a2de0",
+        "dd65f8e6-51c2-4a76-ac2d-f2a1dfdcbbfe.f32le": "5381361617b04fe1f6e344f8c8dff67b14bbb774761ade6d40c9994a760374ff",
+        "de7791b2-b857-41eb-9976-6e326695c49c.f32le": "ad9a97c85e6f0af4ce4ea9a3eac3cca4f72c35576fbbcd96228ab54df037f9f2",
+        "debb3ef6-f46b-45a5-864b-f6c7f948fcf5.f32le": "a29fa793ed93c06940819cc8d1d9f6eaad02b78bf84ef0eab7531392f28e8e62",
+        "e99cffab-eafd-4eef-ab83-fee985aa358c.f32le": "949b91ecf60256ce22b1906967df09c460926046b257f8daae03ce6415a379fa",
+        "ee2a7c98-e63a-4e94-886a-3e49edc4d31b.f32le": "010c0052aea367aba509d2a9e4a82340ed76023fe6cb51e3524f1feea10cb250",
+        "ef4aa746-0928-4470-ae4b-ff314897360b.f32le": "78f84f4aca9fbf8cc6ed0017a8904546ee01f0e9de50083cb701f8eefd4b4de7",
+        "f137afec-827e-4430-a0e7-49d847f7e1e8.f32le": "bf95f808d993e248376e12134ba6e9602f42fe917326ad96f69d2658000b64b5",
+        "faa8ad28-6bf2-4908-97a6-3bfdd55bd090.f32le": "f1b7b077402fdfcb776be63a642ff426113edf05c32fe35e593140410ac5aa39",
+        "fd833ffa-0e98-47a1-af11-9a2eeafdc651.f32le": "42d01fa3798d586560829226fc14e097c9c48a44135fab7baa7aa0b59922e031",
+        "manifest.json": "67cb5846e8d205f6601dcfd8354f72d420c10f266ecad8d5ade347c6803afdc4"
+      },
+      "historical": {
+        "A2.mp3": "20601d890f44a3c22499c7b61f52e571795df1fe5a01fac553dded7b6379e1d4",
+        "A3.mp3": "8e108fe228e34e32f6b4e61efff732eec53058a9e6f05a8d8e719598b132c4f9",
+        "A4.mp3": "a62df24a2c84cea8d18c1fa8aca7c18c877ba2b76a00a591256fa74d3ce54ac3",
+        "A5.mp3": "9e5cee1fe9cf68b7193623d46a27c8956e572c1ff234ca0e11599b556050dec6",
+        "C3.mp3": "bb70dd921d81b3dda561c19b5c029292ae5a6fba1947e364bf274218ce19a9d1",
+        "C4.mp3": "689eaa4c2fd7f29a2cc0e386eec462156d523a87d701269e5e2458e66056f4f6",
+        "C5.mp3": "2f5b0f7422063010fb379e684bfdf2daa3911dcd2251413d79fa2a53029fdc30",
+        "vocadito_1.wav": "b509768315efad8120183b48e01d6090f1649d5bcc691241940dc7a100274ab8",
+        "vocadito_1_f0.csv": "dd10beba57b94d37b1d3263f5deca3b780adc7ec90f1d43bb00099b02c2878e5"
+      },
+      "nahawand": {
+        "Nahawand_51.f32le": "7d6a18f44f00296e76be02a39cc4126846e18e746df6bcbc49d0bc40c21bd6ae",
+        "Nahawand_51.wav": "c2e38b0e82d71b0494a50a20bad74447aa7d2d6142cec6406d425206897b9b10",
+        "Nahawand_54.f32le": "5d66528d76c8f953ff94e11e247a737168fbf623516acb7889454bb3dc13ef19",
+        "Nahawand_54.wav": "b36cf7b2f58409d1cf25847a783b49c6f62b939e39da472c3bba4d8e0ef62afc",
+        "Nahawand_55.f32le": "d9b4a21e9de05665555be7ac75844172fa31b7610f1475f1859eb8d4b9383916",
+        "Nahawand_55.wav": "ff074996a4242057802fe12522b5d14c4b6a0e4c08ea615a012812a8b1fde6a3",
+        "Nahawand_Nahawand_51.npy": "f7184c58fc48f49f2107a95f8dd131de8c5ae8c8ffcb495fd4ec6ee201236e2a",
+        "Nahawand_Nahawand_54.npy": "8581ed419fe15bd2af06df723fe0fdcc77a1eefdd6aa4c11324b308dac5c4cc7",
+        "Nahawand_Nahawand_55.npy": "5e9def8832c3b04de2856b4858d220f7a75c90213719be8e69785b4477ff9745"
+      },
+      "maqam-beta": {
+        "Bayat_10.f32le": "f6386e08c75242d107da16b0d76f2b1f6481fe345050ce1be057e4a42d948f7b",
+        "Bayat_17.f32le": "00d864188da36319b168ce80c7ae1439ee8ddf7527e1fd5e87f561688ec1c7f1",
+        "Bayat_25.f32le": "620d57e151dd1fed89fcd192e892e42efc53755a339378bd8ef2e796c38413c3",
+        "Bayat_30.f32le": "7a00225e8ec239bbcea230132714dec2786534a05ac39e85252d4c643bf213e7",
+        "Bayat_38.f32le": "844943874d0ab60e857dc23b89172f6f5961264aa3bc975e2f235d536e1eac08",
+        "Hijaz_10.f32le": "342bbccff427b98ff93bde724e325c2a4e3747dd7e695c02f8ead936092c04ee",
+        "Hijaz_17.f32le": "eacedac2bd2a937ab7902d3389de696bebef294d0cd1617734e893e0db6c7085",
+        "Hijaz_25.f32le": "0472f1851e94d71a4c8831c255dd20865f758f9c0f35c017c83019b03cc0c6ed",
+        "Hijaz_30.f32le": "a9bf099325b4cc3c7ffcf9a5e35b7e69c4d790b3065b24332b9034d7d10998c3",
+        "Hijaz_38.f32le": "045c6155dedf7daf7b7149d9214db1369f8e031e7b950baadfe9b2cade1b3faf",
+        "Nahawand_10.f32le": "48375ca35c2fdd1c2fe6a3f64a52ad5e6c9c8f774e56cf5ff9f7f7f325cc09c7",
+        "Nahawand_17.f32le": "2fcb89dee28df21644339313b5ff0994f5a89127352e89ce0eb3d151695c4699",
+        "Nahawand_25.f32le": "1e6042e5458dd550456abf59b94272569e1f32e71bf212e83e2127815b760b42",
+        "Nahawand_30.f32le": "fdc2f7567c9ce71e51c36273de59f13f063ba58945b716ace0eabaf6e62bccfa",
+        "Nahawand_38.f32le": "e65a67c67977308141155ab7f30afb24a168048c3dcfb893fd84e4de3270b40a",
+        "Rast_10.f32le": "122c6a874786b67bb0be7d7e19d3f41719544ef0fc52986fd3b077dd6098108b",
+        "Rast_17.f32le": "e8b7ab1d031df5bad4660e478187e2787c6e19d203ecdfe908e3beef2f4fa698",
+        "Rast_25.f32le": "c04f6e5ca0fd4130e1c21e1692d7b31adef3e999b64dc7b045a66f72e9b168e0",
+        "Rast_30.f32le": "ef611973b058d987b3d83c67e49060b89703ff275d002938c3358c18cfaf0385",
+        "Rast_38.f32le": "cb3884f0da8dfb2f66c7bbb348184abedad536fd9a6dd60f19a0f8921f6b12c8"
+      }
+    }
+  },
+  "pitch": {
+    "seeds": {
+      "fifth": 3402709618,
+      "notes": 2077680678
+    },
+    "versions": {
+      "v41": {
+        "hopMs": 85,
+        "fifth": {
+          "total": 280,
+          "within15": 5,
+          "missed": 120,
+          "over100": 155
+        },
+        "shortNotes": {
+          "byDuration": {
+            "55": {
+              "eligible": 24,
+              "within15": 4
+            },
+            "70": {
+              "eligible": 24,
+              "within15": 4
+            },
+            "90": {
+              "eligible": 24,
+              "within15": 7
+            },
+            "115": {
+              "eligible": 24,
+              "within15": 8
+            },
+            "145": {
+              "eligible": 24,
+              "within15": 18
+            },
+            "180": {
+              "eligible": 24,
+              "within15": 23
+            }
+          },
+          "falseEvents": 0
+        },
+        "mir1k": {
+          "totals": {
+            "voiced": 1152,
+            "unvoiced": 554,
+            "rawWithin15": 737,
+            "rawWithin50": 1027,
+            "rawFalseVoiced": 57,
+            "shownWithin15": 575,
+            "shownWithin50": 784,
+            "shownFalseVoiced": 44,
+            "rawOctaveErrors": 4,
+            "shownOctaveErrors": 0,
+            "rawAbstentions": 83,
+            "shownAbstentions": 340
+          },
+          "cents": {
+            "raw": {
+              "frames": 1069,
+              "mean": 18.632921954483056,
+              "median": 10.276039250901336,
+              "p95": 42.4080117851573
+            },
+            "shown": {
+              "frames": 812,
+              "mean": 13.875967705723149,
+              "median": 9.996100371415698,
+              "p95": 37.8621349070966
+            }
+          }
+        },
+        "mir1kNoisy12dB": {
+          "totals": {
+            "voiced": 1152,
+            "unvoiced": 554,
+            "rawWithin15": 623,
+            "rawWithin50": 839,
+            "rawFalseVoiced": 4,
+            "shownWithin15": 415,
+            "shownWithin50": 552,
+            "shownFalseVoiced": 3,
+            "rawOctaveErrors": 2,
+            "shownOctaveErrors": 0,
+            "rawAbstentions": 295,
+            "shownAbstentions": 593
+          },
+          "cents": {
+            "raw": {
+              "frames": 857,
+              "mean": 14.806342692438639,
+              "median": 9.67011263781371,
+              "p95": 30.842602213020662
+            },
+            "shown": {
+              "frames": 559,
+              "mean": 11.35333066963525,
+              "median": 9.67011263781371,
+              "p95": 27.392023223379933
+            }
+          }
+        }
+      },
+      "v5": {
+        "hopMs": 50,
+        "fifth": {
+          "total": 280,
+          "within15": 266,
+          "missed": 11,
+          "over100": 3
+        },
+        "shortNotes": {
+          "byDuration": {
+            "55": {
+              "eligible": 24,
+              "within15": 9
+            },
+            "70": {
+              "eligible": 24,
+              "within15": 13
+            },
+            "90": {
+              "eligible": 24,
+              "within15": 19
+            },
+            "115": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "145": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "180": {
+              "eligible": 24,
+              "within15": 24
+            }
+          },
+          "falseEvents": 0
+        },
+        "mir1k": {
+          "totals": {
+            "voiced": 1152,
+            "unvoiced": 554,
+            "rawWithin15": 807,
+            "rawWithin50": 1055,
+            "rawFalseVoiced": 33,
+            "shownWithin15": 642,
+            "shownWithin50": 905,
+            "shownFalseVoiced": 24,
+            "rawOctaveErrors": 2,
+            "shownOctaveErrors": 1,
+            "rawAbstentions": 70,
+            "shownAbstentions": 211
+          },
+          "cents": {
+            "raw": {
+              "frames": 1082,
+              "mean": 14.449654541510336,
+              "median": 8.700485104145557,
+              "p95": 33.728525473665265
+            },
+            "shown": {
+              "frames": 941,
+              "mean": 16.19173608068917,
+              "median": 10.328754239644674,
+              "p95": 41.61796739263503
+            }
+          }
+        },
+        "mir1kNoisy12dB": {
+          "totals": {
+            "voiced": 1152,
+            "unvoiced": 554,
+            "rawWithin15": 796,
+            "rawWithin50": 1028,
+            "rawFalseVoiced": 17,
+            "shownWithin15": 614,
+            "shownWithin50": 868,
+            "shownFalseVoiced": 13,
+            "rawOctaveErrors": 2,
+            "shownOctaveErrors": 1,
+            "rawAbstentions": 103,
+            "shownAbstentions": 256
+          },
+          "cents": {
+            "raw": {
+              "frames": 1049,
+              "mean": 13.895581293328316,
+              "median": 8.61086990692929,
+              "p95": 31.03771910585367
+            },
+            "shown": {
+              "frames": 896,
+              "mean": 15.386636030597204,
+              "median": 10.21844701652099,
+              "p95": 38.668292074554785
+            }
+          }
+        }
+      },
+      "v6Reference": {
+        "hopMs": 50,
+        "fifth": {
+          "total": 280,
+          "within15": 267,
+          "missed": 10,
+          "over100": 3
+        },
+        "shortNotes": {
+          "byDuration": {
+            "55": {
+              "eligible": 24,
+              "within15": 9
+            },
+            "70": {
+              "eligible": 24,
+              "within15": 13
+            },
+            "90": {
+              "eligible": 24,
+              "within15": 19
+            },
+            "115": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "145": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "180": {
+              "eligible": 24,
+              "within15": 24
+            }
+          },
+          "falseEvents": 0
+        },
+        "mir1k": {
+          "totals": {
+            "voiced": 1152,
+            "unvoiced": 554,
+            "rawWithin15": 807,
+            "rawWithin50": 1055,
+            "rawFalseVoiced": 33,
+            "shownWithin15": 642,
+            "shownWithin50": 905,
+            "shownFalseVoiced": 24,
+            "rawOctaveErrors": 2,
+            "shownOctaveErrors": 1,
+            "rawAbstentions": 70,
+            "shownAbstentions": 211
+          },
+          "cents": {
+            "raw": {
+              "frames": 1082,
+              "mean": 14.449654541510336,
+              "median": 8.700485104145557,
+              "p95": 33.728525473665265
+            },
+            "shown": {
+              "frames": 941,
+              "mean": 16.19173608068917,
+              "median": 10.328754239644674,
+              "p95": 41.61796739263503
+            }
+          }
+        },
+        "mir1kNoisy12dB": {
+          "totals": {
+            "voiced": 1152,
+            "unvoiced": 554,
+            "rawWithin15": 796,
+            "rawWithin50": 1028,
+            "rawFalseVoiced": 17,
+            "shownWithin15": 614,
+            "shownWithin50": 868,
+            "shownFalseVoiced": 13,
+            "rawOctaveErrors": 2,
+            "shownOctaveErrors": 1,
+            "rawAbstentions": 103,
+            "shownAbstentions": 256
+          },
+          "cents": {
+            "raw": {
+              "frames": 1049,
+              "mean": 13.895581293328316,
+              "median": 8.61086990692929,
+              "p95": 31.03771910585367
+            },
+            "shown": {
+              "frames": 896,
+              "mean": 15.386636030597204,
+              "median": 10.21844701652099,
+              "p95": 38.668292074554785
+            }
+          }
+        }
+      },
+      "v6Candidate": {
+        "hopMs": 50,
+        "fifth": {
+          "total": 280,
+          "within15": 267,
+          "missed": 10,
+          "over100": 3
+        },
+        "shortNotes": {
+          "byDuration": {
+            "55": {
+              "eligible": 24,
+              "within15": 9
+            },
+            "70": {
+              "eligible": 24,
+              "within15": 13
+            },
+            "90": {
+              "eligible": 24,
+              "within15": 19
+            },
+            "115": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "145": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "180": {
+              "eligible": 24,
+              "within15": 24
+            }
+          },
+          "falseEvents": 0
+        },
+        "mir1k": {
+          "totals": {
+            "voiced": 1152,
+            "unvoiced": 554,
+            "rawWithin15": 807,
+            "rawWithin50": 1055,
+            "rawFalseVoiced": 33,
+            "shownWithin15": 642,
+            "shownWithin50": 905,
+            "shownFalseVoiced": 24,
+            "rawOctaveErrors": 2,
+            "shownOctaveErrors": 1,
+            "rawAbstentions": 70,
+            "shownAbstentions": 211
+          },
+          "cents": {
+            "raw": {
+              "frames": 1082,
+              "mean": 14.449654541510336,
+              "median": 8.700485104145557,
+              "p95": 33.728525473665265
+            },
+            "shown": {
+              "frames": 941,
+              "mean": 16.19173608068917,
+              "median": 10.328754239644674,
+              "p95": 41.61796739263503
+            }
+          }
+        },
+        "mir1kNoisy12dB": {
+          "totals": {
+            "voiced": 1152,
+            "unvoiced": 554,
+            "rawWithin15": 796,
+            "rawWithin50": 1028,
+            "rawFalseVoiced": 17,
+            "shownWithin15": 614,
+            "shownWithin50": 868,
+            "shownFalseVoiced": 13,
+            "rawOctaveErrors": 2,
+            "shownOctaveErrors": 1,
+            "rawAbstentions": 103,
+            "shownAbstentions": 256
+          },
+          "cents": {
+            "raw": {
+              "frames": 1049,
+              "mean": 13.895581293328316,
+              "median": 8.61086990692929,
+              "p95": 31.03771910585367
+            },
+            "shown": {
+              "frames": 896,
+              "mean": 15.386636030597204,
+              "median": 10.21844701652099,
+              "p95": 38.668292074554785
+            }
+          }
+        }
+      }
+    }
+  },
+  "historicalCompatibility": {
+    "real": {
+      "v41": {
+        "piano": {
+          "keys": [
+            "A2",
+            "C3",
+            "A3",
+            "C4",
+            "A4",
+            "C5",
+            "A5"
+          ],
+          "windows": 140,
+          "detected": 137,
+          "within50OfNominal": 137
+        },
+        "vocals": {
+          "raw": {
+            "voiced": 252,
+            "unvoiced": 138,
+            "falseVoiced": 6,
+            "detectedVoiced": 229,
+            "within15": 192,
+            "within50": 220,
+            "medianAbsCents": 5.479708737943167,
+            "p95AbsCents": 39.87812934550304
+          },
+          "displayed": {
+            "voiced": 252,
+            "unvoiced": 138,
+            "falseVoiced": 6,
+            "detectedVoiced": 175,
+            "within15": 147,
+            "within50": 170,
+            "medianAbsCents": 5.359368310062855,
+            "p95AbsCents": 39.31201228395961
+          }
+        }
+      },
+      "v5previous": {
+        "piano": {
+          "keys": [
+            "A2",
+            "C3",
+            "A3",
+            "C4",
+            "A4",
+            "C5",
+            "A5"
+          ],
+          "windows": 140,
+          "detected": 137,
+          "within50OfNominal": 137
+        },
+        "vocals": {
+          "raw": {
+            "voiced": 252,
+            "unvoiced": 138,
+            "falseVoiced": 1,
+            "detectedVoiced": 233,
+            "within15": 204,
+            "within50": 226,
+            "medianAbsCents": 4.424687024972112,
+            "p95AbsCents": 34.405149841409994
+          },
+          "displayed": {
+            "voiced": 252,
+            "unvoiced": 138,
+            "falseVoiced": 1,
+            "detectedVoiced": 177,
+            "within15": 155,
+            "within50": 173,
+            "medianAbsCents": 4.6747108255162875,
+            "p95AbsCents": 34.405149841409994
+          }
+        }
+      },
+      "v5": {
+        "piano": {
+          "keys": [
+            "A2",
+            "C3",
+            "A3",
+            "C4",
+            "A4",
+            "C5",
+            "A5"
+          ],
+          "windows": 140,
+          "detected": 137,
+          "within50OfNominal": 137
+        },
+        "vocals": {
+          "raw": {
+            "voiced": 252,
+            "unvoiced": 138,
+            "falseVoiced": 1,
+            "detectedVoiced": 233,
+            "within15": 204,
+            "within50": 226,
+            "medianAbsCents": 4.424687024972112,
+            "p95AbsCents": 34.405149841409994
+          },
+          "displayed": {
+            "voiced": 252,
+            "unvoiced": 138,
+            "falseVoiced": 1,
+            "detectedVoiced": 177,
+            "within15": 155,
+            "within50": 173,
+            "medianAbsCents": 4.6747108255162875,
+            "p95AbsCents": 34.405149841409994
+          }
+        }
+      }
+    },
+    "seed": "0x51da6e3"
+  },
+  "browser": {
+    "input": "virtual or synthesized WebAudio",
+    "chromium": {
+      "chromium": "156.0.8078.79",
+      "viewportsPx": [
+        320,
+        390,
+        768,
+        1280
+      ],
+      "desktop": {
+        "referenceHzMeasured": 444.6845289541919,
+        "maskedFrames": 24,
+        "capturedFrames": 38
+      },
+      "mobileEmulation": {
+        "referenceHzMeasured": 444.7452229299363,
+        "maskedFrames": 24,
+        "capturedFrames": 37
+      },
+      "evidenceAndExport": {
+        "csvRows": 53,
+        "jsonEngineVersion": 6,
+        "nonLocalRequests": []
+      },
+      "syntheticAudioToDOM": {
+        "v41": {
+          "trials": [
+            160.5,
+            141.19999999925494,
+            128,
+            111.90000000037253,
+            154.29999999981374,
+            137.59999999962747,
+            119.3999999994412,
+            189.30000000074506,
+            146.8999999994412,
+            129.80000000074506,
+            112.59999999962747,
+            156.09999999962747
+          ],
+          "medianMs": 139.3999999994412,
+          "maxMs": 189.30000000074506
+        },
+        "v6Reference": {
+          "trials": [
+            150.90000000037253,
+            92.20000000018626,
+            119.29999999981374,
+            106.19999999925494,
+            98.79999999981374,
+            131.40000000037253,
+            114.90000000037253,
+            98.09999999962747,
+            92,
+            123.09999999962747,
+            107.6000000005588,
+            101.80000000074506
+          ],
+          "medianMs": 106.89999999990687,
+          "maxMs": 150.90000000037253
+        },
+        "v6Candidate": {
+          "trials": [
+            96.09999999962747,
+            93.3999999994412,
+            118.90000000037253,
+            106.30000000074506,
+            99.79999999981374,
+            132.3999999994412,
+            116.8999999994412,
+            96.1000000005588,
+            139.90000000037253,
+            123.90000000037253,
+            105.70000000018626,
+            99.09999999962747
+          ],
+          "medianMs": 106.00000000046566,
+          "maxMs": 139.90000000037253
+        }
+      },
+      "shortNoteCaptureFrames": {
+        "330": 2,
+        "550": 1
+      },
+      "browserTiming": {
+        "v41": {
+          "work": {
+            "n": 96,
+            "medianMs": 0.7000000001862645,
+            "p95Ms": 1.300000000745058,
+            "meanMs": 0.7843750002405917
+          },
+          "interval": {
+            "n": 94,
+            "medianMs": 85.0,
+            "p95Ms": 85.1000000005588,
+            "meanMs": 84.99893617020682
+          },
+          "workPerSecond": {
+            "n": 2,
+            "medianMs": 9.06155348190141,
+            "p95Ms": 9.436795999469686,
+            "meanMs": 9.249174740685547
+          }
+        },
+        "v6Reference": {
+          "work": {
+            "n": 163,
+            "medianMs": 0.2999999998137355,
+            "p95Ms": 1.199999999254942,
+            "meanMs": 0.4736196316858651
+          },
+          "interval": {
+            "n": 161,
+            "medianMs": 50.0,
+            "p95Ms": 50.09999999962747,
+            "meanMs": 50.0
+          },
+          "workPerSecond": {
+            "n": 2,
+            "medianMs": 9.324999994365498,
+            "p95Ms": 9.728395058830946,
+            "meanMs": 9.526697526598223
+          }
+        },
+        "v6Candidate": {
+          "work": {
+            "n": 163,
+            "medianMs": 0.40000000037252903,
+            "p95Ms": 1.300000000745058,
+            "meanMs": 0.5466257669774393
+          },
+          "interval": {
+            "n": 161,
+            "medianMs": 50.0,
+            "p95Ms": 50.19999999925494,
+            "meanMs": 50.0
+          },
+          "workPerSecond": {
+            "n": 2,
+            "medianMs": 10.494086276033807,
+            "p95Ms": 11.474713134128493,
+            "meanMs": 10.984399705081149
+          }
+        }
+      },
+      "endurance": {
+        "v6Reference": {
+          "liveSecondsRequested": 45,
+          "capturedFrames": 920,
+          "rendererTaskSeconds": 1.409254,
+          "heapGrowthBytesAfterGC": 348484,
+          "performance": {
+            "sampleRate": 44100,
+            "windowSamples": 4096,
+            "windowMs": 92.87981859410431,
+            "intervalMs": 50,
+            "frames": 920,
+            "dspMedianMs": 0.10000000055879354,
+            "dspP95Ms": 0.20000000018626451,
+            "callbackP95Ms": 1.1000000005587935,
+            "intervalP95Ms": 50.10000000055879
+          },
+          "accelerated": {
+            "submitted": 48000,
+            "retained": 20400,
+            "dropped": 27600,
+            "JSONRoundTrip": true
+          }
+        },
+        "v6Candidate": {
+          "liveSecondsRequested": 45,
+          "capturedFrames": 921,
+          "rendererTaskSeconds": 1.4891649999999998,
+          "heapGrowthBytesAfterGC": 348828,
+          "performance": {
+            "sampleRate": 44100,
+            "windowSamples": 4096,
+            "windowMs": 92.87981859410431,
+            "intervalMs": 50,
+            "frames": 921,
+            "dspMedianMs": 0.09999999962747097,
+            "dspP95Ms": 0.20000000018626451,
+            "callbackP95Ms": 1.2999999998137355,
+            "intervalP95Ms": 50.19999999925494
+          },
+          "accelerated": {
+            "submitted": 48000,
+            "retained": 20400,
+            "dropped": 27600,
+            "JSONRoundTrip": true
+          }
+        }
+      }
+    },
+    "chrome": {
+      "chromium": "158.0.8127.88",
+      "viewportsPx": [
+        320,
+        390,
+        768,
+        1280
+      ],
+      "desktop": {
+        "referenceHzMeasured": 444.7452229299363,
+        "maskedFrames": 24,
+        "capturedFrames": 38
+      },
+      "mobileEmulation": {
+        "referenceHzMeasured": 444.6845289541919,
+        "maskedFrames": 23,
+        "capturedFrames": 37
+      },
+      "evidenceAndExport": {
+        "csvRows": 53,
+        "jsonEngineVersion": 6,
+        "nonLocalRequests": []
+      },
+      "syntheticAudioToDOM": {
+        "v41": {
+          "trials": [
+            147.79999999981374,
+            138.79999999981374,
+            128.5,
+            192.6000000005588,
+            154,
+            136.90000000037253,
+            120.3999999994412,
+            187,
+            143.79999999981374,
+            133.40000000037253,
+            181.69999999925494,
+            154.20000000018626
+          ],
+          "medianMs": 145.79999999981374,
+          "maxMs": 192.6000000005588
+        },
+        "v5": {
+          "trials": [
+            105.29999999981374,
+            134.90000000037253,
+            124.59999999962747,
+            104.80000000074506,
+            101.29999999981374,
+            125,
+            116.09999999962747,
+            98.3999999994412,
+            141.1000000005588,
+            123.6000000005588,
+            103.79999999981374,
+            100.5
+          ],
+          "medianMs": 110.6999999997206,
+          "maxMs": 141.1000000005588
+        },
+        "v6": {
+          "trials": [
+            99.20000000018626,
+            93,
+            121.19999999925494,
+            104.70000000018626,
+            99.8999999994412,
+            132.20000000018626,
+            115.70000000018626,
+            98,
+            139.5,
+            124.29999999981374,
+            108.29999999981374,
+            100.29999999981374
+          ],
+          "medianMs": 106.5,
+          "maxMs": 139.5
+        }
+      },
+      "shortNoteCaptureFrames": {
+        "330": 3,
+        "550": 1
+      }
+    },
+    "edge": {
+      "chromium": "158.0.4370.45",
+      "viewportsPx": [
+        320,
+        390,
+        768,
+        1280
+      ],
+      "desktop": {
+        "referenceHzMeasured": 444.70588235294116,
+        "maskedFrames": 24,
+        "capturedFrames": 38
+      },
+      "mobileEmulation": {
+        "referenceHzMeasured": 444.6845289541919,
+        "maskedFrames": 23,
+        "capturedFrames": 36
+      },
+      "evidenceAndExport": {
+        "csvRows": 53,
+        "jsonEngineVersion": 6,
+        "nonLocalRequests": []
+      },
+      "syntheticAudioToDOM": {
+        "v41": {
+          "trials": [
+            149.5,
+            143.09999999962747,
+            127.80000000074506,
+            111,
+            152,
+            136.8999999994412,
+            116.70000000018626,
+            187.59999999962747,
+            140.59999999962747,
+            127.09999999962747,
+            109.80000000074506,
+            147.40000000037253
+          ],
+          "medianMs": 138.74999999953434,
+          "maxMs": 187.59999999962747
+        },
+        "v5": {
+          "trials": [
+            105.1000000005588,
+            139.30000000074506,
+            122.69999999925494,
+            103.1000000005588,
+            150.6000000005588,
+            132.6000000005588,
+            114.29999999981374,
+            103.1000000005588,
+            136.40000000037253,
+            122.20000000018626,
+            145.40000000037253,
+            101.40000000037253
+          ],
+          "medianMs": 122.4499999997206,
+          "maxMs": 150.6000000005588
+        },
+        "v6": {
+          "trials": [
+            99.59999999962747,
+            134.59999999962747,
+            123.5,
+            105.40000000037253,
+            101.80000000074506,
+            131.29999999981374,
+            115.1000000005588,
+            99.3999999994412,
+            139.5,
+            126.79999999981374,
+            97.70000000018626,
+            101.1000000005588
+          ],
+          "medianMs": 110.25000000046566,
+          "maxMs": 139.5
+        }
+      },
+      "shortNoteCaptureFrames": {
+        "330": 2,
+        "550": 1
+      }
+    },
+    "firefox": {
+      "firefox": "153.5.1",
+      "source": "virtual microphone",
+      "permissionDenied": true,
+      "stopRestoresControls": true,
+      "referenceExcluded": true,
+      "exportedRows": 11
+    },
+    "deviceTls": {
+      "startup": {
+        "requestedBeforeResume": true,
+        "clearPreservesPermissionStatus": true,
+        "stopReleasesTrack": true,
+        "latePermissionReleasesTrack": true,
+        "stopBeforeResumeReleasesTrack": true,
+        "abortedResumeCannotStartCapture": true,
+        "endedBeforeResumeClearsPendingStart": true,
+        "noUncaughtErrors": true
+      },
+      "https": {
+        "trustedTLSClient": true,
+        "browserCertificatePin": true,
+        "blockedPrivatePaths": 2,
+        "secureCaptureAndExport": true,
+        "nonLocalRequests": 0
+      }
+    },
+    "physicalDevicesTested": 0
+  },
+  "maqam": {
+    "cairoDiagnostics": {
+      "scope": "Historical diagnostic; supplied annotated tonic quantized to UI; recording-level labels and derived pitch.",
+      "metadataSha256": "e79c5e1c9691f23f412b036c59b644ee014c552cc75674c2fd0ee4082c1ed8a3",
+      "manifestSha256": "67cb5846e8d205f6601dcfd8354f72d420c10f266ecad8d5ade347c6803afdc4",
+      "tracks": 66,
+      "periodMs": 10,
+      "results": {
+        "reference": {
+          "byMode": {
+            "hijaz": {
+              "tracks": 4,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 4,
+              "proposedMs": 0,
+              "changes": 0
+            },
+            "bayati": {
+              "tracks": 23,
+              "correct": 1,
+              "wrong": 0,
+              "abstained": 22,
+              "proposedMs": 1050,
+              "changes": 0
+            },
+            "saba": {
+              "tracks": 11,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 11,
+              "proposedMs": 0,
+              "changes": 0
+            },
+            "rast": {
+              "tracks": 18,
+              "correct": 3,
+              "wrong": 1,
+              "abstained": 14,
+              "proposedMs": 7450,
+              "changes": 0
+            },
+            "husayni": {
+              "tracks": 8,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 8,
+              "proposedMs": 0,
+              "changes": 0
+            },
+            "rasd al-dhil": {
+              "tracks": 1,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 1,
+              "proposedMs": 0,
+              "changes": 0
+            },
+            "muhayyar sikah": {
+              "tracks": 1,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 1,
+              "proposedMs": 0,
+              "changes": 0
+            }
+          },
+          "groups": {
+            "supported": {
+              "tracks": 45,
+              "correct": 4,
+              "wrong": 1,
+              "abstained": 40,
+              "proposedMs": 8500,
+              "changes": 0
+            },
+            "outOfScope": {
+              "tracks": 21,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 21,
+              "proposedMs": 0,
+              "changes": 0
+            }
+          },
+          "unrecognizedMs": {
+            "tonic": 108200,
+            "short": 7973700,
+            "cadence": 3974300,
+            "outside": 1307750,
+            "ambiguous": 28700,
+            "confirm": 17350,
+            "degrees": 124000
+          }
+        },
+        "omitCadenceGate": {
+          "byMode": {
+            "hijaz": {
+              "tracks": 4,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 4,
+              "proposedMs": 0,
+              "changes": 0
+            },
+            "bayati": {
+              "tracks": 23,
+              "correct": 5,
+              "wrong": 0,
+              "abstained": 18,
+              "proposedMs": 7200,
+              "changes": 0
+            },
+            "saba": {
+              "tracks": 11,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 11,
+              "proposedMs": 0,
+              "changes": 0
+            },
+            "rast": {
+              "tracks": 18,
+              "correct": 3,
+              "wrong": 1,
+              "abstained": 14,
+              "proposedMs": 15500,
+              "changes": 0
+            },
+            "husayni": {
+              "tracks": 8,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 8,
+              "proposedMs": 0,
+              "changes": 0
+            },
+            "rasd al-dhil": {
+              "tracks": 1,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 1,
+              "proposedMs": 0,
+              "changes": 0
+            },
+            "muhayyar sikah": {
+              "tracks": 1,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 1,
+              "proposedMs": 0,
+              "changes": 0
+            }
+          },
+          "groups": {
+            "supported": {
+              "tracks": 45,
+              "correct": 8,
+              "wrong": 1,
+              "abstained": 36,
+              "proposedMs": 22700,
+              "changes": 0
+            },
+            "outOfScope": {
+              "tracks": 21,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 21,
+              "proposedMs": 0,
+              "changes": 0
+            }
+          },
+          "unrecognizedMs": {
+            "tonic": 108200,
+            "short": 7973700,
+            "outside": 5121800,
+            "degrees": 244100,
+            "confirm": 32400,
+            "ambiguous": 39600
+          }
+        },
+        "rankBothUpperVariants": {
+          "byMode": {
+            "hijaz": {
+              "tracks": 4,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 4,
+              "proposedMs": 0,
+              "changes": 0
+            },
+            "bayati": {
+              "tracks": 23,
+              "correct": 1,
+              "wrong": 1,
+              "abstained": 21,
+              "proposedMs": 3300,
+              "changes": 0
+            },
+            "saba": {
+              "tracks": 11,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 11,
+              "proposedMs": 0,
+              "changes": 0
+            },
+            "rast": {
+              "tracks": 18,
+              "correct": 3,
+              "wrong": 1,
+              "abstained": 14,
+              "proposedMs": 7450,
+              "changes": 0
+            },
+            "husayni": {
+              "tracks": 8,
+              "correct": 0,
+              "wrong": 1,
+              "abstained": 7,
+              "proposedMs": 1800,
+              "changes": 0
+            },
+            "rasd al-dhil": {
+              "tracks": 1,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 1,
+              "proposedMs": 0,
+              "changes": 0
+            },
+            "muhayyar sikah": {
+              "tracks": 1,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 1,
+              "proposedMs": 0,
+              "changes": 0
+            }
+          },
+          "groups": {
+            "supported": {
+              "tracks": 45,
+              "correct": 4,
+              "wrong": 2,
+              "abstained": 39,
+              "proposedMs": 10750,
+              "changes": 0
+            },
+            "outOfScope": {
+              "tracks": 21,
+              "correct": 0,
+              "wrong": 1,
+              "abstained": 20,
+              "proposedMs": 1800,
+              "changes": 0
+            }
+          },
+          "unrecognizedMs": {
+            "tonic": 108200,
+            "short": 7973700,
+            "cadence": 3974300,
+            "outside": 1267500,
+            "ambiguous": 28750,
+            "confirm": 26400,
+            "degrees": 151100
+          }
+        }
+      }
+    },
+    "offlineModels": {
+      "dataCommit": "a6554e4f4cfa0ed741fffddfb6b7ccdc291ba5e8",
+      "sha256": {
+        "oud": "542e7e75b37a0838342adac4e0b6db25bc07d2bdf13ace12bf51b0837f0d4213",
+        "maqam478": "cef4a795498092406c6cc997fb188a19e6449a6b4c1f2107f02ccff5a6be3b7e"
+      },
+      "seed": 47,
+      "splits": {
+        "oudTraining": {
+          "bayati": 14,
+          "hijaz": 15,
+          "nahawand": 15,
+          "rast": 18
+        },
+        "oudCalibration": {
+          "bayati": 3,
+          "hijaz": 4,
+          "nahawand": 3,
+          "rast": 6
+        },
+        "recitationTransfer": {
+          "ajam": 57,
+          "bayati": 53,
+          "hijaz": 66,
+          "kurd": 52,
+          "nahawand": 49,
+          "rast": 63,
+          "saba": 59,
+          "sikah": 56
+        }
+      },
+      "oudArtists": {
+        "training": 14,
+        "calibration": 4
+      },
+      "priorRecitationIDsExcluded": [
+        "Bayat_10",
+        "Bayat_17",
+        "Bayat_25",
+        "Bayat_30",
+        "Bayat_38",
+        "Hijaz_10",
+        "Hijaz_17",
+        "Hijaz_25",
+        "Hijaz_30",
+        "Hijaz_38",
+        "Nahawand_10",
+        "Nahawand_17",
+        "Nahawand_25",
+        "Nahawand_30",
+        "Nahawand_38",
+        "Nahawand_51",
+        "Nahawand_54",
+        "Nahawand_55",
+        "Rast_10",
+        "Rast_17",
+        "Rast_25",
+        "Rast_30",
+        "Rast_38"
+      ],
+      "versions": {
+        "numpy": "2.3.5",
+        "sklearn": "1.8.0"
+      },
+      "seconds": 0.2831510989999515,
+      "models": {
+        "rulesTemplate": {
+          "developmentMarginCutoff": 0.011687440935861437,
+          "warnings": [],
+          "developmentCalibration": {
+            "bayati": {
+              "tracks": 3,
+              "correct": 0,
+              "wrong": 1,
+              "abstained": 2,
+              "forcedCorrect": 1
+            },
+            "hijaz": {
+              "tracks": 4,
+              "correct": 1,
+              "wrong": 0,
+              "abstained": 3,
+              "forcedCorrect": 2
+            },
+            "nahawand": {
+              "tracks": 3,
+              "correct": 1,
+              "wrong": 0,
+              "abstained": 2,
+              "forcedCorrect": 1
+            },
+            "rast": {
+              "tracks": 6,
+              "correct": 4,
+              "wrong": 1,
+              "abstained": 1,
+              "forcedCorrect": 5
+            }
+          },
+          "crossCorpusTransfer": {
+            "ajam": {
+              "tracks": 57,
+              "correct": 0,
+              "wrong": 8,
+              "abstained": 49,
+              "forcedCorrect": 0
+            },
+            "bayati": {
+              "tracks": 53,
+              "correct": 9,
+              "wrong": 0,
+              "abstained": 44,
+              "forcedCorrect": 40
+            },
+            "hijaz": {
+              "tracks": 66,
+              "correct": 41,
+              "wrong": 6,
+              "abstained": 19,
+              "forcedCorrect": 48
+            },
+            "kurd": {
+              "tracks": 52,
+              "correct": 0,
+              "wrong": 30,
+              "abstained": 22,
+              "forcedCorrect": 0
+            },
+            "nahawand": {
+              "tracks": 49,
+              "correct": 13,
+              "wrong": 1,
+              "abstained": 35,
+              "forcedCorrect": 35
+            },
+            "rast": {
+              "tracks": 63,
+              "correct": 25,
+              "wrong": 0,
+              "abstained": 38,
+              "forcedCorrect": 61
+            },
+            "saba": {
+              "tracks": 59,
+              "correct": 0,
+              "wrong": 15,
+              "abstained": 44,
+              "forcedCorrect": 0
+            },
+            "sikah": {
+              "tracks": 56,
+              "correct": 0,
+              "wrong": 45,
+              "abstained": 11,
+              "forcedCorrect": 0
+            }
+          }
+        },
+        "statisticalCentroid": {
+          "developmentMarginCutoff": 0.25146002770582565,
+          "warnings": [],
+          "developmentCalibration": {
+            "bayati": {
+              "tracks": 3,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 3,
+              "forcedCorrect": 3
+            },
+            "hijaz": {
+              "tracks": 4,
+              "correct": 0,
+              "wrong": 2,
+              "abstained": 2,
+              "forcedCorrect": 1
+            },
+            "nahawand": {
+              "tracks": 3,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 3,
+              "forcedCorrect": 2
+            },
+            "rast": {
+              "tracks": 6,
+              "correct": 4,
+              "wrong": 2,
+              "abstained": 0,
+              "forcedCorrect": 4
+            }
+          },
+          "crossCorpusTransfer": {
+            "ajam": {
+              "tracks": 57,
+              "correct": 0,
+              "wrong": 49,
+              "abstained": 8,
+              "forcedCorrect": 0
+            },
+            "bayati": {
+              "tracks": 53,
+              "correct": 3,
+              "wrong": 38,
+              "abstained": 12,
+              "forcedCorrect": 8
+            },
+            "hijaz": {
+              "tracks": 66,
+              "correct": 0,
+              "wrong": 53,
+              "abstained": 13,
+              "forcedCorrect": 5
+            },
+            "kurd": {
+              "tracks": 52,
+              "correct": 0,
+              "wrong": 39,
+              "abstained": 13,
+              "forcedCorrect": 0
+            },
+            "nahawand": {
+              "tracks": 49,
+              "correct": 4,
+              "wrong": 22,
+              "abstained": 23,
+              "forcedCorrect": 14
+            },
+            "rast": {
+              "tracks": 63,
+              "correct": 53,
+              "wrong": 2,
+              "abstained": 8,
+              "forcedCorrect": 58
+            },
+            "saba": {
+              "tracks": 59,
+              "correct": 0,
+              "wrong": 26,
+              "abstained": 33,
+              "forcedCorrect": 0
+            },
+            "sikah": {
+              "tracks": 56,
+              "correct": 0,
+              "wrong": 41,
+              "abstained": 15,
+              "forcedCorrect": 0
+            }
+          }
+        },
+        "orderedMarkov": {
+          "developmentMarginCutoff": 0.04122019935745702,
+          "warnings": [],
+          "developmentCalibration": {
+            "bayati": {
+              "tracks": 3,
+              "correct": 0,
+              "wrong": 2,
+              "abstained": 1,
+              "forcedCorrect": 0
+            },
+            "hijaz": {
+              "tracks": 4,
+              "correct": 1,
+              "wrong": 1,
+              "abstained": 2,
+              "forcedCorrect": 3
+            },
+            "nahawand": {
+              "tracks": 3,
+              "correct": 1,
+              "wrong": 0,
+              "abstained": 2,
+              "forcedCorrect": 2
+            },
+            "rast": {
+              "tracks": 6,
+              "correct": 2,
+              "wrong": 1,
+              "abstained": 3,
+              "forcedCorrect": 2
+            }
+          },
+          "crossCorpusTransfer": {
+            "ajam": {
+              "tracks": 57,
+              "correct": 0,
+              "wrong": 35,
+              "abstained": 22,
+              "forcedCorrect": 0
+            },
+            "bayati": {
+              "tracks": 53,
+              "correct": 9,
+              "wrong": 19,
+              "abstained": 25,
+              "forcedCorrect": 14
+            },
+            "hijaz": {
+              "tracks": 66,
+              "correct": 6,
+              "wrong": 29,
+              "abstained": 31,
+              "forcedCorrect": 17
+            },
+            "kurd": {
+              "tracks": 52,
+              "correct": 0,
+              "wrong": 28,
+              "abstained": 24,
+              "forcedCorrect": 0
+            },
+            "nahawand": {
+              "tracks": 49,
+              "correct": 0,
+              "wrong": 22,
+              "abstained": 27,
+              "forcedCorrect": 4
+            },
+            "rast": {
+              "tracks": 63,
+              "correct": 35,
+              "wrong": 10,
+              "abstained": 18,
+              "forcedCorrect": 43
+            },
+            "saba": {
+              "tracks": 59,
+              "correct": 0,
+              "wrong": 37,
+              "abstained": 22,
+              "forcedCorrect": 0
+            },
+            "sikah": {
+              "tracks": 56,
+              "correct": 0,
+              "wrong": 37,
+              "abstained": 19,
+              "forcedCorrect": 0
+            }
+          }
+        },
+        "linear": {
+          "developmentMarginCutoff": 0.4519901706854531,
+          "warnings": [],
+          "developmentCalibration": {
+            "bayati": {
+              "tracks": 3,
+              "correct": 0,
+              "wrong": 1,
+              "abstained": 2,
+              "forcedCorrect": 2
+            },
+            "hijaz": {
+              "tracks": 4,
+              "correct": 1,
+              "wrong": 1,
+              "abstained": 2,
+              "forcedCorrect": 2
+            },
+            "nahawand": {
+              "tracks": 3,
+              "correct": 0,
+              "wrong": 2,
+              "abstained": 1,
+              "forcedCorrect": 1
+            },
+            "rast": {
+              "tracks": 6,
+              "correct": 3,
+              "wrong": 0,
+              "abstained": 3,
+              "forcedCorrect": 4
+            }
+          },
+          "crossCorpusTransfer": {
+            "ajam": {
+              "tracks": 57,
+              "correct": 0,
+              "wrong": 42,
+              "abstained": 15,
+              "forcedCorrect": 0
+            },
+            "bayati": {
+              "tracks": 53,
+              "correct": 11,
+              "wrong": 30,
+              "abstained": 12,
+              "forcedCorrect": 13
+            },
+            "hijaz": {
+              "tracks": 66,
+              "correct": 12,
+              "wrong": 29,
+              "abstained": 25,
+              "forcedCorrect": 20
+            },
+            "kurd": {
+              "tracks": 52,
+              "correct": 0,
+              "wrong": 30,
+              "abstained": 22,
+              "forcedCorrect": 0
+            },
+            "nahawand": {
+              "tracks": 49,
+              "correct": 15,
+              "wrong": 9,
+              "abstained": 25,
+              "forcedCorrect": 24
+            },
+            "rast": {
+              "tracks": 63,
+              "correct": 58,
+              "wrong": 0,
+              "abstained": 5,
+              "forcedCorrect": 60
+            },
+            "saba": {
+              "tracks": 59,
+              "correct": 0,
+              "wrong": 46,
+              "abstained": 13,
+              "forcedCorrect": 0
+            },
+            "sikah": {
+              "tracks": 56,
+              "correct": 0,
+              "wrong": 47,
+              "abstained": 9,
+              "forcedCorrect": 0
+            }
+          }
+        },
+        "mlp": {
+          "developmentMarginCutoff": 0.928912219577414,
+          "warnings": [
+            "ConvergenceWarning"
+          ],
+          "developmentCalibration": {
+            "bayati": {
+              "tracks": 3,
+              "correct": 0,
+              "wrong": 2,
+              "abstained": 1,
+              "forcedCorrect": 0
+            },
+            "hijaz": {
+              "tracks": 4,
+              "correct": 0,
+              "wrong": 1,
+              "abstained": 3,
+              "forcedCorrect": 2
+            },
+            "nahawand": {
+              "tracks": 3,
+              "correct": 0,
+              "wrong": 0,
+              "abstained": 3,
+              "forcedCorrect": 1
+            },
+            "rast": {
+              "tracks": 6,
+              "correct": 5,
+              "wrong": 0,
+              "abstained": 1,
+              "forcedCorrect": 5
+            }
+          },
+          "crossCorpusTransfer": {
+            "ajam": {
+              "tracks": 57,
+              "correct": 0,
+              "wrong": 43,
+              "abstained": 14,
+              "forcedCorrect": 0
+            },
+            "bayati": {
+              "tracks": 53,
+              "correct": 16,
+              "wrong": 14,
+              "abstained": 23,
+              "forcedCorrect": 27
+            },
+            "hijaz": {
+              "tracks": 66,
+              "correct": 2,
+              "wrong": 34,
+              "abstained": 30,
+              "forcedCorrect": 7
+            },
+            "kurd": {
+              "tracks": 52,
+              "correct": 0,
+              "wrong": 28,
+              "abstained": 24,
+              "forcedCorrect": 0
+            },
+            "nahawand": {
+              "tracks": 49,
+              "correct": 7,
+              "wrong": 23,
+              "abstained": 19,
+              "forcedCorrect": 12
+            },
+            "rast": {
+              "tracks": 63,
+              "correct": 24,
+              "wrong": 12,
+              "abstained": 27,
+              "forcedCorrect": 38
+            },
+            "saba": {
+              "tracks": 59,
+              "correct": 0,
+              "wrong": 28,
+              "abstained": 31,
+              "forcedCorrect": 0
+            },
+            "sikah": {
+              "tracks": 56,
+              "correct": 0,
+              "wrong": 37,
+              "abstained": 19,
+              "forcedCorrect": 0
+            }
+          }
+        },
+        "hybrid": {
+          "developmentMarginCutoff": 0.9694631030496197,
+          "warnings": [
+            "ConvergenceWarning"
+          ],
+          "developmentCalibration": {
+            "bayati": {
+              "tracks": 3,
+              "correct": 0,
+              "wrong": 1,
+              "abstained": 2,
+              "forcedCorrect": 1
+            },
+            "hijaz": {
+              "tracks": 4,
+              "correct": 0,
+              "wrong": 1,
+              "abstained": 3,
+              "forcedCorrect": 2
+            },
+            "nahawand": {
+              "tracks": 3,
+              "correct": 1,
+              "wrong": 1,
+              "abstained": 1,
+              "forcedCorrect": 1
+            },
+            "rast": {
+              "tracks": 6,
+              "correct": 4,
+              "wrong": 0,
+              "abstained": 2,
+              "forcedCorrect": 6
+            }
+          },
+          "crossCorpusTransfer": {
+            "ajam": {
+              "tracks": 57,
+              "correct": 0,
+              "wrong": 21,
+              "abstained": 36,
+              "forcedCorrect": 0
+            },
+            "bayati": {
+              "tracks": 53,
+              "correct": 9,
+              "wrong": 12,
+              "abstained": 32,
+              "forcedCorrect": 24
+            },
+            "hijaz": {
+              "tracks": 66,
+              "correct": 5,
+              "wrong": 27,
+              "abstained": 34,
+              "forcedCorrect": 19
+            },
+            "kurd": {
+              "tracks": 52,
+              "correct": 0,
+              "wrong": 14,
+              "abstained": 38,
+              "forcedCorrect": 0
+            },
+            "nahawand": {
+              "tracks": 49,
+              "correct": 4,
+              "wrong": 6,
+              "abstained": 39,
+              "forcedCorrect": 17
+            },
+            "rast": {
+              "tracks": 63,
+              "correct": 18,
+              "wrong": 10,
+              "abstained": 35,
+              "forcedCorrect": 34
+            },
+            "saba": {
+              "tracks": 59,
+              "correct": 0,
+              "wrong": 19,
+              "abstained": 40,
+              "forcedCorrect": 0
+            },
+            "sikah": {
+              "tracks": 56,
+              "correct": 0,
+              "wrong": 34,
+              "abstained": 22,
+              "forcedCorrect": 0
+            }
+          }
+        }
+      }
+    },
+    "threeRecitationWaveforms": {
+      "tonicManuallyAnnotated": false,
+      "details": [
+        {
+          "id": 51,
+          "compared": 775,
+          "matched": 732,
+          "fraction": 0.944516129032258,
+          "strongestOther": 0.10276679841897234,
+          "identitySupported": true,
+          "tonicHz": 293.6647679174076,
+          "audioSha256": "c2e38b0e82d71b0494a50a20bad74447aa7d2d6142cec6406d425206897b9b10",
+          "contourSha256": "7d6a18f44f00296e76be02a39cc4126846e18e746df6bcbc49d0bc40c21bd6ae",
+          "previous": {
+            "id": 51,
+            "mode": "nahawand",
+            "region": null,
+            "tonicHz": 293.6647679174076,
+            "tonicClass": 2,
+            "top": null,
+            "durationsMs": {},
+            "unknownReasonsMs": {
+              "tonic": 1000,
+              "short": 26000,
+              "cadence": 12550,
+              "degrees": 550,
+              "outside": 8650
+            },
+            "changes": 0
+          },
+          "current": {
+            "id": 51,
+            "mode": "nahawand",
+            "region": null,
+            "tonicHz": 293.6647679174076,
+            "tonicClass": 2,
+            "top": null,
+            "durationsMs": {},
+            "unknownReasonsMs": {
+              "tonic": 1000,
+              "short": 26000,
+              "cadence": 12550,
+              "degrees": 550,
+              "outside": 8650
+            },
+            "changes": 0
+          }
+        },
+        {
+          "id": 54,
+          "compared": 729,
+          "matched": 661,
+          "fraction": 0.906721536351166,
+          "strongestOther": 0.22752808988764045,
+          "identitySupported": true,
+          "tonicHz": 403.48177901005533,
+          "audioSha256": "b36cf7b2f58409d1cf25847a783b49c6f62b939e39da472c3bba4d8e0ef62afc",
+          "contourSha256": "5d66528d76c8f953ff94e11e247a737168fbf623516acb7889454bb3dc13ef19",
+          "previous": {
+            "id": 54,
+            "mode": "nahawand",
+            "region": null,
+            "tonicHz": 403.48177901005533,
+            "tonicClass": 7.5,
+            "top": "nahawand",
+            "durationsMs": {
+              "nahawand": 2050
+            },
+            "unknownReasonsMs": {
+              "tonic": 550,
+              "short": 20750,
+              "cadence": 14100,
+              "confirm": 1550,
+              "outside": 4300
+            },
+            "changes": 0
+          },
+          "current": {
+            "id": 54,
+            "mode": "nahawand",
+            "region": null,
+            "tonicHz": 403.48177901005533,
+            "tonicClass": 7.5,
+            "top": "nahawand",
+            "durationsMs": {
+              "nahawand": 2050
+            },
+            "unknownReasonsMs": {
+              "tonic": 550,
+              "short": 20750,
+              "cadence": 14100,
+              "confirm": 1550,
+              "outside": 4300
+            },
+            "changes": 0
+          }
+        },
+        {
+          "id": 55,
+          "compared": 848,
+          "matched": 794,
+          "fraction": 0.9363207547169812,
+          "strongestOther": 0.20270270270270271,
+          "identitySupported": true,
+          "tonicHz": 403.48177901005533,
+          "audioSha256": "ff074996a4242057802fe12522b5d14c4b6a0e4c08ea615a012812a8b1fde6a3",
+          "contourSha256": "d9b4a21e9de05665555be7ac75844172fa31b7610f1475f1859eb8d4b9383916",
+          "previous": {
+            "id": 55,
+            "mode": "nahawand",
+            "region": null,
+            "tonicHz": 403.48177901005533,
+            "tonicClass": 7.5,
+            "top": null,
+            "durationsMs": {},
+            "unknownReasonsMs": {
+              "tonic": 1050,
+              "short": 19800,
+              "cadence": 12300,
+              "outside": 15750
+            },
+            "changes": 0
+          },
+          "current": {
+            "id": 55,
+            "mode": "nahawand",
+            "region": null,
+            "tonicHz": 403.48177901005533,
+            "tonicClass": 7.5,
+            "top": null,
+            "durationsMs": {},
+            "unknownReasonsMs": {
+              "tonic": 1050,
+              "short": 19800,
+              "cadence": 12300,
+              "outside": 15750
+            },
+            "changes": 0
+          }
+        }
+      ]
+    },
+    "tonicStudy": {
+      "tracks": [
+        {
+          "id": "d64461bb-c41b-4396-a671-caf846205b34",
+          "mode": "hijaz",
+          "candidate": null,
+          "reference": 1,
+          "errorCents": null
+        },
+        {
+          "id": "1f30773c-6699-484a-8f56-d9a2704f53cb",
+          "mode": "hijaz",
+          "candidate": null,
+          "reference": 1,
+          "errorCents": null
+        },
+        {
+          "id": "ce1c9cde-699d-4970-bd42-c200affa0872",
+          "mode": "hijaz",
+          "candidate": null,
+          "reference": 1,
+          "errorCents": null
+        },
+        {
+          "id": "1c27d069-a791-42c1-9c4a-460c54383dc2",
+          "mode": "hijaz",
+          "candidate": null,
+          "reference": 1,
+          "errorCents": null
+        },
+        {
+          "id": "2271ee46-99d6-410f-9364-1274e7ee4c70",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 15,
+          "errorCents": null
+        },
+        {
+          "id": "82066976-d2e1-4f4b-88f6-1bd9656b947b",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 15,
+          "errorCents": null
+        },
+        {
+          "id": "faa8ad28-6bf2-4908-97a6-3bfdd55bd090",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 15,
+          "errorCents": null
+        },
+        {
+          "id": "3f34d595-4135-46da-ba8a-d26b22071a8a",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 15,
+          "errorCents": null
+        },
+        {
+          "id": "8ce73b56-30ae-4314-ae55-621a53527dec",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 15,
+          "errorCents": null
+        },
+        {
+          "id": "4cf54a59-ee90-4fb2-88cd-e67e5c963918",
+          "mode": "saba",
+          "candidate": null,
+          "reference": 15,
+          "errorCents": null
+        },
+        {
+          "id": "ef4aa746-0928-4470-ae4b-ff314897360b",
+          "mode": "saba",
+          "candidate": null,
+          "reference": 15,
+          "errorCents": null
+        },
+        {
+          "id": "012f6d72-4d78-44b5-8512-3204dd08d5a2",
+          "mode": "saba",
+          "candidate": null,
+          "reference": 15,
+          "errorCents": null
+        },
+        {
+          "id": "2cfd6f79-a10b-424a-b227-1c158869ce60",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 21,
+          "errorCents": null
+        },
+        {
+          "id": "8beca646-a433-47bb-aede-af1cdbc4e4b8",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 21,
+          "errorCents": null
+        },
+        {
+          "id": "b18cbbae-6cc0-44b1-a29e-9d5dd0597977",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 21,
+          "errorCents": null
+        },
+        {
+          "id": "a9d0752e-0fee-4ab1-8bb6-84cf416f4ef1",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 21,
+          "errorCents": null
+        },
+        {
+          "id": "0c251af0-e287-4eaf-ae23-449b21adc765",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 2,
+          "errorCents": null
+        },
+        {
+          "id": "5a75bab9-c171-4452-a835-aa19f6693b2f",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 2,
+          "errorCents": null
+        },
+        {
+          "id": "68abf28e-c906-4c72-b462-be8c2f213a66",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 2,
+          "errorCents": null
+        },
+        {
+          "id": "1525d25a-f47a-4f6c-bc61-5c07da9574b2",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 20,
+          "errorCents": null
+        },
+        {
+          "id": "293fecc2-7ca9-4d7d-a8e1-b3421fcb274b",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 20,
+          "errorCents": null
+        },
+        {
+          "id": "b46fb7d4-c854-49e1-8fda-967f99597674",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 20,
+          "errorCents": null
+        },
+        {
+          "id": "d80c1ff1-62a8-48b2-948f-0fe8ffd8daf0",
+          "mode": "saba",
+          "candidate": null,
+          "reference": 20,
+          "errorCents": null
+        },
+        {
+          "id": "612a7f0f-489a-44c0-9a18-d70c30a91a15",
+          "mode": "saba",
+          "candidate": null,
+          "reference": 20,
+          "errorCents": null
+        },
+        {
+          "id": "9fc77964-728b-4997-8eb3-589e7af01930",
+          "mode": "husayni",
+          "candidate": null,
+          "reference": 21,
+          "errorCents": null
+        },
+        {
+          "id": "78999ffe-2e44-4790-b67a-7a54714ced98",
+          "mode": "husayni",
+          "candidate": null,
+          "reference": 21,
+          "errorCents": null
+        },
+        {
+          "id": "1fe279ab-eb35-4eb5-a629-d59ee46f96fb",
+          "mode": "husayni",
+          "candidate": null,
+          "reference": 21,
+          "errorCents": null
+        },
+        {
+          "id": "8d8c02e9-e461-4df8-9d7e-6034b6b8025e",
+          "mode": "husayni",
+          "candidate": null,
+          "reference": 4,
+          "errorCents": null
+        },
+        {
+          "id": "408a02eb-84d9-48ce-953d-1928dd12e097",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 17,
+          "errorCents": null
+        },
+        {
+          "id": "165ff51a-aa22-4684-86a4-cb17df06fd0e",
+          "mode": "husayni",
+          "candidate": null,
+          "reference": 4,
+          "errorCents": null
+        },
+        {
+          "id": "de7791b2-b857-41eb-9976-6e326695c49c",
+          "mode": "husayni",
+          "candidate": null,
+          "reference": 1,
+          "errorCents": null
+        },
+        {
+          "id": "c3290ecf-da88-418b-98f8-39b5e72995d9",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 1,
+          "errorCents": null
+        },
+        {
+          "id": "e99cffab-eafd-4eef-ab83-fee985aa358c",
+          "mode": "rasd al-dhil",
+          "candidate": null,
+          "reference": 21,
+          "errorCents": null
+        },
+        {
+          "id": "4915da10-62ab-460f-9e1f-99426eee83d2",
+          "mode": "muhayyar sikah",
+          "candidate": null,
+          "reference": 21,
+          "errorCents": null
+        },
+        {
+          "id": "85b203e0-c8f5-497f-807b-c46146f61cda",
+          "mode": "husayni",
+          "candidate": null,
+          "reference": 1,
+          "errorCents": null
+        },
+        {
+          "id": "d919fca4-f466-4fa3-b73c-ad2e7c425c4d",
+          "mode": "husayni",
+          "candidate": null,
+          "reference": 1,
+          "errorCents": null
+        },
+        {
+          "id": "a95e07e8-e87c-46aa-8870-9b431ebe8ae0",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 6,
+          "errorCents": null
+        },
+        {
+          "id": "b5a5790c-4eea-4619-928c-45ec2bf00b4c",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 6,
+          "errorCents": null
+        },
+        {
+          "id": "ee2a7c98-e63a-4e94-886a-3e49edc4d31b",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 20,
+          "errorCents": null
+        },
+        {
+          "id": "d65dd592-ca4c-4ceb-8f08-760cdc185d6c",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 2,
+          "errorCents": null
+        },
+        {
+          "id": "a31bec85-990c-4085-9f30-ddd0915ada07",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 2,
+          "errorCents": null
+        },
+        {
+          "id": "47464c7a-7f47-4289-afe3-d26cd588d19e",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 22,
+          "errorCents": null
+        },
+        {
+          "id": "cffc5643-bed9-430f-bdb1-631d4ff05b82",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 22,
+          "errorCents": null
+        },
+        {
+          "id": "dd65f8e6-51c2-4a76-ac2d-f2a1dfdcbbfe",
+          "mode": "saba",
+          "candidate": null,
+          "reference": 8,
+          "errorCents": null
+        },
+        {
+          "id": "5a385a47-1dfe-4b7b-9cf9-5f4a8ce4989f",
+          "mode": "saba",
+          "candidate": null,
+          "reference": 8,
+          "errorCents": null
+        },
+        {
+          "id": "9483542f-2015-4ce8-a5e9-269226266873",
+          "mode": "saba",
+          "candidate": null,
+          "reference": 8,
+          "errorCents": null
+        },
+        {
+          "id": "fd833ffa-0e98-47a1-af11-9a2eeafdc651",
+          "mode": "saba",
+          "candidate": null,
+          "reference": 8,
+          "errorCents": null
+        },
+        {
+          "id": "a1970ff0-9181-41a4-9cd3-6df7451413ec",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 23,
+          "errorCents": null
+        },
+        {
+          "id": "f137afec-827e-4430-a0e7-49d847f7e1e8",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 23,
+          "errorCents": null
+        },
+        {
+          "id": "a21bc93b-87a8-48da-ac7e-d9347ab16e9c",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 23,
+          "errorCents": null
+        },
+        {
+          "id": "83f132ee-1116-4dcf-9e68-73a7876d1289",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 23,
+          "errorCents": null
+        },
+        {
+          "id": "a7c2e105-e6c1-419a-a0a4-a4da75aba88c",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 23,
+          "errorCents": null
+        },
+        {
+          "id": "86fb578b-b33b-4bbd-a8ce-029d6b1e451d",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 9,
+          "errorCents": null
+        },
+        {
+          "id": "c9d6673a-e6e9-43d8-b60b-8666cd433e94",
+          "mode": "saba",
+          "candidate": null,
+          "reference": 23,
+          "errorCents": null
+        },
+        {
+          "id": "d45c7b60-1266-4f62-bfba-5c0058c6a1e7",
+          "mode": "saba",
+          "candidate": null,
+          "reference": 23,
+          "errorCents": null
+        },
+        {
+          "id": "aed35543-2368-4a14-a27d-532e2a5b4529",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 19,
+          "errorCents": null
+        },
+        {
+          "id": "6868562d-f3b7-43a2-91b8-d0431cece5b6",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 20,
+          "errorCents": null
+        },
+        {
+          "id": "394ec60d-8245-46a1-b4d1-2029e745bb4d",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 20,
+          "errorCents": null
+        },
+        {
+          "id": "ac62ce25-bdfe-4377-9177-c09ce2def5c2",
+          "mode": "rast",
+          "candidate": null,
+          "reference": 20,
+          "errorCents": null
+        },
+        {
+          "id": "2aec11ac-0506-41e9-98ca-de06c846b69f",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 6,
+          "errorCents": null
+        },
+        {
+          "id": "36d29aff-8f8b-40b6-bbe3-e8fa0c2dead0",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 23,
+          "errorCents": null
+        },
+        {
+          "id": "b58e6104-450f-4591-ac21-4d5ff867f0e1",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 9,
+          "errorCents": null
+        },
+        {
+          "id": "1c1415c7-b868-4c46-bed0-7563c6b38a9f",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 9,
+          "errorCents": null
+        },
+        {
+          "id": "36c9cf02-b495-45e5-91e1-b25adaf40db2",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 8,
+          "errorCents": null
+        },
+        {
+          "id": "d46a0df0-65d7-4adb-b06f-6a6e5ee1ab7f",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 3,
+          "errorCents": null
+        },
+        {
+          "id": "debb3ef6-f46b-45a5-864b-f6c7f948fcf5",
+          "mode": "bayati",
+          "candidate": null,
+          "reference": 7,
+          "errorCents": null
+        }
+      ],
+      "coverage": 0,
+      "proposed": 0,
+      "exact": 0,
+      "withinQuarterTone": 0,
+      "eligibleForLiveUse": false
+    },
+    "historicalMaqam478Contours": {
+      "tracks": 20,
+      "unannotatedTonic": true,
+      "proposedTonic": 0,
+      "old": {},
+      "next": {},
+      "clips": [
+        {
+          "id": "Bayat_10",
+          "mode": "bayati",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "f6386e08c75242d107da16b0d76f2b1f6481fe345050ce1be057e4a42d948f7b"
+        },
+        {
+          "id": "Bayat_17",
+          "mode": "bayati",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "00d864188da36319b168ce80c7ae1439ee8ddf7527e1fd5e87f561688ec1c7f1"
+        },
+        {
+          "id": "Bayat_25",
+          "mode": "bayati",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "620d57e151dd1fed89fcd192e892e42efc53755a339378bd8ef2e796c38413c3"
+        },
+        {
+          "id": "Bayat_30",
+          "mode": "bayati",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "7a00225e8ec239bbcea230132714dec2786534a05ac39e85252d4c643bf213e7"
+        },
+        {
+          "id": "Bayat_38",
+          "mode": "bayati",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "844943874d0ab60e857dc23b89172f6f5961264aa3bc975e2f235d536e1eac08"
+        },
+        {
+          "id": "Hijaz_10",
+          "mode": "hijaz",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "342bbccff427b98ff93bde724e325c2a4e3747dd7e695c02f8ead936092c04ee"
+        },
+        {
+          "id": "Hijaz_17",
+          "mode": "hijaz",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "eacedac2bd2a937ab7902d3389de696bebef294d0cd1617734e893e0db6c7085"
+        },
+        {
+          "id": "Hijaz_25",
+          "mode": "hijaz",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "0472f1851e94d71a4c8831c255dd20865f758f9c0f35c017c83019b03cc0c6ed"
+        },
+        {
+          "id": "Hijaz_30",
+          "mode": "hijaz",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "a9bf099325b4cc3c7ffcf9a5e35b7e69c4d790b3065b24332b9034d7d10998c3"
+        },
+        {
+          "id": "Hijaz_38",
+          "mode": "hijaz",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "045c6155dedf7daf7b7149d9214db1369f8e031e7b950baadfe9b2cade1b3faf"
+        },
+        {
+          "id": "Nahawand_10",
+          "mode": "nahawand",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "48375ca35c2fdd1c2fe6a3f64a52ad5e6c9c8f774e56cf5ff9f7f7f325cc09c7"
+        },
+        {
+          "id": "Nahawand_17",
+          "mode": "nahawand",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "2fcb89dee28df21644339313b5ff0994f5a89127352e89ce0eb3d151695c4699"
+        },
+        {
+          "id": "Nahawand_25",
+          "mode": "nahawand",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "1e6042e5458dd550456abf59b94272569e1f32e71bf212e83e2127815b760b42"
+        },
+        {
+          "id": "Nahawand_30",
+          "mode": "nahawand",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "fdc2f7567c9ce71e51c36273de59f13f063ba58945b716ace0eabaf6e62bccfa"
+        },
+        {
+          "id": "Nahawand_38",
+          "mode": "nahawand",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "e65a67c67977308141155ab7f30afb24a168048c3dcfb893fd84e4de3270b40a"
+        },
+        {
+          "id": "Rast_10",
+          "mode": "rast",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "122c6a874786b67bb0be7d7e19d3f41719544ef0fc52986fd3b077dd6098108b"
+        },
+        {
+          "id": "Rast_17",
+          "mode": "rast",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "e8b7ab1d031df5bad4660e478187e2787c6e19d203ecdfe908e3beef2f4fa698"
+        },
+        {
+          "id": "Rast_25",
+          "mode": "rast",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "c04f6e5ca0fd4130e1c21e1692d7b31adef3e999b64dc7b045a66f72e9b168e0"
+        },
+        {
+          "id": "Rast_30",
+          "mode": "rast",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "ef611973b058d987b3d83c67e49060b89703ff275d002938c3358c18cfaf0385"
+        },
+        {
+          "id": "Rast_38",
+          "mode": "rast",
+          "candidate": null,
+          "predictions": {},
+          "sha256": "cb3884f0da8dfb2f66c7bbb348184abedad536fd9a6dd60f19a0f8921f6b12c8"
+        }
+      ]
+    }
+  }
+}
