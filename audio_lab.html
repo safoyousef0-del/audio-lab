@@ -138,13 +138,14 @@ function yin(buf, sr, fractional = false, evidence = null) {
       }
       if (candidate === lo || candidate === high) continue;
       const other = floorAt(candidate);
-      // Higher-order candidates already need independent spectral evidence.
-      const maxRatio = multiple <= 3 ? .55 : .76;
-      if (other < floor * maxRatio && floor - other > improvement
-          && (multiple <= 3 || supportsFundamental(buf, sr, sr / candidate))) {
-        floor = other;
-        best = candidate;
-      }
+      if (floor - other <= improvement) continue;
+      const f = sr / candidate;
+      const muchBetter = other < floor * .55;
+      // A smaller gain is enough only for a clean fifth-dominant spectrum with an audible fundamental.
+      const supported = muchBetter ? (multiple <= 3 || supportsFundamental(buf, sr, f))
+        : multiple === 5 && other < floor * .76
+          && supportsFundamental(evidence?.samples ?? buf, evidence?.sampleRate ?? sr, f, 'clean-fifth');
+      if (supported) { floor = other; best = candidate; }
     }
   }
   const radius = Math.max(1, Math.min(48, Math.round(best * .035), best - 1, hi - best));
@@ -163,7 +164,7 @@ function yin(buf, sr, fractional = false, evidence = null) {
 }
 // Six cycles make integer harmonics nearly orthogonal. An isolated upper partial cannot
 // establish its subharmonic; two distinct low harmonics may support a missing fundamental.
-function supportsFundamental(buf, sr, f, requireUpperPartial = false) {
+function supportsFundamental(buf, sr, f, mode = 'usual') {
   const n = Math.min(buf.length, Math.round(6 * sr / f)), start = (buf.length - n) >> 1;
   let sum = 0, squares = 0;
   for (let i = start; i < start + n; i++) { sum += buf[i]; squares += buf[i] * buf[i]; }
@@ -179,8 +180,13 @@ function supportsFundamental(buf, sr, f, requireUpperPartial = false) {
     }
     return 2 * (last * last + prev * prev - coeff * last * prev) / (n * energy);
   }
-  if (requireUpperPartial) return fraction(1) >= .004 && (fraction(5) >= .12 || fraction(3) >= .12);
-  return fraction(1) >= .004 || (fraction(2) >= .012 && fraction(3) >= .012);
+  const fundamental = fraction(1);
+  if (mode === 'clean-fifth') {
+    const fifth = fraction(5);
+    return fundamental >= .004 && fifth >= .55 && fundamental + fifth >= .94;
+  }
+  if (mode === 'recovery') return fundamental >= .004 && (fraction(5) >= .12 || fraction(3) >= .12);
+  return fundamental >= .004 || (fraction(2) >= .012 && fraction(3) >= .012);
 }
 function windowSize(sr) {
   return Math.max(2048, Math.min(16384, 2 ** Math.round(Math.log2(sr * .08))));
@@ -202,20 +208,20 @@ function livePitch(buf, sr, pitch) {
     previousInput = input; input = out;
     rate /= 2;
   }
-  const evidence = {hasBasin: false};
+  const evidence = {hasBasin: false, samples: buf, sampleRate: sr};
   const estimate = pitch(input, rate, false, evidence);
   // Check the unfiltered input so a folded high-frequency tone cannot validate itself.
   if (estimate && supportsFundamental(buf, sr, estimate.f)) return estimate;
   // A short harmonic period can land between samples at the reduced rate.
   if (estimate && previousInput) {
-    const refined = pitch(previousInput, rate * 2);
+    const refined = pitch(previousInput, rate * 2, false, evidence);
     if (refined && supportsFundamental(buf, sr, refined.f)) return refined;
   }
   // For unsupported cases, verify the recovered fundamental and a strong upper partial.
   // Skip silent input and keep the recovery at the coarse rate.
   if (!evidence.hasBasin) return null;
-  const recovered = pitch(input, rate, true);
-  return recovered && supportsFundamental(buf, sr, recovered.f, true) ? recovered : null;
+  const recovered = pitch(input, rate, true, evidence);
+  return recovered && supportsFundamental(buf, sr, recovered.f, 'recovery') ? recovered : null;
 }
 const ANALYSIS_INTERVAL_MS = 50;
 function createTracker(intervalMs = 85) {
@@ -353,6 +359,8 @@ function createPhrase() {
       pending = {midi: p.midi, t};
       return {};
     }
+    // A pair of overlapping fast readings alone supplies too little temporal evidence for the phrase.
+    if (t - pending.t < 80) return {};
     const event = {midi: (pending.midi + p.midi) / 2, t: pending.t};
     const previous = active;
     active = event; pending = null;

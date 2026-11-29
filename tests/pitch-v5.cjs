@@ -227,3 +227,11 @@ test('fractional lag recovery resolves strong fifths at low sample rate', () => 
     assert.ok(supported && tuningError(supported.f, f) <= 15, JSON.stringify({sr, f, supported}));
   }
 });
+test('dense pitch samples do not shorten the evidence required for a maqam note event', () => {
+  const phrase = createPhrase();
+  for (const t of [0, 50, 100]) phrase.push({midi: 60, quality: 1}, t, 0);
+  for (const t of [150, 200]) assert.equal(phrase.push({midi: 62, quality: 1}, t, 0).transition, undefined);
+  const {transition} = phrase.push({midi: 62, quality: 1}, 250, 0);
+  assert.equal(transition.cents, 200);
+  assert.equal(transition.timeMs, 150);
+});
