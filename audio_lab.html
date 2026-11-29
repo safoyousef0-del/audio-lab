@@ -498,15 +498,16 @@ function chart(points, endTime) {
   }
   function line(color, valueY) {
     g.strokeStyle = color; g.fillStyle = color; g.lineWidth = 1.7;
-    let prev = null;
+    let segment = null;
+    g.beginPath();
     for (const point of points) {
-      if (point.f === null) { prev = null; continue; }
+      if (point.f === null) { segment = null; continue; }
       const px = x(point), py = valueY(point);
-      if (prev && prev.segment === point.segment) {
-        g.beginPath(); g.moveTo(x(prev), valueY(prev)); g.lineTo(px, py); g.stroke();
-      } else g.fillRect(px - 1, py - 1, 2, 2);
-      prev = point;
+      if (segment === point.segment) g.lineTo(px, py);
+      else { g.moveTo(px, py); g.fillRect(px - 1, py - 1, 2, 2); }
+      segment = point.segment;
     }
+    g.stroke();
   }
   line('#72e0ce', p => mid - (12 * Math.log2(p.f / 440) - min) / (max - min) * (mid - top));
   line('#9abaff', p => (lower + bottom) / 2 - p.noteCents / 100 * (bottom - lower));
