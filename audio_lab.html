@@ -4,83 +4,153 @@
 body[data-mode=desktop] .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}body[data-mode=desktop] .audio-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}body[data-mode=mobile] .shell{max-width:580px}body[data-mode=mobile] .head{max-width:580px} @media(max-width:650px){body[data-mode=desktop] .layout{grid-template-columns:minmax(0,1fr)}.head{padding-block:12px}.toolbar{width:100%}.actions button{flex:1 1 auto}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.agent button{padding-inline:10px}textarea,select{font-size:16px}} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style></head><body data-app="audio" data-mode="auto"><header><div class="head"><div class="brand"><div class="logo" aria-hidden="true">∿</div><div><div class="eyebrow">AUDIO / DSP · V4.1</div><h1>مختبر تحليل الصوت</h1></div></div><div><div class="toolbar"><label for="viewMode">نمط العرض</label><select id="viewMode"><option value="auto">تلقائي</option><option value="mobile">هاتف</option><option value="desktop">كمبيوتر</option></select></div><div id="modeNote" class="mode-note"></div></div></div></header><main class="shell"><section class="intro"><span class="pill">DSP · تحليل أحادي الصوت</span><h2 style="margin-top:12px">مختبر ضبط الطبقة الصوتية</h2><p class="muted">قياس التردد الأساسي والنوتة والانحراف عن الضبط المرجعي، مع عرض الموجة والمدى المرصود خلال الجلسة.</p></section><div class="layout audio-layout"><div class="stack"><section class="panel"><div class="panel-title"><h2>01 · القراءة اللحظية</h2><span id="micStatus" class="pill" role="status">متوقف</span></div><div class="pitch"><b id="note">—</b><div id="hz" class="hz">— Hz</div><p id="feedback" class="muted">ابدأ الميكروفون أو اختبر إشارة اصطناعية</p></div><div class="meter" aria-hidden="true"><i id="needle"></i></div><div class="scale"><span>−50</span><span>0 cents</span><span>+50</span></div><div class="actions" style="margin-top:20px"><button class="primary" id="start">بدء الميكروفون</button><button id="stop" disabled>إيقاف</button><button id="demo">اختبار 440 Hz</button></div><p id="error" class="notice" role="status"></p><p id="env" class="muted" style="font-size:13px"></p><p id="perf" class="muted" style="font-size:13px" dir="auto">أداء المعالجة: بانتظار تشغيل الميكروفون</p></section><section class="panel"><div class="panel-title"><h2>02 · شكل الإشارة</h2><span id="level" class="pill">— dBFS</span></div><canvas id="wave" aria-label="شكل موجة الصوت"></canvas></section></div><div class="stack"><section class="panel"><div class="panel-title"><h2>03 · إعدادات الضبط</h2></div><div class="fields"><label class="field">نظام النوتات<select id="tuning"><option value="12">12 نصف تون</option><option value="24">24 ربع تون تقريبي</option></select></label><label class="field">مرجع A4<select id="ref"><option>440</option><option>432</option><option>442</option></select></label><label class="field">ثبات القراءة<select id="stability"><option value="stable">مستقر (مقترح)</option><option value="fast">لحظي (خام)</option></select></label><label class="field">نمط القياس<select id="practice"><option value="free">حر</option><option value="target">نوتة مستهدفة</option></select></label><label class="field">النوتة المستهدفة<select id="target"></select></label></div><p class="notice">أرباع التون هنا تقسيم متساوٍ تقريبي؛ ليست تعرّفاً على المقامات العربية. الوضع المستقر يؤكد البداية وقفزات الأوكتاف المشبوهة، ويعرض الانتقالات الواضحة فوراً، والمدى المرصود يعتمد على ثلاث قراءات متقاربة، وليس تصنيفاً لنوع الصوت.</p></section><section class="panel"><div class="panel-title"><h2>04 · إحصاءات الجلسة</h2><button id="clear">تصفير</button></div><div class="metrics"><div class="metric"><span>الانحراف</span><strong id="cents">—</strong></div><div class="metric"><span>دورية الإشارة (مؤشر وليس نسبة دقة)</span><strong id="quality">—</strong></div><div class="metric"><span>أدنى تردد مستقر مرصود</span><strong id="min">—</strong></div><div class="metric"><span>أعلى تردد مستقر مرصود</span><strong id="max">—</strong></div></div><div class="actions" style="margin-top:16px"><button id="save">تصدير ملخص الجلسة</button></div></section></div></div><p class="footer">يتطلب الميكروفون سياقاً آمناً وإذن المتصفح. لا تصنيف لنوع صوت المغني من نوتة واحدة. لا يتم إرسال التسجيل إلى خادم من هذا الملف.</p></main><script>const $=id=>document.getElementById(id);const mode=$('viewMode');const key='lab-view-'+document.body.dataset.app;try{mode.value=localStorage.getItem(key)||'auto'}catch(e){}if(!['auto','mobile','desktop'].includes(mode.value))mode.value='auto';function applyMode(){document.body.dataset.mode=mode.value;try{localStorage.setItem(key,mode.value)}catch(e){}$('modeNote').textContent=mode.value==='desktop'&&innerWidth<=650?'الشاشة ضيقة؛ يبقى العرض عموداً واحداً منعاً للقص.':mode.value==='auto'?'يتكيّف مع عرض الشاشة تلقائياً.':'تم اختيار نمط العرض يدوياً.'}mode.addEventListener('change',applyMode);window.addEventListener('resize',applyMode);applyMode();function download(name,content,type='application/json'){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 
-function yin(buf,sr){
-  const n=buf.length;
-  if(!Number.isFinite(sr)||sr<=0||n<16)return null;
-  const hi=Math.min(Math.ceil(sr/55*1.12)+2,Math.floor(n/2)-1),len=n-hi;
-  if(hi<4)return null;
-  let mean=0,e=0;for(let i=0;i<n;i++){if(!Number.isFinite(buf[i]))return null;mean+=buf[i]}mean/=n;
-  for(let i=0;i<n;i++){const x=buf[i]-mean;e+=x*x}
-  const rms=Math.sqrt(e/n);if(rms<.002)return null;
-  // Center once and update shifted energy in constant time per lag.
-  const centered=new Float64Array(n);let e1=0;for(let i=0;i<n;i++){centered[i]=buf[i]-mean;if(i<len)e1+=centered[i]*centered[i]}let e2=e1;
-  const raw=new Float64Array(hi+1),cm=new Float64Array(hi+1);
-  let sum=0,best=0,bestRaw=Infinity,lastLag=0,firstEnd=0;
-  for(let t=1;t<=hi;t++){
-    let cross=0;for(let i=0;i<len;i++)cross+=centered[i]*centered[i+t];
-    e2+=centered[t+len-1]**2-centered[t-1]**2;
-    const v=e1>0&&e2>0?Math.max(0,1-cross/Math.sqrt(e1*e2)):1;
-    raw[t]=v;lastLag=t;sum+=v;cm[t]=sum>0?v*t/sum:1;
-    if(!firstEnd&&t>=2&&cm[t]<.15&&v<bestRaw){best=t;bestRaw=v}
-    if(best&&!firstEnd&&cm[t]>.25){firstEnd=t;if(cm[best]<.012)break}
-    if(firstEnd&&t>=Math.ceil(best*2.1)+2)break;
+function yin(buf, sr) {
+  if (!buf || !Number.isFinite(sr) || sr <= 0 || buf.length < 16) return null;
+  const n = buf.length;
+  const hi = Math.min(Math.ceil(sr / 55 * 1.12) + 2, Math.floor(n / 2) - 1);
+  if (hi < 4) return null;
+  let mean = 0;
+  for (let i = 0; i < n; i++) {
+    if (!Number.isFinite(buf[i])) return null;
+    mean += buf[i];
   }
-  if(!best||best>=lastLag)return null;
-  if(firstEnd&&cm[best]>=.012){
-    const lo2=Math.max(firstEnd,Math.floor(best*1.94)-1),hi2=Math.min(lastLag-1,Math.ceil(best*2.06)+1);
-    let alt=0;for(let t=lo2;t<=hi2;t++)if(!alt||raw[t]<raw[alt])alt=t;
-    // A clearly better second period may indicate a dominant second harmonic.
-    if(alt&&alt>lo2&&alt<hi2&&cm[alt]<cm[best]*.55&&cm[best]-cm[alt]>.018)best=alt;
+  mean /= n;
+  const samples = new Float64Array(n), energy = new Float64Array(n + 1);
+  for (let i = 0; i < n; i++) {
+    samples[i] = buf[i] - mean;
+    energy[i + 1] = energy[i] + samples[i] * samples[i];
   }
-  const radius=Math.max(1,Math.min(48,Math.round(best*.035),best-1,lastLag-best));
-  let s0=0,s2=0,s4=0,sy=0,sxy=0,sx2y=0;
-  for(let x=-radius;x<=radius;x++){const y=raw[best+x],x2=x*x;s0++;s2+=x2;s4+=x2*x2;sy+=y;sxy+=x*y;sx2y+=x2*y}
-  const a=(s0*sx2y-s2*sy)/(s0*s4-s2*s2),b=sxy/s2;
-  const delta=a>1e-12?Math.max(-radius,Math.min(radius,-b/(2*a))):0;
-  const f=sr/(best+delta);
-  return Number.isFinite(f)&&f>=54.5&&f<=1507.5?{f,quality:Math.max(0,Math.min(1,1-cm[best])),rms}:null;
-}
-function windowSize(sr){return Math.max(2048,Math.min(16384,2**Math.round(Math.log2(sr*.08))))}
-function livePitch(buf,sr,pitch){
-  const factor=sr>=176400?4:sr>=88200?2:1;
-  if(factor===1)return pitch(buf,sr);
-  for(let i=0;i<buf.length;i++)if(!Number.isFinite(buf[i]))return null;
-  let input=buf,rate=sr;
-  for(let k=1;k<factor;k*=2){
-    const out=new Float32Array(Math.floor((input.length-8)/2));
-    for(let i=0;i<out.length;i++){const j=2*i;out[i]=(input[j]+8*input[j+1]+28*input[j+2]+56*input[j+3]+70*input[j+4]+56*input[j+5]+28*input[j+6]+8*input[j+7]+input[j+8])/256}
-    input=out;rate/=2;
+  const rms = Math.sqrt(energy[n] / n);
+  if (rms < .002) return null;
+
+  // Center each pair of equal-length windows on the same analysis time, even on a slide.
+  const len = n - hi, raw = new Float64Array(hi + 1), cm = new Float64Array(hi + 1);
+  function difference(lag) {
+    const start = (hi - lag) >> 1, end = start + len;
+    const product = (energy[end] - energy[start]) * (energy[end + lag] - energy[start + lag]);
+    if (product <= 0) return 1;
+    let cross = 0;
+    for (let i = start; i < end; i++) cross += samples[i] * samples[i + lag];
+    return Math.max(0, 1 - cross / Math.sqrt(product));
   }
-  return pitch(input,rate);
-}
-function createTracker(){
-  let accepted=null,pending=[],recent=[],history=[];
-  const distance=(a,b)=>Math.abs(1200*Math.log2(a/b));
-  const median=a=>a.slice().sort((x,y)=>x-y)[Math.floor(a.length/2)];
-  function reset(){accepted=null;pending=[];recent=[];history=[]}
-  function push(p,stable=true){
-    if(!p||!Number.isFinite(p.f)||p.f<=0||!Number.isFinite(p.quality)||p.quality<.85){reset();return {display:null,range:null}}
-    if(history.length===0||distance(p.f,history[history.length-1])>35)history=[];
-    history.push(p.f);if(history.length>3)history.shift();
-    const confirmed=history.length===3&&distance(Math.max(...history),Math.min(...history))<=35?median(history):null;
-    if(!stable)return {display:p,range:confirmed};
-    const jump=accepted===null?Infinity:distance(p.f,accepted);
-    const octaveLike=jump>=1100&&Math.abs(jump-1200*Math.round(jump/1200))<=100;
-    // Confirm initial acquisition and suspicious jumps; allow clear melodic movement immediately.
-    if(accepted===null||octaveLike||(jump>70&&p.quality<.90)){
-      if(pending.length&&distance(p.f,pending[pending.length-1])>50)pending=[];
-      pending.push(p.f);
-      if(pending.length<2)return {display:null,range:confirmed};
-      accepted=p.f;pending=[];recent=[p.f];
-    }else{
-      pending=[];
-      if(jump>35)recent=[];
-      recent.push(p.f);if(recent.length>3)recent.shift();
-      accepted=recent.length===3&&distance(Math.max(...recent),Math.min(...recent))<=12?median(recent):p.f;
+  let sum = 0, first = 0, endLag = 0;
+  for (let lag = 1; lag <= hi; lag++) {
+    const value = raw[lag] = difference(lag);
+    sum += value;
+    cm[lag] = sum > 0 ? value * lag / sum : 1;
+    endLag = lag;
+    if (lag >= 2 && cm[lag] < .15 && (!first || value < raw[first])) first = lag;
+    if (first && cm[lag] > .25) break;
+  }
+  if (!first || first >= endLag) return null;
+
+  // Compare fitted basin floors. Sample-grid rounding alone is not harmonic evidence.
+  function floorAt(lag) {
+    const a = raw[lag - 1], b = raw[lag], c = raw[lag + 1], curvature = a + c - 2 * b;
+    return curvature > 1e-12 ? Math.max(0, b - (a - c) ** 2 / (8 * curvature)) : b;
+  }
+  let best = first, floor = floorAt(first);
+  if (floor > .016) {
+    for (const multiple of [2, 3]) {
+      const center = first * multiple;
+      const width = Math.max(multiple, Math.ceil(center * .035));
+      const lo = Math.max(endLag, center - width), high = Math.min(hi, center + width);
+      if (high - lo < 2) continue;
+      let candidate = lo;
+      for (let lag = lo; lag <= high; lag++) {
+        raw[lag] = difference(lag);
+        if (raw[lag] < raw[candidate]) candidate = lag;
+      }
+      if (candidate === lo || candidate === high) continue;
+      const other = floorAt(candidate);
+      if (other < floor * .55 && floor - other > .016) {
+        floor = other;
+        best = candidate;
+      }
     }
-    return {display:{...p,f:accepted},range:confirmed};
   }
-  return {push,reset};
+  const radius = Math.max(1, Math.min(48, Math.round(best * .035), best - 1, hi - best));
+  let s2 = 0, s4 = 0, sy = 0, sxy = 0, sx2y = 0;
+  for (let x = -radius; x <= radius; x++) {
+    const lag = best + x;
+    const y = lag <= endLag ? raw[lag] : difference(lag);
+    const x2 = x * x;
+    s2 += x2; s4 += x2 * x2; sy += y; sxy += x * y; sx2y += x2 * y;
+  }
+  const count = 2 * radius + 1, a = (count * sx2y - s2 * sy) / (count * s4 - s2 * s2);
+  const delta = a > 1e-12 ? Math.max(-radius, Math.min(radius, -sxy / (2 * s2 * a))) : 0;
+  const f = sr / (best + delta);
+  if (!Number.isFinite(f) || f < 54.5 || f > 1507.5) return null;
+  return {f, quality: Math.max(0, Math.min(1, 1 - floor)), rms};
+}
+function windowSize(sr) {
+  return Math.max(2048, Math.min(16384, 2 ** Math.round(Math.log2(sr * .08))));
+}
+function livePitch(buf, sr, pitch) {
+  if (!buf || buf.length < 16 || !Number.isFinite(sr) || sr <= 0) return null;
+  let input = buf, rate = sr;
+  if (rate >= 32000) {
+    // Check even discarded edge samples before each filtered decimation chain.
+    for (let i = 0; i < buf.length; i++) if (!Number.isFinite(buf[i])) return null;
+  }
+  while (rate >= 32000 && input.length >= 32) {
+    const out = new Float32Array(Math.floor((input.length - 8) / 2));
+    for (let i = 0; i < out.length; i++) {
+      const j = 2 * i;
+      out[i] = ((input[j] + input[j + 8]) + 8 * (input[j + 1] + input[j + 7])
+        + 28 * (input[j + 2] + input[j + 6]) + 56 * (input[j + 3] + input[j + 5]) + 70 * input[j + 4]) / 256;
+    }
+    input = out;
+    rate /= 2;
+  }
+  return pitch(input, rate);
+}
+function createTracker() {
+  let accepted, pending, recent, rangeHistory, rangeAnchor, lastTime;
+  const distance = (a, b) => Math.abs(1200 * Math.log2(a / b));
+  const median = values => values.slice().sort((a, b) => a - b)[Math.floor(values.length / 2)];
+  function interrupt() {
+    accepted = null; pending = []; recent = []; rangeHistory = []; lastTime = null;
+  }
+  function reset() { interrupt(); rangeAnchor = null; }
+  reset();
+  function confirmRange(p) {
+    if (p.quality < .92) { rangeHistory = []; return null; }
+    if (rangeHistory.some(f => distance(p.f, f) > 35)) rangeHistory = [];
+    rangeHistory.push(p.f);
+    if (rangeHistory.length > 5) rangeHistory.shift();
+    // Large excursions need two extra corroborating frames, independent of display mode.
+    const required = rangeAnchor !== null && distance(p.f, rangeAnchor) >= 700 ? 5 : 3;
+    if (rangeHistory.length < required) return null;
+    rangeAnchor = median(rangeHistory.slice(-required));
+    return rangeAnchor;
+  }
+  function push(p, stable = true, timeMs = null) {
+    if (lastTime !== null && timeMs !== null && (timeMs <= lastTime || timeMs - lastTime > 200)) interrupt();
+    if (!p || !Number.isFinite(p.f) || p.f < 54.5 || p.f > 1507.5 || !Number.isFinite(p.quality) || p.quality < .85 || p.quality > 1) {
+      interrupt();
+      return {display: null, range: null};
+    }
+    lastTime = timeMs;
+    const range = confirmRange(p);
+    if (!stable) return {display: p, range};
+    const jump = accepted === null ? Infinity : distance(p.f, accepted);
+    const octaveLike = jump >= 1100 && Math.abs(jump - 1200 * Math.round(jump / 1200)) <= 100;
+    if (accepted === null || octaveLike || (jump > 70 && p.quality < .90)) {
+      if (pending.length && distance(p.f, pending[0]) > 50) pending = [];
+      pending.push(p.f);
+      if (pending.length < 2) return {display: null, range};
+      recent = [p.f]; accepted = p.f; pending = [];
+    } else {
+      pending = [];
+      if (jump > 35) recent = [];
+      recent.push(p.f);
+      if (recent.length > 3) recent.shift();
+      accepted = recent.length === 3 && distance(Math.max(...recent), Math.min(...recent)) <= 12 ? median(recent) : p.f;
+    }
+    return {display: {...p, f: accepted}, range};
+  }
+  return {push, reset, interrupt};
 }
 const tracker=createTracker();
 let perf={sampleRate:null,window:null,frames:0,times:[]};function resetPerf(sr,n){perf={sampleRate:sr,window:n,frames:0,times:[]};$('perf').textContent=`معدل العينات ${sr} Hz · النافذة ${(1000*n/sr).toFixed(1)} ms`;}function perfSummary(){const sorted=perf.times.slice().sort((a,b)=>a-b);const q=p=>sorted.length?sorted[Math.ceil(p*sorted.length)-1]:null;return {sampleRate:perf.sampleRate,windowSamples:perf.window,windowMs:perf.sampleRate?1000*perf.window/perf.sampleRate:null,intervalMs:85,frames:perf.frames,dspMedianMs:q(.5),dspP95Ms:q(.95)}}function measurePerf(ms){perf.frames++;perf.times.push(ms);if(perf.times.length>120)perf.times.shift();if(perf.frames%10===0){const p=perfSummary();$('perf').textContent=`${p.sampleRate} Hz · نافذة ${p.windowMs.toFixed(1)} ms · DSP p95: ${p.dspP95Ms.toFixed(1)} ms`+(p.dspP95Ms>85?' · المعالجة أبطأ من فترة التحديث':'')}}
