@@ -42,11 +42,11 @@ body[data-mode=desktop] .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.2
     <section class="panel">
       <div class="panel-title"><h2>تحليل المقام</h2><span class="pill">تجريبي</span></div>
       <label class="field">درجة القرار<select id="tonic"><option value="">اختر القرار لتحليل العبارة</option></select></label>
-      <div class="maqam-readout"><strong id="maqam">غير محسوم</strong><span id="confidence">الثقة غير متاحة</span></div>
+      <div class="maqam-readout"><strong id="maqam">غير محسوم</strong><span id="confidence">مؤشر التوافق غير متاح</span></div>
       <p id="maqamReason" class="hint"></p>
       <div class="detail"><span>آخر انتقال لحني</span><output id="transition" dir="auto">—</output></div>
       <div class="detail"><span>تغيّر التوافق المقامي</span><output id="modalChange">—</output></div>
-      <p class="hint">تقارن الأداة العبارة بأشكال تقريبية من راست وبياتي وحجاز ونهاوند. تتأثر الدرجات بطريقة الأداء. تعبّر درجة الثقة عن توافق العبارة مع النموذج.</p>
+      <p class="hint">تقارن الأداة العبارة بأشكال تقريبية من راست وبياتي وحجاز ونهاوند. تتأثر الدرجات بطريقة الأداء. مؤشر التوافق يصف تشابه العبارة مع النموذج. الثقة الإحصائية غير معايرة.</p>
     </section>
     <section class="panel">
       <div class="panel-title"><h2>إحصاءات الجلسة</h2><button id="clear">تصفير الجلسة</button></div><div class="metrics">
@@ -71,7 +71,9 @@ function yin(buf, sr, fractional = false, evidence = null) {
     mean += buf[i];
   }
   mean /= n;
-  const samples = new Float64Array(n), energy = new Float64Array(n + 1);
+  const scratch = evidence?.scratch;
+  const samples = scratchArray(scratch, 'centered', n, Float64Array);
+  const energy = scratchArray(scratch, 'energy', n + 1, Float64Array);
   for (let i = 0; i < n; i++) {
     samples[i] = buf[i] - mean;
     energy[i + 1] = energy[i] + samples[i] * samples[i];
@@ -80,7 +82,7 @@ function yin(buf, sr, fractional = false, evidence = null) {
   if (rms < .002) return null;
 
   // Center each pair of equal-length windows on the same analysis time, even on a slide.
-  const len = n - hi, raw = new Float64Array(hi + 1);
+  const len = n - hi, raw = scratchArray(scratch, 'lags', hi + 1, Float64Array);
   function difference(lag) {
     const start = (hi - lag) >> 1, end = start + len;
     const product = (energy[end] - energy[start]) * (energy[end + lag] - energy[start + lag]);
@@ -164,6 +166,11 @@ function yin(buf, sr, fractional = false, evidence = null) {
 }
 // Six cycles make integer harmonics nearly orthogonal. An isolated upper partial cannot
 // establish its subharmonic; two distinct low harmonics may support a missing fundamental.
+function scratchArray(scratch, name, length, ArrayType) {
+  if (!scratch) return new ArrayType(length);
+  const key = name + ':' + length;
+  return scratch[key] ?? (scratch[key] = new ArrayType(length));
+}
 function supportsFundamental(buf, sr, f, mode = 'usual') {
   const n = Math.min(buf.length, Math.round(6 * sr / f)), start = (buf.length - n) >> 1;
   let sum = 0, squares = 0;
@@ -191,7 +198,7 @@ function supportsFundamental(buf, sr, f, mode = 'usual') {
 function windowSize(sr) {
   return Math.max(2048, Math.min(16384, 2 ** Math.round(Math.log2(sr * .08))));
 }
-function livePitch(buf, sr, pitch) {
+function livePitch(buf, sr, pitch, scratch = null) {
   if (!buf || buf.length < 16 || !Number.isFinite(sr) || sr <= 0) return null;
   let input = buf, rate = sr, previousInput = null;
   if (rate >= 32000) {
@@ -199,7 +206,7 @@ function livePitch(buf, sr, pitch) {
     for (let i = 0; i < buf.length; i++) if (!Number.isFinite(buf[i])) return null;
   }
   while (rate >= 32000 && input.length >= 32) {
-    const out = new Float32Array(Math.floor((input.length - 8) / 2));
+    const out = scratchArray(scratch, 'decimated', Math.floor((input.length - 8) / 2), Float32Array);
     for (let i = 0; i < out.length; i++) {
       const j = 2 * i;
       out[i] = ((input[j] + input[j + 8]) + 8 * (input[j + 1] + input[j + 7])
@@ -208,7 +215,7 @@ function livePitch(buf, sr, pitch) {
     previousInput = input; input = out;
     rate /= 2;
   }
-  const evidence = {hasBasin: false, samples: buf, sampleRate: sr};
+  const evidence = {hasBasin: false, samples: buf, sampleRate: sr, scratch};
   const estimate = pitch(input, rate, false, evidence);
   // Check the unfiltered input so a folded high-frequency tone cannot validate itself.
   if (estimate && supportsFundamental(buf, sr, estimate.f)) return estimate;
@@ -223,6 +230,34 @@ function livePitch(buf, sr, pitch) {
   const recovered = pitch(input, rate, true, evidence);
   return recovered && supportsFundamental(buf, sr, recovered.f, 'recovery') ? recovered : null;
 }
+function createPitchAnalyzer() {
+  let scratch, sampleRate, length;
+  return function analyze(buf, sr) {
+    if (!buf || buf.length < 16 || !Number.isFinite(sr) || sr <= 0) return null;
+    if (sr !== sampleRate || buf.length !== length) {
+      scratch = Object.create(null); sampleRate = sr; length = buf.length;
+    }
+    const pitch = livePitch(buf, sr, yin, scratch);
+    // Compare signal power near the timestamp with that of the entire window.
+    // A periodic sound in the window's tail can still give YIN a strong minimum.
+    const center = buf.length >> 1, radius = Math.min(center, Math.round(.010 * sr));
+    let sum = 0, squares = 0;
+    for (let i = center - radius; i < center + radius; i++) {
+      const sample = buf[i];
+      sum += sample; squares += sample * sample;
+    }
+    const n = 2 * radius;
+    const power = squares / n - (sum / n) ** 2;
+    if (power < .002 ** 2 || (pitch && power < .10 * pitch.rms ** 2)) return null;
+    if (pitch) return pitch;
+
+    // A shorter, centered window can resolve a steady note between neighboring notes.
+    const half = Math.round(.021 * sr);
+    if (half >= center || !buf.every(Number.isFinite)) return null;
+    const local = livePitch(buf.subarray(center - half, center + half), sr, yin, scratch);
+    return local && local.f >= 135 && local.quality >= .94 ? {...local, shortWindow: true} : null;
+  };
+}
 const ANALYSIS_INTERVAL_MS = 50;
 function createTracker(intervalMs = 85) {
   const normalRangeFrames = 1 + Math.ceil(170 / intervalMs);
@@ -236,7 +271,7 @@ function createTracker(intervalMs = 85) {
   function reset() { interrupt(); rangeAnchor = null; }
   reset();
   function confirmRange(p) {
-    if (p.quality < .92) { rangeHistory = []; return null; }
+    if (p.shortWindow || p.quality < .92) { rangeHistory = []; return null; }
     if (rangeHistory.some(f => distance(p.f, f) > 35)) rangeHistory = [];
     rangeHistory.push(p.f);
     if (rangeHistory.length > jumpRangeFrames) rangeHistory.shift();
@@ -287,19 +322,24 @@ function describePitch(pitch, settings) {
   const midi = 69 + 12 * Math.log2(pitch.f / settings.referenceHz);
   const steps = settings.divisions / 12;
   const nearestMidi = Math.round(midi * steps) / steps;
-  return {f: pitch.f, midi, nearestMidi, note: noteName(nearestMidi), quality: pitch.quality,
+  return {f: pitch.f, midi, nearestMidi, note: noteName(nearestMidi), quality: pitch.quality, ...(pitch.shortWindow ? {shortWindow: true} : {}),
     noteCents: (midi - nearestMidi) * 100, cents: (midi - (settings.targetMidi ?? nearestMidi)) * 100};
 }
-// The exercise models one common scale form per family. Additional templates guard against near matches.
+// Approximate degree positions for the represented lower/upper ajnas.
+// Upper variants compete within a family before the inter-family comparison.
 const maqamProfiles = [
-  {id: 'rast', name: 'راست', degrees: [0, 200, 350, 500, 700, 900, 1050]},
-  {id: 'bayati', name: 'بياتي', degrees: [0, 150, 300, 500, 700, 800, 1000]},
-  {id: 'hijaz', name: 'حجاز', degrees: [0, 100, 400, 500, 700, 800, 1000]},
-  {id: 'nahawand', name: 'نهاوند', degrees: [0, 200, 300, 500, 700, 800, 1000]},
+  {id: 'rast', name: 'راست', lower: 'راست', pivot: 700, degrees: [0, 200, 350, 500, 700, 900, 1050], upper: 'راست',
+    alternate: {upper: 'نهاوند', degrees: [0, 200, 350, 500, 700, 900, 1000]}},
+  {id: 'bayati', name: 'بياتي', lower: 'بياتي', pivot: 500, degrees: [0, 150, 300, 500, 700, 800, 1000], upper: 'نهاوند',
+    alternate: {upper: 'راست', degrees: [0, 150, 300, 500, 700, 850, 1000]}},
+  {id: 'hijaz', name: 'حجاز', lower: 'حجاز', pivot: 500, degrees: [0, 100, 400, 500, 700, 800, 1000], upper: 'نهاوند',
+    alternate: {upper: 'راست', degrees: [0, 100, 400, 500, 700, 850, 1000]}},
+  {id: 'nahawand', name: 'نهاوند', lower: 'نهاوند', pivot: 700, degrees: [0, 200, 300, 500, 700, 800, 1000], upper: 'كرد',
+    alternate: {upper: 'حجاز', degrees: [0, 200, 300, 500, 700, 800, 1100]}},
   {id: null, degrees: [0, 100, 300, 500, 700, 800, 1000]}, // Kurd
   {id: null, degrees: [0, 200, 400, 500, 700, 900, 1100]}  // Ajam
 ];
-function unknownMaqam(reason) { return {status: 'unknown', id: null, name: null, confidence: null, reason}; }
+function unknownMaqam(reason) { return {status: 'unknown', id: null, name: null, confidence: null, matchScore: null, calibratedConfidence: null, reason}; }
 function assessMaqam(events, tonic) {
   if (!Number.isFinite(tonic)) return unknownMaqam('tonic');
   if (events.length < 7) return unknownMaqam('short');
@@ -311,25 +351,37 @@ function assessMaqam(events, tonic) {
   if (tonicVisits.length < 2 || !pitches.slice(-3).some(c => circular(c, 0) <= 28) || !ascends || !descends) {
     return unknownMaqam('cadence');
   }
-  const ranked = maqamProfiles.map(profile => {
+  function fitVariant(profile, variant) {
     const visited = new Set();
     let total = 0, worst = 0;
     for (const value of pitches) {
-      const distances = profile.degrees.map(c => circular(value, c));
+      const distances = variant.degrees.map(c => circular(value, c));
       const error = Math.min(...distances);
       if (error <= 28) visited.add(distances.indexOf(error));
       worst = Math.max(worst, error);
       total += Math.max(0, 1 - (error / 45) ** 2);
     }
-    return {profile, fit: total / pitches.length, visited, worst};
-  }).sort((a, b) => b.fit - a.fit);
+    return {profile, variant, fit: total / pitches.length, visited, worst};
+  }
+  const ranked = maqamProfiles.map(profile => fitVariant(profile, profile)).sort((a, b) => b.fit - a.fit);
   const [best, runner] = ranked;
   const margin = best.fit - runner.fit;
   if (!best.profile.id || best.worst > 38 || best.fit < .86) return unknownMaqam('outside');
   if (best.visited.size < 5 || ![0, 1, 2, 3].every(index => best.visited.has(index))) return unknownMaqam('degrees');
   if (margin < .075) return unknownMaqam('ambiguous');
-  const confidence = Math.round(100 * (.5 * best.fit + .25 * best.visited.size / 7 + .25 * Math.min(1, margin / .25)));
-  return {status: 'match', id: best.profile.id, name: best.profile.name, confidence, reason: null,
+  // A playable scale alone does not establish a phrase: require a local approach
+  // to the tonic within the recent cadence, rather than an octave-only return.
+  const cadence = pitches.some((p, i) => i > 0 && i >= pitches.length - 3 && circular(p, 0) <= 28
+    && Math.abs(events[i].midi - events[i - 1].midi) >= .65
+    && Math.abs(events[i].midi - events[i - 1].midi) <= 4.3);
+  const alternate = fitVariant(best.profile, best.profile.alternate);
+  // Require an observed distinguishing degree before naming an upper pattern.
+  const upper = [best, alternate].filter(candidate => candidate.variant.degrees.some((degree, i) =>
+    ![best, alternate].some(other => other !== candidate && other.variant.degrees.includes(degree))
+    && candidate.visited.has(i) && degree > best.profile.pivot));
+  const matchScore = Math.round(100 * (.5 * best.fit + .25 * best.visited.size / 7 + .25 * Math.min(1, margin / .25)));
+  return {status: 'match', id: best.profile.id, name: best.profile.name, confidence: matchScore, matchScore, calibratedConfidence: null, reason: null,
+    cadentialApproach: cadence, ajnas: {lower: best.profile.lower, upper: upper.length === 1 ? upper[0].variant.upper : null, pivotCents: best.profile.pivot},
     noteEvents: events.length, distinctDegrees: best.visited.size, margin};
 }
 function createPhrase() {
@@ -349,7 +401,7 @@ function createPhrase() {
       candidateId = null; confirmations = 0;
       if (!notes.length) lastMode = null;
     }
-    if (!p || p.quality < .90) {
+    if (!p || p.shortWindow || p.quality < .90) {
       active = null; pending = null;
       return {};
     }
@@ -379,10 +431,10 @@ function createPhrase() {
     if (notes[notes.length - 1] === event) confirmations++;
     if (confirmations < 2) { assessment = unknownMaqam('confirm'); return result; }
     assessment = match;
-    if (lastMode && lastMode.id !== match.id) {
-      result.maqamChange = {timeMs: event.t, from: lastMode.id, to: match.id, confidence: match.confidence};
+    if (lastMode && lastMode.id !== match.id && match.cadentialApproach) {
+      result.maqamChange = {timeMs: event.t, from: lastMode.id, to: match.id, confidence: match.confidence, matchScore: match.matchScore, calibratedConfidence: null};
     }
-    lastMode = match;
+    if (!lastMode || lastMode.id === match.id || result.maqamChange) lastMode = match;
     return result;
   }
   return {reset, push, get assessment() { return assessment; }};
@@ -481,6 +533,7 @@ const audioType = window.AudioContext || window.webkitAudioContext;
 let ctx = null, stream = null, analyser = null, source = null, timer = null, generation = 0, starting = false;
 let tone = null, guardUntil = -Infinity, cursor = null;
 let perf = blankPerformance(null, null);
+const analyzePitch = createPitchAnalyzer();
 function blankPerformance(sr, size) { return {sampleRate: sr, window: size, frames: 0, dsp: [], work: [], gaps: [], prev: null}; }
 function recent(array, value) { array.push(value); if (array.length > 120) array.shift(); }
 function percentile(array, p) {
@@ -591,8 +644,8 @@ const reasons = {
 function renderAnalysis() {
   const a = session.phrase.assessment;
   $('maqam').textContent = a.name ? 'توافق مع ' + a.name : 'غير محسوم';
-  $('confidence').textContent = a.confidence === null ? 'الثقة غير متاحة' : 'درجة الثقة ' + a.confidence + ' / 100';
-  $('maqamReason').textContent = a.name ? a.distinctDegrees + ' درجات متوافقة ضمن ' + a.noteEvents + ' نوتات مستقرة.' : reasons[a.reason];
+  $('confidence').textContent = a.matchScore === null ? 'مؤشر التوافق غير متاح' : 'مؤشر التوافق ' + a.matchScore + ' / 100';
+  $('maqamReason').textContent = a.name ? a.distinctDegrees + ' درجات متوافقة ضمن ' + a.noteEvents + ' نوتات مستقرة. الجنس الأساس في القالب ' + a.ajnas.lower + (a.ajnas.upper ? '، والأعلى ' + a.ajnas.upper : '') + '.' : reasons[a.reason];
   const edge = session.lastTransition;
   $('transition').textContent = edge ? edge.from + ' → ' + edge.to + ' (' + signed(edge.cents, 0) + ' ¢) · ' + (edge.timeMs / 1000).toFixed(1) + ' s' : '—';
   const change = session.lastChange;
@@ -693,7 +746,7 @@ function tick(buf, sr) {
   if (suspended) buf.fill(0); else analyser.getFloatTimeDomainData(buf);
   const excluded = suspended || Boolean(tone) || began < guardUntil;
   const dspBegan = performance.now();
-  const pitch = excluded ? null : livePitch(buf, sr, yin);
+  const pitch = excluded ? null : analyzePitch(buf, sr);
   if (!excluded) recent(perf.dsp, performance.now() - dspBegan);
   const centerTime = began - 500 * buf.length / sr;
   const {display, range} = tracker.push(pitch, config.stability === 'stable', centerTime);

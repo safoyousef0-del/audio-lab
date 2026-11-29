@@ -15,7 +15,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "1d7a34f1bdcc8d112d049e0b28a8867afdc6b212"
-PREVIOUS_V5 = "f95491a"
+PREVIOUS_V5 = "3bf171c"
 OBSERVE = """
 const originalInterval = window.setInterval;
 window.callbacks = [];
@@ -260,9 +260,63 @@ def timing(browser, origin, errors, rounds=2):
     return {key: {metric: stats(data) for metric, data in metrics.items()} for key, metrics in values.items()}
 
 
+def endurance(browser, origin, errors, seconds):
+    results = {}
+    for version in ("v5previous", "v5"):
+        page = browser.new_page(permissions=["microphone"])
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(origin + "/" + version)
+        cdp = page.context.new_cdp_session(page)
+        cdp.send("Performance.enable")
+        page.click("#start")
+        page.wait_for_function("session.timeline.size >= 20")
+        cdp.send("HeapProfiler.collectGarbage")
+        first = cdp.send("Runtime.getHeapUsage")["usedSize"]
+        snapshot = lambda: {m["name"]: m["value"] for m in cdp.send("Performance.getMetrics")["metrics"]}
+        start = snapshot()
+        page.wait_for_timeout(seconds * 1000)
+        finish = snapshot()
+        page.click("#stop")
+        cdp.send("HeapProfiler.collectGarbage")
+        gain = cdp.send("Runtime.getHeapUsage")["usedSize"] - first
+        live = export(page)
+        assert live["performance"]["frames"] >= seconds * 16
+        assert sum(217 < (frame["f"] or 0) < 223 for frame in live["timeline"]) >= seconds * 15
+        assert live["timelineDropped"] == 0
+        results[version] = {"liveSecondsRequested": seconds, "capturedFrames": len(live["timeline"]),
+                            "rendererTaskSeconds": finish["TaskDuration"] - start["TaskDuration"],
+                            "heapGrowthBytesAfterGC": gain, "performance": live["performance"]}
+        page.click("#clear")
+        page.evaluate("""() => {
+          const config = settings();
+          session.begin(0, config.tonic);
+          for (let i = 0; i < 48000; i++) {
+            session.record(i * 50, i % 19 ? {f: 220, quality: .98} : null, null, config);
+          }
+          renderTimeline();
+        }""")
+        capacity = page.evaluate("session.timeline.size")
+        expect(page.locator("#cursor")).to_be_enabled()
+        page.locator("#cursor").press("Home")
+        assert page.locator("#cursor").input_value() == str(48000 - capacity)
+        retained = export(page)
+        assert len(retained["timeline"]) == retained["timelineCapacity"] == 20400
+        assert retained["timelineDropped"] == 48000 - capacity
+        assert retained["timeline"][0]["timeMs"] == (48000 - capacity) * 50
+        assert retained["timeline"][-1]["timeMs"] == 47999 * 50
+        assert all(a["timeMs"] < b["timeMs"] for a, b in zip(retained["timeline"], retained["timeline"][1:]))
+        page.click("#clear")
+        assert export(page)["timeline"] == []
+        results[version]["accelerated"] = {"submitted": 48000, "retained": capacity,
+                                           "dropped": retained["timelineDropped"], "JSONRoundTrip": True}
+        page.close()
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--timing", action="store_true")
+    parser.add_argument("--endurance", type=int, default=0)
     parser.add_argument("--chromium", default=shutil.which("chromium"))
     args = parser.parse_args()
     errors = []
@@ -283,6 +337,8 @@ def main():
             result["lifecycle"] = "passed"
             if args.timing:
                 result["browserTiming"] = timing(browser, origin, errors)
+            if args.endurance:
+                result["endurance"] = endurance(browser, origin, errors, args.endurance)
             browser.close()
             assert not errors, errors
             result["uncaughtPageErrors"] = errors

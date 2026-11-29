@@ -1,4 +1,4 @@
-"""Fetch pinned audit inputs explicitly. Requires curl and NumPy for Cairo only."""
+"""Fetch pinned audit inputs explicitly. Requires curl. The Cairo and Maqam-478 modes also require NumPy."""
 import argparse
 import csv
 from concurrent.futures import ThreadPoolExecutor
@@ -95,14 +95,35 @@ def fetch_nahawand(destination):
         list(work.map(pair, [51, 54, 55]))
 
 
+
+def fetch_maqam_beta(destination):
+    import numpy as np
+    base = ("https://raw.githubusercontent.com/josephbakarji/maqamnet/"
+            "a6554e4f4cfa0ed741fffddfb6b7ccdc291ba5e8/data/maqam478/pitch_cache/")
+    names = [f"{mode}_{number:02}" for mode in ["Bayat", "Hijaz", "Nahawand", "Rast"]
+             for number in [10, 17, 25, 30, 38]]
+
+    def fetch(name):
+        mode = name.split("_")[0]
+        contour = np.load(io.BytesIO(get(base + mode + "_" + name + ".npy")), allow_pickle=False)
+        if contour.dtype.kind != "f" or contour.ndim != 1:
+            raise ValueError("Expected a pitch array")
+        np.where(np.isfinite(contour) & (contour > 0), contour, 0).astype("<f4").tofile(destination / (name + ".f32le"))
+
+    with ThreadPoolExecutor(5) as work:
+        list(work.map(fetch, names))
+
+
 def main():
     cli = argparse.ArgumentParser()
-    cli.add_argument("dataset", choices=["mir1k", "mir1k-confirmation", "mir1k-beta", "cairo", "nahawand"])
+    cli.add_argument("dataset", choices=["mir1k", "mir1k-confirmation", "mir1k-beta", "cairo", "nahawand", "maqam-beta"])
     cli.add_argument("directory", type=Path)
     args = cli.parse_args()
     args.directory.mkdir(parents=True, exist_ok=True)
     if args.dataset == "cairo":
         fetch_cairo(args.directory)
+    elif args.dataset == "maqam-beta":
+        fetch_maqam_beta(args.directory)
     elif args.dataset == "nahawand":
         fetch_nahawand(args.directory)
     else:

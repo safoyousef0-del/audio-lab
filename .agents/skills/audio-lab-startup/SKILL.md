@@ -1,0 +1,12 @@
+---
+name: audio-lab-startup
+description: Start Audio Lab locally or run its self-contained checks, browser checks, and recording audits.
+---
+
+Start in the repository root. Inspect the current branch and working tree. The application entry point is `audio_lab.html`.
+
+- Serve the page with `python3 -m http.server 8765 --bind 127.0.0.1`. Open `http://127.0.0.1:8765/audio_lab.html` to exercise the microphone. The browser needs a secure origin and microphone permission.
+- Run `bash tests/run-v5.sh self` for the synthetic regression suites. This uses Node and reads only checked-in files.
+- Run `bash tests/run-v5.sh browser --timing` with Python Playwright and Chromium installed. The test uses generated WAV fixtures and a local server. Use `--endurance 45` to add a real-time synthetic capture and an accelerated retention and export check.
+- Run recording audits explicitly as described in `reports/V5-beta-audit.md`. Prepare the pinned datasets in a separate local directory. Keep newly selected evaluation inputs separate from the files used for diagnosis or tuning.
+- Report the exit status, baseline commit, corpus scope, and whether the browser used simulated or physical audio hardware. On GitHub, use the existing draft pull request when requested.

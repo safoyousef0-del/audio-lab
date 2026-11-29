@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mode=${1:-self}
+if (( $# )); then shift; fi
+case "$mode" in
+  self)
+    exec node --test tests/pitch-regression.cjs tests/pitch-v4.cjs tests/pitch-v41.cjs tests/pitch-v5.cjs "$@"
+    ;;
+  browser)
+    exec python3 tests/browser-v5.py "$@"
+    ;;
+  *)
+    printf '%s\n' 'Usage: bash tests/run-v5.sh [self|browser] [options]' >&2
+    exit 2
+    ;;
+esac

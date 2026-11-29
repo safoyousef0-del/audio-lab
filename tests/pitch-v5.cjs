@@ -8,8 +8,8 @@ function script(id) {
   return html.slice(html.indexOf('>', start) + 1, html.indexOf('</script>', start));
 }
 const {yin, livePitch, windowSize, createTracker, describePitch, noteName, noteFrequency,
-  createPhrase, createSession, createTimeline, assessMaqam} = Function(script('pitch-engine') + script('melody-engine') +
-  '\nreturn {yin, livePitch, windowSize, createTracker, describePitch, noteName, noteFrequency, createPhrase, createSession, createTimeline, assessMaqam};')();
+  createPhrase, createSession, createTimeline, assessMaqam, createPitchAnalyzer} = Function(script('pitch-engine') + script('melody-engine') +
+  '\nreturn {yin, livePitch, windowSize, createTracker, describePitch, noteName, noteFrequency, createPhrase, createSession, createTimeline, assessMaqam, createPitchAnalyzer};')();
 const p = (f, quality = .98) => ({f, quality});
 const config = {referenceHz: 440, divisions: 24, targetMidi: null, stability: 'stable', tonic: 0};
 const tuningError = (f, target) => Math.abs(1200 * Math.log2(f / target));
@@ -234,4 +234,28 @@ test('dense pitch samples do not shorten the evidence required for a maqam note 
   const {transition} = phrase.push({midi: 62, quality: 1}, 250, 0);
   assert.equal(transition.cents, 200);
   assert.equal(transition.timeMs, 150);
+});
+
+test('the capture analyzer drops periodic sound confined to the window tail', () => {
+  const sr = 48000, n = windowSize(sr), analyze = createPitchAnalyzer();
+  const frame = Float32Array.from({length: n}, (_, i) => i < n / 2 - 500 ? .2 * Math.sin(2 * Math.PI * 220 * i / sr) : 0);
+  assert.equal(analyze(frame, sr), null);
+  for (const f of [110, 880, 195, 442]) {
+    for (let i = 0; i < n; i++) frame[i] = .2 * Math.sin(2 * Math.PI * f * i / sr);
+    const p = analyze(frame, sr);
+    assert.ok(p && tuningError(p.f, f) <= 15);
+    const legacy = livePitch(frame, sr, yin);
+    assert.deepEqual(p, legacy);
+  }
+  frame[0] = NaN;
+  assert.equal(analyze(frame, sr), null);
+});
+test('maqam match scores are exported with uncalibrated confidence and explicit jins evidence', () => {
+  const phrase = createPhrase();
+  const {result} = feed(phrase, order.map(i => degrees.rast[i]), 0);
+  assert.equal(result.id, 'rast');
+  assert.equal(result.matchScore, result.confidence);
+  assert.equal(result.calibratedConfidence, null);
+  assert.deepEqual(result.ajnas, {lower: 'راست', upper: null, pivotCents: 700});
+  assert.equal(result.cadentialApproach, true);
 });

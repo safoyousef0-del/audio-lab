@@ -37,7 +37,7 @@ function score(engine, track, rows) {
   let changes = 0;
   for (const {t, display} of rows) {
     if (!Number.isFinite(t)) continue;
-    const out = phrase.push(display ? {midi: midi(display.f), quality: display.quality} : null, t * 1000, tonic);
+    const out = phrase.push(display ? {midi: midi(display.f), quality: display.quality, shortWindow: display.shortWindow} : null, t * 1000, tonic);
     if (out.maqamChange) changes++;
     const {id, reason} = phrase.assessment;
     const counts = id ? durations : reasons;
@@ -87,5 +87,5 @@ function main() {
   console.log(JSON.stringify(result, null, 2));
 }
 
-module.exports = {audioRows, score};
+module.exports = {audioRows, binaryTrack, score, trackRows, summarize};
 if (require.main === module) main();

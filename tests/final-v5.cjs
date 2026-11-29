@@ -11,7 +11,7 @@ function loadEngine(html) {
   const start = html.indexOf('function yin(');
   const end = html.indexOf('const tracker=createTracker(', start);
   const hop = Number(html.match(/const (?:ANALYSIS_)?INTERVAL_MS = (\d+);/)?.[1] ?? 85);
-  const dsp = Function(html.slice(start, end) + '\nreturn {yin, livePitch, createTracker, windowSize};')();
+  const dsp = Function(html.slice(start, end) + '\nreturn {yin, livePitch, createTracker, windowSize, createPitchAnalyzer: typeof createPitchAnalyzer === \'function\' ? createPitchAnalyzer : null};')();
   const melody = html.match(/<script id="melody-engine">([\s\S]*?)<\/script>/);
   const phrase = Function(melody[1] + '\nreturn {createPhrase};')();
   return {...dsp, ...phrase, hop};
@@ -89,9 +89,10 @@ function observations(engine, audio, sr, interval = engine.hop) {
   const size = engine.windowSize(sr), hop = Math.round(interval * sr / 1000);
   const tracker = engine.createTracker(interval);
   const rows = [];
+  const analyze = engine.createPitchAnalyzer?.() ?? (buf => engine.livePitch(buf, sr, engine.yin));
   for (let i = 0; i + size <= audio.length; i += hop) {
     const t = (i + size / 2) / sr;
-    const raw = engine.livePitch(audio.subarray(i, i + size), sr, engine.yin);
+    const raw = analyze(audio.subarray(i, i + size), sr);
     const reading = tracker.push(raw, true, t * 1000);
     rows.push({t, raw, display: reading.display, range: reading.range});
   }
@@ -149,7 +150,7 @@ const betaFiles = ['Ani_3_03', 'Kenshin_5_06', 'abjones_4_01', 'amy_3_07', 'anna
   'yifen_3_01'];
 function realStats(engine, dir, files) {
   const totals = {voiced: 0, unvoiced: 0, rawWithin15: 0, rawWithin50: 0, rawFalseVoiced: 0,
-    shownWithin15: 0, shownWithin50: 0, shownFalseVoiced: 0};
+    shownWithin15: 0, shownWithin50: 0, shownFalseVoiced: 0, rawOctaveErrors: 0, shownOctaveErrors: 0};
   const tracks = {};
   for (const stem of files) {
     const sr = 44100;
@@ -178,6 +179,7 @@ function realStats(engine, dir, files) {
         const err = absCents(p.f, ref);
         if (err <= 15) perTrack[key + 'Within15']++;
         if (err <= 50) perTrack[key + 'Within50']++;
+        if (err >= 600 && Math.abs(err - Math.round(err / 1200) * 1200) <= 50) perTrack[key + 'OctaveErrors']++;
       }
     }
     for (const key of Object.keys(totals)) totals[key] += perTrack[key];
