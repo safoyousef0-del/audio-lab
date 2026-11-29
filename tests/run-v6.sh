@@ -10,8 +10,11 @@ case "$mode" in
   browser)
     exec python3 tests/browser-v6.py "$@"
     ;;
+  device)
+    exec python3 tests/v6-device-test.py "$@"
+    ;;
   *)
-    printf '%s\n' 'Usage: bash tests/run-v6.sh [self|browser] [options]' >&2
+    printf '%s\n' 'Usage: bash tests/run-v6.sh [self|browser|device] [options]' >&2
     exit 2
     ;;
 esac

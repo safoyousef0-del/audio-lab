@@ -829,11 +829,22 @@ async function start() {
   starting = true; controls(); $('micStatus').textContent = 'طلب الإذن…';
   try {
     const local = new audioType(); ctx = local;
-    await local.resume();
+    // Request permission in the click handler even when audio resume is pending.
+    const resumed = local.resume();
+    const capture = navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}})
+      .then(acquired => {
+        if (token !== generation) {
+          acquired.getTracks().forEach(t => t.stop());
+          return acquired;
+        }
+        stream = acquired;
+        const tracks = acquired.getAudioTracks();
+        tracks.forEach(t => t.addEventListener('ended', () => { if (token === generation) stop(); }));
+        if (!tracks.some(t => t.readyState === 'live')) stop();
+        return acquired;
+      });
+    const [, acquired] = await Promise.all([resumed, capture]);
     if (token !== generation) return;
-    const acquired = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}});
-    if (token !== generation) { acquired.getTracks().forEach(t => t.stop()); return; }
-    stream = acquired;
     analyser = local.createAnalyser(); analyser.fftSize = windowSize(local.sampleRate);
     source = local.createMediaStreamSource(acquired); source.connect(analyser);
     const buf = new Float32Array(analyser.fftSize);
@@ -841,7 +852,6 @@ async function start() {
     tracker.interrupt(); session.begin(performance.now(), settings().tonic);
     starting = false; controls(); $('micStatus').textContent = 'الميكروفون يعمل';
     timer = setInterval(() => { if (token === generation) tick(buf, local.sampleRate); }, INTERVAL_MS);
-    acquired.getAudioTracks().forEach(t => t.addEventListener('ended', () => { if (token === generation) stop(); }));
   } catch (e) {
     if (token !== generation) return;
     stop(); $('error').textContent = errorText(e);
@@ -866,7 +876,7 @@ $('clear').onclick = () => {
   tracker.reset(); session.clear(); session.phrase.reset(settings().tonic); cursor = null;
   perf = blankPerformance(ctx?.sampleRate ?? null, analyser?.fftSize ?? null);
   $('perf').textContent = 'يظهر زمن المعالجة عند بدء القياس.'; showReading(null, 'صُفّرت الجلسة.');
-  if (!stream) $('micStatus').textContent = 'متوقف';
+  if (!stream && !starting) $('micStatus').textContent = 'متوقف';
   $('level').textContent = '— dBFS'; drawWave(null); renderTimeline(); renderAnalysis();
 };
 $('save').onclick = () => {
