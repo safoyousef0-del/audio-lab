@@ -1,6 +1,7 @@
 """Fit on historical Cairo contours and test on a fixed, corrected OTMM cohort."""
 import argparse
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 
@@ -13,6 +14,7 @@ BINS = np.arange(0, 1200, 10)
 CAIRO_MANIFEST_SHA = "67cb5846e8d205f6601dcfd8354f72d420c10f266ecad8d5ade347c6803afdc4"
 OTMM_REVISION = "55ce75a486b01306880a4cf406b79e46b6cbcf76"
 OTMM_LABEL_REVISION = "d0102d8b31ef5fc002e1419b8a57b2e4cb51379d"
+OTMM_MANIFEST_SHA = "58862d7b7464b9ba9f0d5428e7f78a771fcf5ef2f1dd8855ffbaa032feea3935"
 
 
 def distance(a, b):
@@ -81,7 +83,7 @@ def cairo(directory):
 
 
 def otmm(directory):
-    raw = (directory / "manifest.json").read_bytes()
+    raw = checked(directory / "manifest.json", OTMM_MANIFEST_SHA)
     manifest = json.loads(raw)
     if (manifest["pitchRevision"] != OTMM_REVISION or manifest["tonicRevision"] != OTMM_LABEL_REVISION
             or len(manifest["records"]) != 26):
@@ -89,13 +91,13 @@ def otmm(directory):
     rows = []
     for record in manifest["records"]:
         path = directory / (record["recording"] + ".pitch")
-        checked(path, record["sha256"])
+        data = checked(path, record["sha256"])
         notes = 1200 * np.log2(np.array(record["tonicsHz"]) / 440)
         if len(notes) < 2 or np.any(distance(notes[:, None], notes) > 20):
             raise ValueError("Expected consistent corrected tonic annotations")
         # Circular mean keeps annotator agreement valid across an octave boundary.
         cents = float(np.angle(np.mean(np.exp(2j * np.pi * notes / 1200))) * 1200 / (2 * np.pi)) % 1200
-        pitch = np.loadtxt(path, dtype=float)
+        pitch = np.loadtxt(BytesIO(data), dtype=float)
         matrix, rule = feature_rows(pitch, manifest["frameMs"])
         rows.append((matrix, rule, cents))
     return rows, sha256(raw).hexdigest()
