@@ -13,8 +13,11 @@ case "$mode" in
   device)
     exec python3 tests/v6-device-test.py "$@"
     ;;
+  operations)
+    exec python3 tests/v6-operations.py "$@"
+    ;;
   *)
-    printf '%s\n' 'Usage: bash tests/run-v6.sh [self|browser|device] [options]' >&2
+    printf '%s\n' 'Usage: bash tests/run-v6.sh [self|browser|device|operations] [options]' >&2
     exit 2
     ;;
 esac

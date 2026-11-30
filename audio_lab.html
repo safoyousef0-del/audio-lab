@@ -4,6 +4,10 @@
 body[data-mode=desktop] .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}body[data-mode=desktop] .audio-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}body[data-mode=mobile] .shell{max-width:580px}body[data-mode=mobile] .head{max-width:580px} @media(max-width:650px){body[data-mode=desktop] .layout{grid-template-columns:minmax(0,1fr)}.head{padding-block:12px}.toolbar{width:100%}.actions button{flex:1 1 auto}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.agent button{padding-inline:10px}textarea,select{font-size:16px}} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .shell{padding-top:clamp(16px,3vw,34px)} .hint{font-size:13px;color:var(--muted);margin:8px 0}.notice:empty{display:none}.actions{margin-top:16px}.field{font-size:14px}.play-field{align-self:end}.play-field button{width:100%;border-color:#48726e;color:var(--accent)}.maqam-readout,.detail,.timeline-nav,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.maqam-readout{justify-content:space-between;margin:14px 0 5px}.maqam-readout strong{color:var(--accent);font-size:23px}.maqam-readout span,.detail span,.legend,caption{font-size:13px;color:var(--muted)}.detail{justify-content:space-between;border-top:1px solid var(--line);padding:8px 0}.detail output{font-variant-numeric:tabular-nums}#trace{height:180px}.legend{margin:8px 0}.legend span::before{content:"";display:inline-block;width:18px;height:3px;background:var(--accent);margin-inline-end:5px;vertical-align:middle}.legend span+span::before{background:#9abaff}.timeline-nav{margin:10px 0;font-size:13px}.timeline-nav input{flex:1 1 90px;min-width:0;direction:ltr;accent-color:var(--accent);min-height:36px}.timeline-nav button{font-size:13px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:center;font-variant-numeric:tabular-nums}caption{text-align:start;margin:6px 0}th,td{padding:4px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}.pitch b{overflow-wrap:anywhere}.pitch p{min-height:1.6em}.metrics strong{font-variant-numeric:tabular-nums}#cursor:focus-visible{outline:3px solid var(--blue);outline-offset:1px}@media(max-width:380px){.field select{padding-inline:5px}.metrics{gap:6px}.metric{padding:9px}}
 .maqam-evidence{margin:12px 0;background:#0d1828;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.maqam-evidence summary{cursor:pointer;min-height:32px}.maqam-evidence summary:focus-visible{outline:2px solid var(--blue)}.maqam-evidence p{overflow-wrap:anywhere}.measure-note{min-height:1.5em}
+#cursor,.maqam-evidence summary{min-height:44px}.maqam-evidence summary{padding-block:9px}
+.session-actions{gap:8px}.session-actions button{max-width:100%;overflow-wrap:anywhere}
+dialog{max-width:min(30rem,calc(100% - 32px));color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+dialog::backdrop{background:#080e1ac9}
 </style></head>
 <body data-app="audio" data-mode="auto">
 <header><div class="head">
@@ -21,11 +25,14 @@ body[data-mode=desktop] .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.2
     </section>
     <section class="panel">
       <div class="panel-title"><h2>المسار اللحني</h2><span id="traceCount" class="pill">0 قراءة</span></div>
-      <p class="hint">يسجّل الميكروفون التردد والنوتة والانحراف. تمثّل الفراغات فترات غياب القراءة. يحتفظ السجل بآخر 20,400 قراءة، أي نحو 17 دقيقة من القياس المتواصل.</p>
+      <p id="sessionHelp" class="hint">يحفظ السجل في هذه الصفحة آخر 20,400 إطار، أي نحو 17 دقيقة من القياس المتواصل. صدّر القياسات قبل إغلاق الصفحة. ملفات التصدير لا تحتوي على تسجيل صوتي.</p>
       <div class="legend"><span>التردد بالهرتز</span><span>الانحراف عن أقرب نوتة بالسنت</span></div>
       <canvas id="trace" role="img" aria-label="التردد والانحراف عبر الزمن؛ القيم الرقمية في الجدول"></canvas>
       <div class="timeline-nav"><label for="cursor">تصفّح الزمن</label><input id="cursor" type="range" min="0" max="0" value="0" step="1" disabled><button id="follow" disabled>العودة للحاضر</button></div>
       <div class="table-wrap"><table><caption id="traceTime">آخر القراءات</caption><thead><tr><th>الزمن (ث)</th><th>التردد (Hz)</th><th>النوتة</th><th>الانحراف (¢)</th></tr></thead><tbody id="traceRows"></tbody></table></div>
+      <div class="actions session-actions" role="group" aria-label="ملفات الجلسة" aria-describedby="sessionHelp">
+        <button id="save">تصدير الجلسة (JSON)</button><button id="saveCsv">تصدير القياسات (CSV)</button><button id="clear" class="danger">تصفير الجلسة</button>
+      </div>
     </section>
     <section class="panel"><div class="panel-title"><h2>شكل الإشارة</h2><span id="level" class="pill" dir="ltr">— dBFS</span></div><canvas id="wave" role="img" aria-label="شكل موجة الصوت"></canvas></section>
   </div>
@@ -54,19 +61,23 @@ body[data-mode=desktop] .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.2
       </details>
       <div class="detail"><span>آخر انتقال لحني</span><output id="transition" dir="auto">—</output></div>
       <div class="detail"><span>تغيّر التوافق المقامي</span><output id="modalChange">—</output></div><p id="modalChangeEvidence" class="hint"></p>
-      <p class="hint">تقارن الأداة العبارة بأشكال تقريبية من راست وبياتي وحجاز ونهاوند. تتأثر الدرجات بطريقة الأداء. مؤشر التوافق يصف تشابه العبارة مع النموذج. الثقة الإحصائية غير معايرة.</p>
+      <p class="hint">بعد اختيار القرار يدويًا، يقارن التطبيق العبارة بقوالب تقريبية لراست وبياتي وحجاز ونهاوند. قد تبقى النتيجة غير محسومة. مؤشر التوافق يقيس التشابه مع القالب وهو غير معاير إحصائيًا. ما زالت دقة اكتشاف الانتقالات على تسجيلات حقيقية قيد التحقق.</p>
     </section>
     <section class="panel">
-      <div class="panel-title"><h2>إحصاءات الجلسة</h2><button id="clear">تصفير الجلسة</button></div><div class="metrics">
+      <div class="panel-title"><h2>إحصاءات الجلسة</h2></div><div class="metrics">
         <div class="metric"><span id="centsLabel">الانحراف عن أقرب نوتة</span><strong id="cents" dir="ltr">—</strong></div>
         <div class="metric"><span>دورية الإشارة</span><strong id="quality">—</strong></div>
         <div class="metric"><span>أدنى تردد مستقر</span><strong id="min" dir="ltr">—</strong></div>
         <div class="metric"><span>أعلى تردد مستقر</span><strong id="max" dir="ltr">—</strong></div>
       </div><p class="hint">يلزم للمدى نحو 0.2 ثانية من القراءات المتقاربة عالية الدورية، ونحو 0.35 ثانية عند قفزة تبلغ سبعة أنصاف تون أو أكثر.</p>
-      <div class="actions"><button id="save">تصدير الجلسة والمسار (JSON)</button><button id="saveCsv">تصدير القياسات (CSV)</button></div>
     </section>
   </div>
-</div><p class="footer">تجري المعالجة على جهازك. يحفظ التصدير القياسات والتوقيت فقط. يتطلب الميكروفون إذن المتصفح وسياقًا آمنًا.</p></main>
+</div><p class="footer">تجري معالجة الصوت على جهازك.</p></main>
+<dialog id="clearDialog" aria-labelledby="clearTitle" aria-describedby="clearHelp">
+  <h2 id="clearTitle">تصفير الجلسة؟</h2>
+  <p id="clearHelp" class="hint">ستُمسح القياسات والمسار المحفوظان في الصفحة. اختر «احتفظ بالجلسة» إذا أردت تصديرهما أولًا.</p>
+  <div class="actions"><button id="cancelClear" class="primary" autofocus>احتفظ بالجلسة</button><button id="confirmClear" class="danger">امسح القياسات</button></div>
+</dialog>
 <script id="pitch-engine">
 function yin(buf, sr, fractional = false, evidence = null) {
   if (!buf || !Number.isFinite(sr) || sr <= 0 || buf.length < 16) return null;
@@ -778,7 +789,7 @@ function controls() {
   $('stop').disabled = !stream && !starting;
   $('demo').disabled = starting || Boolean(stream);
 }
-function stop() {
+function stop(message = '') {
   generation++; starting = false;
   if (tone) releaseTone(tone);
   clearInterval(timer); timer = null;
@@ -788,12 +799,13 @@ function stop() {
   tracker.interrupt();
   $('micStatus').textContent = 'متوقف'; controls();
   $('level').textContent = '— dBFS'; showReading(null, 'توقف القياس.'); drawWave(null); renderTimeline(); renderAnalysis();
+  $('error').textContent = message;
   return closeContext(old);
 }
 function errorText(e) {
-  return ({NotAllowedError: 'رُفض إذن الميكروفون. تحقّق من أذونات المتصفح.',
+  return ({NotAllowedError: 'رُفض إذن الميكروفون. اسمح به لهذه الصفحة من إعدادات الموقع ثم أعد البدء.',
     NotFoundError: 'لم يتم العثور على ميكروفون.', NotReadableError: 'تعذّر الوصول إلى الميكروفون. قد يكون مشغولًا.',
-    SecurityError: 'حجب المتصفح الميكروفون في هذه الصفحة.'})[e.name] || 'تعذّر بدء الصوت. ' + (e.message || e.name || '');
+    SecurityError: 'حجب المتصفح الميكروفون في هذه الصفحة.'})[e.name] || 'تعذّر بدء الصوت. تحقّق من اتصال الميكروفون ثم أعد البدء.';
 }
 function tick(buf, sr) {
   const began = performance.now(), config = settings();
@@ -839,8 +851,11 @@ async function start() {
         }
         stream = acquired;
         const tracks = acquired.getAudioTracks();
-        tracks.forEach(t => t.addEventListener('ended', () => { if (token === generation) stop(); }));
-        if (!tracks.some(t => t.readyState === 'live')) stop();
+        const disconnected = () => {
+          if (token === generation) stop('انقطع الميكروفون. تحقّق من اتصاله ثم أعد البدء.');
+        };
+        tracks.forEach(t => t.addEventListener('ended', disconnected));
+        if (!tracks.some(t => t.readyState === 'live')) disconnected();
         return acquired;
       });
     const [, acquired] = await Promise.all([resumed, capture]);
@@ -854,10 +869,10 @@ async function start() {
     timer = setInterval(() => { if (token === generation) tick(buf, local.sampleRate); }, INTERVAL_MS);
   } catch (e) {
     if (token !== generation) return;
-    stop(); $('error').textContent = errorText(e);
+    stop(errorText(e));
   }
 }
-$('start').onclick = start; $('stop').onclick = stop;
+$('start').onclick = start; $('stop').onclick = () => stop();
 $('demo').onclick = () => {
   const sr = 48000, buf = Float32Array.from({length: windowSize(sr)}, (_, i) => .3 * Math.sin(2 * Math.PI * 440 * i / sr));
   $('error').textContent = ''; $('micStatus').textContent = 'اختبار اصطناعي'; drawWave(buf);
@@ -872,13 +887,21 @@ for (const id of ['ref', 'tuning', 'tonic', 'target', 'stability', 'practice']) 
     showReading(null, 'في انتظار قراءة بالإعدادات الجديدة.'); renderAnalysis();
   };
 }
-$('clear').onclick = () => {
+function clearSession() {
   tracker.reset(); session.clear(); session.phrase.reset(settings().tonic); cursor = null;
   perf = blankPerformance(ctx?.sampleRate ?? null, analyser?.fftSize ?? null);
   $('perf').textContent = 'يظهر زمن المعالجة عند بدء القياس.'; showReading(null, 'صُفّرت الجلسة.');
   if (!stream && !starting) $('micStatus').textContent = 'متوقف';
   $('level').textContent = '— dBFS'; drawWave(null); renderTimeline(); renderAnalysis();
+}
+const clearDialog = $('clearDialog');
+$('clear').onclick = () => {
+  if (!session.timeline.size) { clearSession(); return; }
+  if (typeof clearDialog.showModal === 'function') clearDialog.showModal();
+  else if (window.confirm($('clearHelp').textContent)) clearSession();
 };
+$('cancelClear').onclick = () => clearDialog.close();
+$('confirmClear').onclick = () => { clearDialog.close(); clearSession(); };
 $('save').onclick = () => {
   const config = settings();
   const payload = {version: 5, engineVersion: 6, source: 'microphone', scope: 'monophonic live estimates; range/count from confirmed frames; synthetic demo excluded', tonic: config.tonic, observed: session.observed, last: session.last,
@@ -898,8 +921,14 @@ function downloadSession(filename, content, type) {
   const link = document.createElement('a'); link.href = url; link.download = filename;
   document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
-$('env').textContent = window.isSecureContext && navigator.mediaDevices?.getUserMedia ? 'يمكن طلب إذن الميكروفون من هذا المتصفح.' : 'افتح الصفحة عبر HTTPS أو localhost لاستخدام الميكروفون.';
-window.addEventListener('pagehide', stop);
+$('env').textContent = window.isSecureContext && navigator.mediaDevices?.getUserMedia
+  ? 'يتوقف الميكروفون عند مغادرة التبويب. تبقى قياسات الجلسة متاحة عند العودة إلى الصفحة نفسها.'
+  : 'افتح الصفحة عبر HTTPS أو localhost لاستخدام الميكروفون.';
+function releaseOnLeave() {
+  if (stream || starting || tone) stop('توقف الصوت عند مغادرة التبويب. اضغط بدء الميكروفون للمتابعة.');
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) releaseOnLeave(); });
+window.addEventListener('pagehide', releaseOnLeave);
 window.addEventListener('resize', () => { applyMode(); drawWave(null); renderTimeline(); });
 updateReference(); drawWave(null); renderTimeline(); renderAnalysis();
 </script>

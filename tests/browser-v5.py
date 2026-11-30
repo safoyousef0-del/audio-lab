@@ -108,6 +108,13 @@ def export(page):
     return json.loads(download.path().read_text())
 
 
+def clear_session(page):
+    page.click("#clear")
+    confirm = page.locator("#clearDialog[open] #confirmClear")
+    if confirm.is_visible():
+        confirm.click()
+
+
 def layout(browser, origin, errors):
     measured = []
     for width in [320, 390, 768, 1280]:
@@ -197,7 +204,7 @@ def capture_workflow(browser, origin, errors, mobile=False):
     assert again["timeline"][:len(frames)] == frames
     assert again["timeline"][-1]["referenceHz"] == 442
     assert again["timeline"][-1]["segment"] != frames[-1]["segment"]
-    page.click("#clear")
+    clear_session(page)
     cleared = export(page)
     assert cleared["timeline"] == [] and cleared["last"] is None and cleared["observed"]["count"] == 0
     expect(page.locator("#min")).to_have_text("—")
@@ -287,7 +294,7 @@ def endurance(browser, origin, errors, seconds):
         results[version] = {"liveSecondsRequested": seconds, "capturedFrames": len(live["timeline"]),
                             "rendererTaskSeconds": finish["TaskDuration"] - start["TaskDuration"],
                             "heapGrowthBytesAfterGC": gain, "performance": live["performance"]}
-        page.click("#clear")
+        clear_session(page)
         page.evaluate("""() => {
           const config = settings();
           session.begin(0, config.tonic);
@@ -306,7 +313,7 @@ def endurance(browser, origin, errors, seconds):
         assert retained["timeline"][0]["timeMs"] == (48000 - capacity) * 50
         assert retained["timeline"][-1]["timeMs"] == 47999 * 50
         assert all(a["timeMs"] < b["timeMs"] for a, b in zip(retained["timeline"], retained["timeline"][1:]))
-        page.click("#clear")
+        clear_session(page)
         assert export(page)["timeline"] == []
         results[version]["accelerated"] = {"submitted": 48000, "retained": capacity,
                                            "dropped": retained["timelineDropped"], "JSONRoundTrip": True}
