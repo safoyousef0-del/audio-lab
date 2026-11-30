@@ -1,0 +1,1744 @@
+{
+  "baseline": "7e5193257c15070ab6d2ce2a8ef73c084183937f",
+  "applicationSha256": "edcb5a1683fe4bddfe6579114dde14c3c7101139bebe12b683b4b41a155a6ddc",
+  "physicalAndroidExportAggregates": {
+    "matchingRowsAcrossEightColumns": 1710,
+    "framesDropped": 0,
+    "segments": 1,
+    "elapsedBetweenFirstAndLastCenterMs": 85499,
+    "stabilityFrames": {
+      "stable": 1710
+    },
+    "divisionsFrames": {
+      "24": 1710
+    },
+    "reasons": {
+      "unvoiced": 839,
+      "unconfirmed": 79,
+      "displayed": 792
+    },
+    "shortWindowDisplayed": 9,
+    "centerGapsMs": {
+      "count": 1709,
+      "min": 18,
+      "p50": 50,
+      "p95": 51,
+      "max": 131
+    },
+    "centerGapsOver60Ms": 5,
+    "centerGapsOver75Ms": 2,
+    "pendingToNextDisplayedInSameSegmentMs": {
+      "count": 39,
+      "min": 34,
+      "p50": 50,
+      "p95": 201,
+      "max": 251
+    },
+    "performanceWindowMaxEntries": 120,
+    "performance": {
+      "sampleRate": 48000,
+      "windowSamples": 4096,
+      "windowMs": 85.33333333333333,
+      "intervalMs": 50,
+      "frames": 1710,
+      "dspMedianMs": 14.600000000093132,
+      "dspP95Ms": 21,
+      "callbackP95Ms": 23.399999999906868,
+      "intervalP95Ms": 50.5
+    }
+  },
+  "physicalAudioToScreenMs": null,
+  "syntheticAndMir1k": {
+    "comparedRealAnalyzerFrames": 2892,
+    "arms": {
+      "baseline": {
+        "windowSamplesAt48k": 4096,
+        "hopMs": 50,
+        "fifth": {
+          "total": 280,
+          "within15": 267,
+          "missed": 10,
+          "over100": 3
+        },
+        "short": {
+          "byDuration": {
+            "55": {
+              "eligible": 24,
+              "within15": 9
+            },
+            "70": {
+              "eligible": 24,
+              "within15": 13
+            },
+            "90": {
+              "eligible": 24,
+              "within15": 19
+            },
+            "115": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "145": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "180": {
+              "eligible": 24,
+              "within15": 24
+            }
+          },
+          "falseEvents": 0
+        },
+        "mir1k": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 807,
+          "rawWithin50": 1055,
+          "rawFalseVoiced": 33,
+          "shownWithin15": 642,
+          "shownWithin50": 905,
+          "shownFalseVoiced": 24,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 1,
+          "rawAbstentions": 70,
+          "shownAbstentions": 211
+        },
+        "mir1kWithSyntheticNoise": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 796,
+          "rawWithin50": 1028,
+          "rawFalseVoiced": 17,
+          "shownWithin15": 614,
+          "shownWithin50": 868,
+          "shownFalseVoiced": 13,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 1,
+          "rawAbstentions": 103,
+          "shownAbstentions": 256
+        },
+        "stimuli": {
+          "onsetLow": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 117.33333333333331,
+              "p95": 136.33333333333337
+            }
+          },
+          "onsetMiddle": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 116.33333333333331,
+              "p95": 135.33333333333337
+            }
+          },
+          "octaveJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 133.33333333333337,
+              "p95": 153.33333333333337
+            }
+          },
+          "fifthJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 87.33333333333331,
+              "p95": 119.33333333333331
+            }
+          },
+          "close42": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 71.33333333333331,
+              "p95": 99.33333333333331
+            }
+          },
+          "close50": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 83.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "ornament55": {
+            "trials": 24,
+            "centerHits": 8,
+            "beforeNoteEnded": 0,
+            "onsetToWindowEndMs": {
+              "p50": 67.33333333333331,
+              "p95": 71.33333333333331
+            }
+          },
+          "ornament90": {
+            "trials": 24,
+            "centerHits": 20,
+            "beforeNoteEnded": 12,
+            "onsetToWindowEndMs": {
+              "p50": 85.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "ornament115": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 21,
+            "onsetToWindowEndMs": {
+              "p50": 87.33333333333331,
+              "p95": 119.33333333333331
+            }
+          }
+        }
+      },
+      "ordered4": {
+        "windowSamplesAt48k": 4096,
+        "hopMs": 50,
+        "fifth": {
+          "total": 280,
+          "within15": 267,
+          "missed": 10,
+          "over100": 3
+        },
+        "short": {
+          "byDuration": {
+            "55": {
+              "eligible": 24,
+              "within15": 9
+            },
+            "70": {
+              "eligible": 24,
+              "within15": 13
+            },
+            "90": {
+              "eligible": 24,
+              "within15": 19
+            },
+            "115": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "145": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "180": {
+              "eligible": 24,
+              "within15": 24
+            }
+          },
+          "falseEvents": 0
+        },
+        "mir1k": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 807,
+          "rawWithin50": 1055,
+          "rawFalseVoiced": 33,
+          "shownWithin15": 642,
+          "shownWithin50": 905,
+          "shownFalseVoiced": 24,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 1,
+          "rawAbstentions": 70,
+          "shownAbstentions": 211
+        },
+        "mir1kWithSyntheticNoise": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 796,
+          "rawWithin50": 1028,
+          "rawFalseVoiced": 17,
+          "shownWithin15": 614,
+          "shownWithin50": 868,
+          "shownFalseVoiced": 13,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 1,
+          "rawAbstentions": 103,
+          "shownAbstentions": 256
+        },
+        "stimuli": {
+          "onsetLow": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 117.33333333333331,
+              "p95": 136.33333333333337
+            }
+          },
+          "onsetMiddle": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 116.33333333333331,
+              "p95": 135.33333333333337
+            }
+          },
+          "octaveJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 133.33333333333337,
+              "p95": 153.33333333333337
+            }
+          },
+          "fifthJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 87.33333333333331,
+              "p95": 119.33333333333331
+            }
+          },
+          "close42": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 71.33333333333331,
+              "p95": 99.33333333333331
+            }
+          },
+          "close50": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 83.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "ornament55": {
+            "trials": 24,
+            "centerHits": 8,
+            "beforeNoteEnded": 0,
+            "onsetToWindowEndMs": {
+              "p50": 67.33333333333331,
+              "p95": 71.33333333333331
+            }
+          },
+          "ornament90": {
+            "trials": 24,
+            "centerHits": 20,
+            "beforeNoteEnded": 12,
+            "onsetToWindowEndMs": {
+              "p50": 85.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "ornament115": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 21,
+            "onsetToWindowEndMs": {
+              "p50": 87.33333333333331,
+              "p95": 119.33333333333331
+            }
+          }
+        }
+      },
+      "short-window": {
+        "windowSamplesAt48k": 2048,
+        "hopMs": 50,
+        "fifth": {
+          "total": 280,
+          "within15": 267,
+          "missed": 9,
+          "over100": 4
+        },
+        "short": {
+          "byDuration": {
+            "55": {
+              "eligible": 24,
+              "within15": 9
+            },
+            "70": {
+              "eligible": 24,
+              "within15": 10
+            },
+            "90": {
+              "eligible": 24,
+              "within15": 16
+            },
+            "115": {
+              "eligible": 24,
+              "within15": 22
+            },
+            "145": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "180": {
+              "eligible": 24,
+              "within15": 24
+            }
+          },
+          "falseEvents": 0
+        },
+        "mir1k": {
+          "voiced": 1149,
+          "unvoiced": 566,
+          "rawWithin15": 836,
+          "rawWithin50": 1072,
+          "rawFalseVoiced": 33,
+          "shownWithin15": 617,
+          "shownWithin50": 892,
+          "shownFalseVoiced": 17,
+          "rawOctaveErrors": 5,
+          "shownOctaveErrors": 0,
+          "rawAbstentions": 49,
+          "shownAbstentions": 210
+        },
+        "mir1kWithSyntheticNoise": {
+          "voiced": 1149,
+          "unvoiced": 566,
+          "rawWithin15": 814,
+          "rawWithin50": 1044,
+          "rawFalseVoiced": 2,
+          "shownWithin15": 592,
+          "shownWithin50": 845,
+          "shownFalseVoiced": 2,
+          "rawOctaveErrors": 4,
+          "shownOctaveErrors": 0,
+          "rawAbstentions": 88,
+          "shownAbstentions": 274
+        },
+        "stimuli": {
+          "onsetLow": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 107.66666666666669,
+              "p95": 127.66666666666669
+            }
+          },
+          "onsetMiddle": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 91.66666666666669,
+              "p95": 111.66666666666669
+            }
+          },
+          "octaveJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 107.66666666666669,
+              "p95": 127.66666666666669
+            }
+          },
+          "fifthJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 57.666666666666686,
+              "p95": 127.66666666666669
+            }
+          },
+          "close42": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 43.666666666666686,
+              "p95": 72.66666666666669
+            }
+          },
+          "close50": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 44.666666666666686,
+              "p95": 73.66666666666669
+            }
+          },
+          "ornament55": {
+            "trials": 24,
+            "centerHits": 16,
+            "beforeNoteEnded": 9,
+            "onsetToWindowEndMs": {
+              "p50": 44.666666666666686,
+              "p95": 61.666666666666686
+            }
+          },
+          "ornament90": {
+            "trials": 24,
+            "centerHits": 16,
+            "beforeNoteEnded": 16,
+            "onsetToWindowEndMs": {
+              "p50": 44.666666666666686,
+              "p95": 61.666666666666686
+            }
+          },
+          "ornament115": {
+            "trials": 24,
+            "centerHits": 21,
+            "beforeNoteEnded": 16,
+            "onsetToWindowEndMs": {
+              "p50": 56.666666666666686,
+              "p95": 124.66666666666669
+            }
+          }
+        }
+      },
+      "hop25": {
+        "windowSamplesAt48k": 4096,
+        "hopMs": 25,
+        "fifth": {
+          "total": 280,
+          "within15": 267,
+          "missed": 10,
+          "over100": 3
+        },
+        "short": {
+          "byDuration": {
+            "55": {
+              "eligible": 24,
+              "within15": 12
+            },
+            "70": {
+              "eligible": 24,
+              "within15": 16
+            },
+            "90": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "115": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "145": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "180": {
+              "eligible": 24,
+              "within15": 24
+            }
+          },
+          "falseEvents": 0
+        },
+        "mir1k": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 807,
+          "rawWithin50": 1055,
+          "rawFalseVoiced": 33,
+          "shownWithin15": 676,
+          "shownWithin50": 911,
+          "shownFalseVoiced": 22,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 1,
+          "rawAbstentions": 70,
+          "shownAbstentions": 218
+        },
+        "mir1kWithSyntheticNoise": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 796,
+          "rawWithin50": 1028,
+          "rawFalseVoiced": 17,
+          "shownWithin15": 656,
+          "shownWithin50": 870,
+          "shownFalseVoiced": 17,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 1,
+          "rawAbstentions": 103,
+          "shownAbstentions": 266
+        },
+        "stimuli": {
+          "onsetLow": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 107.33333333333331,
+              "p95": 119.33333333333331
+            }
+          },
+          "onsetMiddle": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 99.33333333333331,
+              "p95": 110.33333333333331
+            }
+          },
+          "octaveJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 117.33333333333331,
+              "p95": 128.33333333333331
+            }
+          },
+          "fifthJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 79.33333333333331,
+              "p95": 94.33333333333331
+            }
+          },
+          "close42": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 62.333333333333314,
+              "p95": 74.33333333333331
+            }
+          },
+          "close50": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 67.33333333333331,
+              "p95": 78.33333333333331
+            }
+          },
+          "ornament55": {
+            "trials": 24,
+            "centerHits": 14,
+            "beforeNoteEnded": 0,
+            "onsetToWindowEndMs": {
+              "p50": 70.33333333333331,
+              "p95": 77.33333333333331
+            }
+          },
+          "ornament90": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 21,
+            "onsetToWindowEndMs": {
+              "p50": 79.33333333333331,
+              "p95": 94.33333333333331
+            }
+          },
+          "ornament115": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 79.33333333333331,
+              "p95": 94.33333333333331
+            }
+          }
+        }
+      },
+      "fast": {
+        "windowSamplesAt48k": 4096,
+        "hopMs": 50,
+        "fifth": {
+          "total": 280,
+          "within15": 267,
+          "missed": 10,
+          "over100": 3
+        },
+        "short": {
+          "byDuration": {
+            "55": {
+              "eligible": 24,
+              "within15": 22
+            },
+            "70": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "90": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "115": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "145": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "180": {
+              "eligible": 24,
+              "within15": 24
+            }
+          },
+          "falseEvents": 0
+        },
+        "mir1k": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 807,
+          "rawWithin50": 1055,
+          "rawFalseVoiced": 33,
+          "shownWithin15": 706,
+          "shownWithin50": 1026,
+          "shownFalseVoiced": 37,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 2,
+          "rawAbstentions": 70,
+          "shownAbstentions": 79
+        },
+        "mir1kWithSyntheticNoise": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 796,
+          "rawWithin50": 1028,
+          "rawFalseVoiced": 17,
+          "shownWithin15": 685,
+          "shownWithin50": 994,
+          "shownFalseVoiced": 21,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 3,
+          "rawAbstentions": 103,
+          "shownAbstentions": 116
+        },
+        "stimuli": {
+          "onsetLow": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 67.33333333333331,
+              "p95": 86.33333333333331
+            }
+          },
+          "onsetMiddle": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 67.33333333333331,
+              "p95": 86.33333333333331
+            }
+          },
+          "octaveJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 83.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "fifthJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 85.33333333333331,
+              "p95": 114.33333333333331
+            }
+          },
+          "close42": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 71.33333333333331,
+              "p95": 99.33333333333331
+            }
+          },
+          "close50": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 83.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "ornament55": {
+            "trials": 24,
+            "centerHits": 8,
+            "beforeNoteEnded": 0,
+            "onsetToWindowEndMs": {
+              "p50": 67.33333333333331,
+              "p95": 71.33333333333331
+            }
+          },
+          "ornament90": {
+            "trials": 24,
+            "centerHits": 22,
+            "beforeNoteEnded": 14,
+            "onsetToWindowEndMs": {
+              "p50": 84.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "ornament115": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 23,
+            "onsetToWindowEndMs": {
+              "p50": 85.33333333333331,
+              "p95": 114.33333333333331
+            }
+          }
+        }
+      }
+    }
+  },
+  "scheduledWebAudioToDomLinux": {
+    "browser": "158.0.8127.88",
+    "synthetic": true,
+    "profiles": {
+      "1": {
+        "baseline": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 105.29999999701977,
+              "nextAnimationFrameMs": 106.5
+            },
+            {
+              "kind": "onset",
+              "domMs": 107.79999999701977,
+              "nextAnimationFrameMs": 109.29999999701977
+            },
+            {
+              "kind": "octave",
+              "domMs": 158.79999999701977,
+              "nextAnimationFrameMs": 161.10000000149012
+            },
+            {
+              "kind": "fifth",
+              "domMs": 92.70000000298023,
+              "nextAnimationFrameMs": 95
+            },
+            {
+              "kind": "onset",
+              "domMs": 142.70000000298023,
+              "nextAnimationFrameMs": 143.80000000447035
+            },
+            {
+              "kind": "octave",
+              "domMs": 142.5,
+              "nextAnimationFrameMs": 144.90000000596046
+            },
+            {
+              "kind": "fifth",
+              "domMs": 125.5,
+              "nextAnimationFrameMs": 127.60000000149012
+            },
+            {
+              "kind": "onset",
+              "domMs": 125.89999999850988,
+              "nextAnimationFrameMs": 127.89999999850988
+            },
+            {
+              "kind": "octave",
+              "domMs": 125.59999999403954,
+              "nextAnimationFrameMs": 126.89999999850988
+            },
+            {
+              "kind": "fifth",
+              "domMs": 109.79999999701977,
+              "nextAnimationFrameMs": 111.5
+            },
+            {
+              "kind": "onset",
+              "domMs": 106.90000000596046,
+              "nextAnimationFrameMs": 109
+            },
+            {
+              "kind": "octave",
+              "domMs": 160.29999999701977,
+              "nextAnimationFrameMs": 162
+            }
+          ],
+          "renderToDomMedianMs": 125.54999999701977,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 50,
+            "frames": 86,
+            "dspMedianMs": 0.19999999552965164,
+            "dspP95Ms": 1.7999999970197678,
+            "callbackP95Ms": 2.399999998509884,
+            "intervalP95Ms": 50.100000001490116
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 0.19999999552965164,
+            "p95Ms": 0.6000000014901161
+          }
+        },
+        "ordered4": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 105.5,
+              "nextAnimationFrameMs": 110.10000000149012
+            },
+            {
+              "kind": "onset",
+              "domMs": 107.09999999403954,
+              "nextAnimationFrameMs": 108.19999999552965
+            },
+            {
+              "kind": "octave",
+              "domMs": 158.59999999403954,
+              "nextAnimationFrameMs": 164.69999999552965
+            },
+            {
+              "kind": "fifth",
+              "domMs": 100.5,
+              "nextAnimationFrameMs": 102.89999999850988
+            },
+            {
+              "kind": "onset",
+              "domMs": 144.89999999850988,
+              "nextAnimationFrameMs": 146.20000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 142.80000000447035,
+              "nextAnimationFrameMs": 148.89999999850988
+            },
+            {
+              "kind": "fifth",
+              "domMs": 127,
+              "nextAnimationFrameMs": 129.10000000149012
+            },
+            {
+              "kind": "onset",
+              "domMs": 127.5,
+              "nextAnimationFrameMs": 128.20000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 177.70000000298023,
+              "nextAnimationFrameMs": 179
+            },
+            {
+              "kind": "fifth",
+              "domMs": 110.90000000596046,
+              "nextAnimationFrameMs": 112
+            },
+            {
+              "kind": "onset",
+              "domMs": 156.10000000149012,
+              "nextAnimationFrameMs": 157.20000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 157.60000000149012,
+              "nextAnimationFrameMs": 158.89999999850988
+            }
+          ],
+          "renderToDomMedianMs": 135.15000000223517,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 50,
+            "frames": 88,
+            "dspMedianMs": 0.20000000298023224,
+            "dspP95Ms": 1.3999999985098839,
+            "callbackP95Ms": 2.6999999955296516,
+            "intervalP95Ms": 50.100000001490116
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 0.19999999552965164,
+            "p95Ms": 0.7000000029802322
+          }
+        },
+        "short-window": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 147.19999999552965,
+              "nextAnimationFrameMs": 154.29999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 111.5,
+              "nextAnimationFrameMs": 112.10000000149012
+            },
+            {
+              "kind": "octave",
+              "domMs": 109.79999999701977,
+              "nextAnimationFrameMs": 110.29999999701977
+            },
+            {
+              "kind": "fifth",
+              "domMs": 145.3999999910593,
+              "nextAnimationFrameMs": 146.09999999403954
+            },
+            {
+              "kind": "onset",
+              "domMs": 94.79999999701977,
+              "nextAnimationFrameMs": 95.29999999701977
+            },
+            {
+              "kind": "octave",
+              "domMs": 144.30000001192093,
+              "nextAnimationFrameMs": 145.20000000298023
+            },
+            {
+              "kind": "fifth",
+              "domMs": 127.80000001192093,
+              "nextAnimationFrameMs": 128.30000001192093
+            },
+            {
+              "kind": "onset",
+              "domMs": 127.5,
+              "nextAnimationFrameMs": 128.80000001192093
+            },
+            {
+              "kind": "octave",
+              "domMs": 126.79999999701977,
+              "nextAnimationFrameMs": 128.5
+            },
+            {
+              "kind": "fifth",
+              "domMs": 61.099999994039536,
+              "nextAnimationFrameMs": 61.8999999910593
+            },
+            {
+              "kind": "onset",
+              "domMs": 109.70000000298023,
+              "nextAnimationFrameMs": 110.80000001192093
+            },
+            {
+              "kind": "octave",
+              "domMs": 109.29999999701977,
+              "nextAnimationFrameMs": 110.20000000298023
+            }
+          ],
+          "renderToDomMedianMs": 119.14999999850988,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 2048,
+            "windowMs": 42.666666666666664,
+            "intervalMs": 50,
+            "frames": 79,
+            "dspMedianMs": 0.09999999403953552,
+            "dspP95Ms": 0.6000000014901161,
+            "callbackP95Ms": 1.2999999970197678,
+            "intervalP95Ms": 50.099999994039536
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 0.09999999403953552,
+            "p95Ms": 0.30000001192092896
+          }
+        },
+        "hop25": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 94.79999999701977,
+              "nextAnimationFrameMs": 95.70000000298023
+            },
+            {
+              "kind": "onset",
+              "domMs": 154.8999999910593,
+              "nextAnimationFrameMs": 163.09999999403954
+            },
+            {
+              "kind": "octave",
+              "domMs": 179.29999999701977,
+              "nextAnimationFrameMs": 195.79999999701977
+            },
+            {
+              "kind": "fifth",
+              "domMs": 89.1000000089407,
+              "nextAnimationFrameMs": 95.70000000298023
+            },
+            {
+              "kind": "onset",
+              "domMs": 128.20000000298023,
+              "nextAnimationFrameMs": 144.5
+            },
+            {
+              "kind": "octave",
+              "domMs": 128.5,
+              "nextAnimationFrameMs": 144.90000000596046
+            },
+            {
+              "kind": "fifth",
+              "domMs": 112,
+              "nextAnimationFrameMs": 128.40000000596046
+            },
+            {
+              "kind": "onset",
+              "domMs": 136.40000000596046,
+              "nextAnimationFrameMs": 136.6000000089407
+            },
+            {
+              "kind": "octave",
+              "domMs": 127.20000000298023,
+              "nextAnimationFrameMs": 127.40000000596046
+            },
+            {
+              "kind": "fifth",
+              "domMs": 95.5,
+              "nextAnimationFrameMs": 99.5
+            },
+            {
+              "kind": "onset",
+              "domMs": 111.70000000298023,
+              "nextAnimationFrameMs": 120
+            },
+            {
+              "kind": "octave",
+              "domMs": 175.79999999701977,
+              "nextAnimationFrameMs": 176.59999999403954
+            }
+          ],
+          "renderToDomMedianMs": 127.70000000298023,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 25,
+            "frames": 177,
+            "dspMedianMs": 0.10000000894069672,
+            "dspP95Ms": 0.5,
+            "callbackP95Ms": 1.0999999940395355,
+            "intervalP95Ms": 25.099999994039536
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 0.20000000298023224,
+            "p95Ms": 0.7000000029802322
+          }
+        },
+        "fast": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 102.70000000298023,
+              "nextAnimationFrameMs": 104.40000000596046
+            },
+            {
+              "kind": "onset",
+              "domMs": 61.400000005960464,
+              "nextAnimationFrameMs": 62.20000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 108.40000000596046,
+              "nextAnimationFrameMs": 109.6000000089407
+            },
+            {
+              "kind": "fifth",
+              "domMs": 145.29999999701977,
+              "nextAnimationFrameMs": 146.19999998807907
+            },
+            {
+              "kind": "onset",
+              "domMs": 93.90000000596046,
+              "nextAnimationFrameMs": 94.90000000596046
+            },
+            {
+              "kind": "octave",
+              "domMs": 91.79999999701977,
+              "nextAnimationFrameMs": 92.8999999910593
+            },
+            {
+              "kind": "fifth",
+              "domMs": 128.70000000298023,
+              "nextAnimationFrameMs": 129.79999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 75.70000000298023,
+              "nextAnimationFrameMs": 76.6000000089407
+            },
+            {
+              "kind": "octave",
+              "domMs": 124.3999999910593,
+              "nextAnimationFrameMs": 125.09999999403954
+            },
+            {
+              "kind": "fifth",
+              "domMs": 106,
+              "nextAnimationFrameMs": 107.29999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 60.6000000089407,
+              "nextAnimationFrameMs": 61.70000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 109.5,
+              "nextAnimationFrameMs": 111.59999999403954
+            }
+          ],
+          "renderToDomMedianMs": 104.35000000149012,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 50,
+            "frames": 76,
+            "dspMedianMs": 0.20000000298023224,
+            "dspP95Ms": 1.2000000029802322,
+            "callbackP95Ms": 2.2999999970197678,
+            "intervalP95Ms": 50.20000000298023
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 0.20000000298023224,
+            "p95Ms": 0.6000000089406967
+          }
+        }
+      },
+      "6": {
+        "fast": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 141.79999999701977,
+              "nextAnimationFrameMs": 147.70000000298023
+            },
+            {
+              "kind": "onset",
+              "domMs": 95.70000000298023,
+              "nextAnimationFrameMs": 113.79999999701977
+            },
+            {
+              "kind": "octave",
+              "domMs": 93.5,
+              "nextAnimationFrameMs": 99.6000000089407
+            },
+            {
+              "kind": "fifth",
+              "domMs": 125.5,
+              "nextAnimationFrameMs": 130.79999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 89.29999999701977,
+              "nextAnimationFrameMs": 97.70000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 130.5,
+              "nextAnimationFrameMs": 140.79999999701977
+            },
+            {
+              "kind": "fifth",
+              "domMs": 114.3999999910593,
+              "nextAnimationFrameMs": 121.59999999403954
+            },
+            {
+              "kind": "onset",
+              "domMs": 67.5,
+              "nextAnimationFrameMs": 75.8999999910593
+            },
+            {
+              "kind": "octave",
+              "domMs": 113.79999999701977,
+              "nextAnimationFrameMs": 118.90000000596046
+            },
+            {
+              "kind": "fifth",
+              "domMs": 131.29999999701977,
+              "nextAnimationFrameMs": 134
+            },
+            {
+              "kind": "onset",
+              "domMs": 91.70000000298023,
+              "nextAnimationFrameMs": 99.70000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 95.30000001192093,
+              "nextAnimationFrameMs": 101.40000000596046
+            }
+          ],
+          "renderToDomMedianMs": 104.75,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 50,
+            "frames": 84,
+            "dspMedianMs": 1.2000000029802322,
+            "dspP95Ms": 8,
+            "callbackP95Ms": 13.299999997019768,
+            "intervalP95Ms": 51
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 1.2999999970197678,
+            "p95Ms": 4.399999991059303
+          }
+        },
+        "hop25": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 101.70000000298023,
+              "nextAnimationFrameMs": 121.79999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 107.40000000596046,
+              "nextAnimationFrameMs": 111.5
+            },
+            {
+              "kind": "octave",
+              "domMs": 147.90000000596046,
+              "nextAnimationFrameMs": 154.1000000089407
+            },
+            {
+              "kind": "fifth",
+              "domMs": 116,
+              "nextAnimationFrameMs": 126.79999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 134.19999998807907,
+              "nextAnimationFrameMs": 144.8999999910593
+            },
+            {
+              "kind": "octave",
+              "domMs": 153.40000000596046,
+              "nextAnimationFrameMs": 160.29999999701977
+            },
+            {
+              "kind": "fifth",
+              "domMs": 98.6000000089407,
+              "nextAnimationFrameMs": 102
+            },
+            {
+              "kind": "onset",
+              "domMs": 112.20000000298023,
+              "nextAnimationFrameMs": 118
+            },
+            {
+              "kind": "octave",
+              "domMs": 167.29999999701977,
+              "nextAnimationFrameMs": 174.29999999701977
+            },
+            {
+              "kind": "fifth",
+              "domMs": 106.8999999910593,
+              "nextAnimationFrameMs": 112.20000000298023
+            },
+            {
+              "kind": "onset",
+              "domMs": 120.79999999701977,
+              "nextAnimationFrameMs": 124.70000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 129.6000000089407,
+              "nextAnimationFrameMs": 134.1000000089407
+            }
+          ],
+          "renderToDomMedianMs": 118.39999999850988,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 25,
+            "frames": 173,
+            "dspMedianMs": 0.5,
+            "dspP95Ms": 2.800000011920929,
+            "callbackP95Ms": 7.5,
+            "intervalP95Ms": 26.100000008940697
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 1.2999999970197678,
+            "p95Ms": 4.299999997019768
+          }
+        },
+        "short-window": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 85.40000000596046,
+              "nextAnimationFrameMs": 91.59999999403954
+            },
+            {
+              "kind": "onset",
+              "domMs": 156.5,
+              "nextAnimationFrameMs": 162.70000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 146.79999999701977,
+              "nextAnimationFrameMs": 154.09999999403954
+            },
+            {
+              "kind": "fifth",
+              "domMs": 94.8999999910593,
+              "nextAnimationFrameMs": 101.3999999910593
+            },
+            {
+              "kind": "onset",
+              "domMs": 136.59999999403954,
+              "nextAnimationFrameMs": 144.8999999910593
+            },
+            {
+              "kind": "octave",
+              "domMs": 129.29999999701977,
+              "nextAnimationFrameMs": 133.29999999701977
+            },
+            {
+              "kind": "fifth",
+              "domMs": 68.79999999701977,
+              "nextAnimationFrameMs": 71.79999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 119.5,
+              "nextAnimationFrameMs": 125.70000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 119.20000000298023,
+              "nextAnimationFrameMs": 121.70000000298023
+            },
+            {
+              "kind": "fifth",
+              "domMs": 54.70000000298023,
+              "nextAnimationFrameMs": 59.70000000298023
+            },
+            {
+              "kind": "onset",
+              "domMs": 148.09999999403954,
+              "nextAnimationFrameMs": 158.09999999403954
+            },
+            {
+              "kind": "octave",
+              "domMs": 143.5,
+              "nextAnimationFrameMs": 152.79999999701977
+            }
+          ],
+          "renderToDomMedianMs": 124.39999999850988,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 2048,
+            "windowMs": 42.666666666666664,
+            "intervalMs": 50,
+            "frames": 86,
+            "dspMedianMs": 0.4000000059604645,
+            "dspP95Ms": 2.2999999970197678,
+            "callbackP95Ms": 8,
+            "intervalP95Ms": 51.099999994039536
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 0.7000000029802322,
+            "p95Ms": 2.5
+          }
+        },
+        "ordered4": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 104.40000000596046,
+              "nextAnimationFrameMs": 108.29999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 146.20000000298023,
+              "nextAnimationFrameMs": 158.40000000596046
+            },
+            {
+              "kind": "octave",
+              "domMs": 168.79999999701977,
+              "nextAnimationFrameMs": 174.5
+            },
+            {
+              "kind": "fifth",
+              "domMs": 134.09999999403954,
+              "nextAnimationFrameMs": 139.29999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 120.1000000089407,
+              "nextAnimationFrameMs": 134.90000000596046
+            },
+            {
+              "kind": "octave",
+              "domMs": 167.20000000298023,
+              "nextAnimationFrameMs": 172.09999999403954
+            },
+            {
+              "kind": "fifth",
+              "domMs": 127.20000000298023,
+              "nextAnimationFrameMs": 133.20000000298023
+            },
+            {
+              "kind": "onset",
+              "domMs": 105.6000000089407,
+              "nextAnimationFrameMs": 126.1000000089407
+            },
+            {
+              "kind": "octave",
+              "domMs": 136.70000000298023,
+              "nextAnimationFrameMs": 142.90000000596046
+            },
+            {
+              "kind": "fifth",
+              "domMs": 102.29999999701977,
+              "nextAnimationFrameMs": 131.20000000298023
+            },
+            {
+              "kind": "onset",
+              "domMs": 139.09999999403954,
+              "nextAnimationFrameMs": 166
+            },
+            {
+              "kind": "octave",
+              "domMs": 155.70000000298023,
+              "nextAnimationFrameMs": 163.5
+            }
+          ],
+          "renderToDomMedianMs": 135.39999999850988,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 50,
+            "frames": 97,
+            "dspMedianMs": 1.2000000029802322,
+            "dspP95Ms": 9.799999997019768,
+            "callbackP95Ms": 16.700000002980232,
+            "intervalP95Ms": 51.20000000298023
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 1.2999999970197678,
+            "p95Ms": 5.700000002980232
+          }
+        },
+        "baseline": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 99,
+              "nextAnimationFrameMs": 109.70000000298023
+            },
+            {
+              "kind": "onset",
+              "domMs": 150.69999998807907,
+              "nextAnimationFrameMs": 155.69999998807907
+            },
+            {
+              "kind": "octave",
+              "domMs": 143.79999999701977,
+              "nextAnimationFrameMs": 148.79999999701977
+            },
+            {
+              "kind": "fifth",
+              "domMs": 131.19999998807907,
+              "nextAnimationFrameMs": 137.29999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 139.8999999910593,
+              "nextAnimationFrameMs": 144.3999999910593
+            },
+            {
+              "kind": "octave",
+              "domMs": 179.79999999701977,
+              "nextAnimationFrameMs": 185.20000000298023
+            },
+            {
+              "kind": "fifth",
+              "domMs": 118.79999999701977,
+              "nextAnimationFrameMs": 122.5
+            },
+            {
+              "kind": "onset",
+              "domMs": 115.3999999910593,
+              "nextAnimationFrameMs": 120
+            },
+            {
+              "kind": "octave",
+              "domMs": 170.40000000596046,
+              "nextAnimationFrameMs": 175.20000000298023
+            },
+            {
+              "kind": "fifth",
+              "domMs": 102.69999998807907,
+              "nextAnimationFrameMs": 109.59999999403954
+            },
+            {
+              "kind": "onset",
+              "domMs": 134,
+              "nextAnimationFrameMs": 138.70000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 148.59999999403954,
+              "nextAnimationFrameMs": 151.79999999701977
+            }
+          ],
+          "renderToDomMedianMs": 136.94999999552965,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 50,
+            "frames": 92,
+            "dspMedianMs": 0.8999999910593033,
+            "dspP95Ms": 9.5,
+            "callbackP95Ms": 14.800000011920929,
+            "intervalP95Ms": 51.20000000298023
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 1.4000000059604645,
+            "p95Ms": 5.5
+          }
+        }
+      }
+    }
+  },
+  "isolatedPairedKernelLinux": {
+    "browser": "158.0.8127.88",
+    "synthetic": true,
+    "pairedKernel": {
+      "1": {
+        "baseline": {
+          "n": 1152,
+          "medianMs": 0.20000000298023224,
+          "p95Ms": 0.6000000089406967
+        },
+        "ordered4": {
+          "n": 1152,
+          "medianMs": 0.20000000298023224,
+          "p95Ms": 0.7000000029802322
+        }
+      },
+      "6": {
+        "baseline": {
+          "n": 1152,
+          "medianMs": 1.300000011920929,
+          "p95Ms": 4.600000008940697
+        },
+        "ordered4": {
+          "n": 1152,
+          "medianMs": 1.2999999970197678,
+          "p95Ms": 5.399999991059303
+        }
+      }
+    }
+  },
+  "unchangedApplicationSelfTests": {
+    "passed": 26,
+    "total": 26
+  },
+  "unchangedApplicationChromiumWorkflow": {
+    "chromium": "156.0.8078.79",
+    "viewportsPx": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "desktop": {
+      "referenceHzMeasured": 444.7452229299363,
+      "maskedFrames": 23,
+      "capturedFrames": 38
+    },
+    "mobileEmulation": {
+      "referenceHzMeasured": 444.7452229299363,
+      "maskedFrames": 24,
+      "capturedFrames": 37
+    },
+    "evidenceAndExport": {
+      "csvRows": 53,
+      "jsonEngineVersion": 6,
+      "nonLocalRequests": []
+    },
+    "syntheticAudioToDOM": {
+      "v41": {
+        "trials": [
+          158,
+          140.6000000089407,
+          128.5,
+          111.90000000596046,
+          153.59999999403954,
+          136.40000000596046,
+          118.70000000298023,
+          183.5,
+          144,
+          126.5,
+          111.5,
+          155.3999999910593
+        ],
+        "medianMs": 138.50000000745058,
+        "maxMs": 183.5
+      },
+      "v5": {
+        "trials": [
+          101.70000000298023,
+          137,
+          124.8999999910593,
+          150.1000000089407,
+          102.09999999403954,
+          127.70000000298023,
+          116.5,
+          149,
+          140.3999999910593,
+          125.3999999910593,
+          105,
+          101.20000000298023
+        ],
+        "medianMs": 125.1499999910593,
+        "maxMs": 150.1000000089407
+      },
+      "v6": {
+        "trials": [
+          103.19999998807907,
+          93.29999999701977,
+          120.69999998807907,
+          104.5,
+          100.09999999403954,
+          132.40000000596046,
+          116.40000000596046,
+          98.29999999701977,
+          92.90000000596046,
+          123.40000000596046,
+          107.20000000298023,
+          100.70000000298023
+        ],
+        "medianMs": 103.84999999403954,
+        "maxMs": 132.40000000596046
+      }
+    },
+    "shortNoteCaptureFrames": {
+      "330": 2,
+      "550": 1
+    }
+  }
+}
