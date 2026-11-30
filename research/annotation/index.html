@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>وسم ومراجعة التسجيلات المقامية</title>
+<style>
+:root{color-scheme:light;--ink:#172635;--muted:#526271;--line:#c7d4d9;--paper:#f4f8f9;--accent:#08675a}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{width:min(1050px,100% - 2rem);margin:2rem auto;display:grid;gap:1.2rem}
+h1,h2{margin:0;line-height:1.25}h1{font-size:clamp(1.65rem,4vw,2.6rem)}h2{font-size:1.15rem}
+p{margin:.4rem 0;color:var(--muted)}section{border:1px solid var(--line);border-radius:12px;padding:1rem;background:white;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:.8rem}
+.controls{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:.7rem 0}
+label{display:grid;gap:.25rem}input,select,button,a{font:inherit}input,select{min-width:0;width:100%;padding:.45rem;border:1px solid var(--line);border-radius:5px}
+button,a.button{cursor:pointer;color:var(--ink);background:#eaf2f3;border:1px solid var(--line);border-radius:5px;padding:.45rem .7rem}
+button.primary,a.primary{background:var(--accent);color:white;text-decoration:none}button:disabled{opacity:.45;cursor:default}
+audio,canvas{width:100%;margin-top:.7rem}canvas{height:108px;background:var(--paper);display:block}
+ol{padding-inline-start:1.7rem}li{margin:.35rem 0;overflow-wrap:anywhere}
+#status{min-height:1.5em;color:var(--accent)}small{color:var(--muted)}fieldset{border:0;padding:0;margin:0;min-width:0}
+</style>
+</head>
+<body><main>
+<header><h1>وسم التسجيلات المقامية</h1><p>افتح تسجيلًا محليًا، حدّد موضع الوسم، ثم احفظ عملك قبل فتح وسوم المراجع الآخر.</p></header>
+
+<section aria-labelledby="clip-title">
+<h2 id="clip-title">التسجيل</h2>
+<div class="grid">
+<label>ملف الصوت المحلي <input id="audioFile" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a"></label>
+<label>معرّف التسجيل المستعار <input id="recording" maxlength="48" placeholder="clip-001" dir="ltr"></label>
+<label>معرّف الموسيقي المراجع <input id="annotator" maxlength="48" placeholder="reviewer-01" dir="ltr"></label>
+<label>حالة الإذن <select id="permission"><option value="pending">بانتظار التحقق</option><option value="research">بحث فقط</option><option value="share">إذن بالنشر</option></select></label>
+</div>
+<audio id="audio" controls preload="metadata"></audio>
+<canvas id="wave" width="1100" height="150" role="img" aria-label="الموجة من البداية إلى النهاية. يمكن ضبط التوقيت أيضًا عبر مشغّل الصوت."></canvas>
+<small id="fileState">يبقى الصوت في متصفحك.</small>
+</section>
+
+<section aria-labelledby="label-title">
+<h2 id="label-title">الوسم</h2>
+<fieldset id="editor" disabled>
+<div class="grid">
+<label>نوع الوسم <select id="kind"></select></label>
+<label>التسمية <input id="label" maxlength="120" placeholder="مثل راست أو نوتة مستقرة"></label>
+<label>البداية بالثواني <input id="start" type="number" min="0" step=".001" value="0" dir="ltr"></label>
+<label>النهاية بالثواني <input id="end" type="number" min="0" step=".001" value="0" dir="ltr"></label>
+<label>تردد النوتة أو القرار (Hz) إن عُرف <input id="hz" type="number" min=".001" step="any" dir="ltr"></label>
+<label>هامش عدم اليقين الزمني (ms) <input id="timing" type="number" min="0" step="1" dir="ltr"></label>
+<label>اليقين <select id="certainty"><option value="certain">واضح</option><option value="tentative">مرجّح</option><option value="uncertain">غير محسوم</option></select></label>
+<label>الدليل السمعي أو موضع الشك <input id="evidence" maxlength="320" placeholder="مثل قفلة متكررة أو انزلاق متصل"></label>
+</div>
+<div class="controls"><button id="setStart">التقط البداية الآن</button><button id="setEnd">التقط النهاية الآن</button><button id="add" class="primary">حفظ الوسم</button><button id="cancel">وسم جديد</button><button id="playSelection">استمع للمقطع المحدد</button></div>
+</fieldset>
+<ol id="marks" aria-label="قائمة الوسوم"></ol>
+</section>
+
+<section aria-labelledby="review-title">
+<h2 id="review-title">التسليم والمراجعة</h2>
+<div class="controls"><button id="lock" disabled>إقفال الوسوم للمراجعة</button><button id="export" disabled>تنزيل JSON</button></div>
+<div class="grid">
+<label>استئناف ملفك <input id="resume" type="file" accept=".json,application/json" disabled></label>
+<label>فتح وسوم مراجع آخر <input id="peer" type="file" accept=".json,application/json" disabled></label>
+</div>
+<p id="peerInfo">يُفتح ملف المراجع الآخر بعد إقفال وسومك.</p>
+<fieldset id="review" disabled>
+<div class="grid">
+<label>وسم المراجع الآخر <select id="peerMark"></select></label>
+<label>وسمك المقابل <select id="myMark"></select></label>
+<label>الحكم <select id="verdict"><option value="agree">اتفاق</option><option value="disagree">اختلاف</option><option value="uncertain">بحاجة إلى تحكيم</option></select></label>
+<label>سبب الحكم <input id="reviewReason" maxlength="320"></label>
+</div>
+<p id="peerDetails"></p>
+<p id="ownDetails"></p>
+<div class="controls"><button id="saveReview">حفظ قرار المراجعة</button><button id="playPeer">استمع لوسم المراجع</button></div>
+</fieldset>
+<ol id="decisions" aria-label="قرارات المراجعة"></ol>
+</section>
+<p id="status" role="status"></p>
+</main>
+<script>
+"use strict";
+const types = {note:"نوتة", ornament:"زخرفة", transition:"انتقال", phrase:"عبارة وسير", jins:"جنس", maqam:"مقام", tonic:"قرار", cadence:"قفلة"};
+const pointTypes = new Set(["tonic","cadence","transition"]);
+const certaintyValues = ["certain","tentative","uncertain"];
+const verdicts = {agree:"اتفاق", disagree:"اختلاف", uncertain:"بحاجة إلى تحكيم"};
+const $ = id => document.getElementById(id);
+const audio = $("audio");
+let clip, own, peer, editing = null, sourceUrl, stopAt = null, fileGeneration = 0;
+const fail = condition => { if (condition) throw new Error("الملف أو الوسم لا يطابق بنية المشروع."); };
+const validId = value => typeof value === "string" && /^[A-Za-z0-9_-]{1,48}$/.test(value);
+const validText = (value, n) => typeof value === "string" && value.length <= n;
+const status = message => { $("status").textContent = message; };
+function attempt(action) {
+  return async () => {
+    try { await action(); }
+    catch (error) { status(error instanceof Error ? error.message : "تعذر إكمال العملية."); }
+  };
+}
+function renderOptions(target, entries) {
+  target.replaceChildren(...entries.map(([value, name]) => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = name;
+    return option;
+  }));
+}
+renderOptions($("kind"), Object.entries(types));
+function draw(buffer) {
+  const canvas = $("wave"), ctx = canvas.getContext("2d");
+  const {width,height} = canvas;
+  ctx.clearRect(0,0,width,height);
+  if (!buffer) return;
+  const data = buffer.getChannelData(0);
+  ctx.strokeStyle = "#08675a";
+  ctx.beginPath();
+  for (let x = 0; x < width; x++) {
+    const begin = Math.floor(x * data.length / width);
+    const end = Math.max(begin + 1, Math.floor((x + 1) * data.length / width));
+    let lo = 0, hi = 0;
+    for (let i = begin; i < end; i++) { lo = Math.min(lo,data[i]); hi = Math.max(hi,data[i]); }
+    ctx.moveTo(x,(1 - hi) * height / 2);
+    ctx.lineTo(x,(1 - lo) * height / 2);
+  }
+  ctx.stroke();
+}
+function validMark(mark) {
+  fail(!mark || !validId(mark.id) || !Object.hasOwn(types,mark.kind) || !validText(mark.label,120) || !mark.label.trim()
+    || !Number.isInteger(mark.startMs) || !Number.isInteger(mark.endMs) || mark.startMs < 0
+    || mark.startMs > mark.endMs || mark.endMs > clip.durationMs
+    || (mark.startMs === mark.endMs && !pointTypes.has(mark.kind))
+    || !certaintyValues.includes(mark.certainty) || !validText(mark.evidence,320)
+    || (mark.timingUncertaintyMs !== null && (!Number.isInteger(mark.timingUncertaintyMs) || mark.timingUncertaintyMs < 0 || mark.timingUncertaintyMs > clip.durationMs))
+    || (mark.frequencyHz !== null && (!["note","tonic"].includes(mark.kind) || !Number.isFinite(mark.frequencyHz) || mark.frequencyHz <= 0)));
+  const {id,kind,label,startMs,endMs,certainty,evidence,frequencyHz,timingUncertaintyMs} = mark;
+  return {id,kind,label,startMs,endMs,certainty,evidence,frequencyHz,timingUncertaintyMs};
+}
+function validate(source) {
+  fail(!source || source.version !== 1 || source.audioSha256 !== clip.sha256 || source.durationMs !== clip.durationMs
+    || !validId(source.recordingId) || !validId(source.annotatorId) || !["draft","locked"].includes(source.stage)
+    || !["pending","research","share"].includes(source.permission) || !Array.isArray(source.marks)
+    || !Array.isArray(source.decisions) || source.marks.length > 5000 || source.decisions.length > 5000);
+  const ids = new Set();
+  const marks = source.marks.map(entry => {
+    const mark = validMark(entry);
+    fail(ids.has(mark.id));
+    ids.add(mark.id);
+    return mark;
+  });
+  const decisions = source.decisions.map(decision => {
+    fail(!decision || !validId(decision.peerId) || !validId(decision.peerMark)
+      || (decision.ownMark !== null && !ids.has(decision.ownMark))
+      || !Object.hasOwn(verdicts,decision.verdict) || !validText(decision.reason,320));
+    const {peerId,peerMark,ownMark,verdict,reason} = decision;
+    return {peerId,peerMark,ownMark,verdict,reason};
+  });
+  const {version,audioSha256,durationMs,recordingId,annotatorId,stage,permission} = source;
+  return {version,audioSha256,durationMs,recordingId,annotatorId,stage,permission,marks,decisions};
+}
+function clearEditor() {
+  editing = null;
+  $("start").value = audio.currentTime.toFixed(3);
+  $("end").value = $("start").value;
+  for (const id of ["label","evidence","hz","timing"]) $(id).value = "";
+  $("certainty").value = "certain";
+}
+function listen(startMs, endMs) {
+  fail(!Number.isInteger(startMs) || !Number.isInteger(endMs) || startMs < 0 || startMs > endMs || endMs > clip.durationMs);
+  stopAt = Math.min(clip.durationMs, endMs > startMs ? endMs : startMs + 1500) / 1000;
+  audio.currentTime = startMs / 1000;
+  return audio.play();
+}
+function button(name, handler) {
+  const b = document.createElement("button");
+  b.textContent = name;
+  b.onclick = attempt(handler);
+  return b;
+}
+function markTitle(mark) {
+  return types[mark.kind] + " · " + mark.label + " · " + (mark.startMs/1000).toFixed(3) + "–" + (mark.endMs/1000).toFixed(3);
+}
+function renderComparison() {
+  for (const [field, details, marks, owner] of [
+    ["peerMark", "peerDetails", peer?.marks, "المراجع الآخر"],
+    ["myMark", "ownDetails", own?.marks, "وسمك"]
+  ]) {
+    const mark = marks?.find(item => item.id === $(field).value);
+    const certainty = {certain:"واضح",tentative:"مرجّح",uncertain:"غير محسوم"};
+    $(details).textContent = mark ? [owner, certainty[mark.certainty],
+      mark.frequencyHz === null ? "" : `${mark.frequencyHz} Hz`,
+      mark.timingUncertaintyMs === null ? "" : `±${mark.timingUncertaintyMs} ms`, mark.evidence].filter(Boolean).join(" · ") : "";
+  }
+}
+function render() {
+  const locked = own?.stage === "locked";
+  for (const id of ["annotator","recording","permission"]) $(id).disabled = !clip || locked;
+  $("editor").disabled = !clip || locked;
+  $("lock").disabled = !own?.marks.length || locked;
+  $("export").disabled = !clip;
+  $("resume").disabled = !clip;
+  $("peer").disabled = !locked;
+  $("review").disabled = !peer?.marks.length;
+  $("marks").replaceChildren(...(own?.marks ?? []).map(mark => {
+    const item = document.createElement("li");
+    item.append(markTitle(mark) + " ", button("استمع", () => listen(mark.startMs,mark.endMs)));
+    if (!locked) {
+      item.append(" ", button("تعديل", () => {
+        editing = mark.id;
+        for (const id of ["kind","label","certainty","evidence"]) $(id).value = mark[id];
+        $("start").value = (mark.startMs/1000).toFixed(3);
+        $("end").value = (mark.endMs/1000).toFixed(3);
+        $("hz").value = mark.frequencyHz ?? "";
+        $("timing").value = mark.timingUncertaintyMs ?? "";
+        $("label").focus();
+      }), " ", button("حذف", () => {
+        own.marks = own.marks.filter(item => item.id !== mark.id);
+        clearEditor();
+        render();
+      }));
+    }
+    return item;
+  }));
+  $("peerInfo").textContent = peer ? "ملف المراجعة · " + peer.marks.length + " وسمًا" : "يُفتح ملف المراجع الآخر بعد إقفال وسومك.";
+  renderOptions($("peerMark"), (peer?.marks ?? []).map(mark => [mark.id,markTitle(mark)]));
+  renderOptions($("myMark"), [["","بلا مقابل"],...(own?.marks ?? []).map(mark => [mark.id,markTitle(mark)])]);
+  renderComparison();
+  $("decisions").replaceChildren(...(own?.decisions ?? []).map(decision => {
+    const item = document.createElement("li");
+    const related = peer?.annotatorId === decision.peerId && peer.marks.find(mark => mark.id === decision.peerMark);
+    item.textContent = decision.peerId + " · " + (related ? markTitle(related) + " · " : "") + verdicts[decision.verdict] + " · " + decision.reason;
+    return item;
+  }));
+}
+function snapshot() {
+  return validate({...own, recordingId:$("recording").value.trim(), annotatorId:$("annotator").value.trim(), permission:$("permission").value});
+}
+$("audioFile").onchange = attempt(async () => {
+  const file = $("audioFile").files[0];
+  if (!file) return;
+  if (!globalThis.crypto?.subtle) throw new Error("افتح الأداة في متصفح يدعم بصمة SHA-256 عبر ملف محلي أو localhost.");
+  if (file.size > 80_000_000) throw new Error("استخدم مقطعًا يقل عن 80 MB.");
+  const generation = ++fileGeneration;
+  status("جارٍ قراءة التسجيل…");
+  const data = await file.arrayBuffer();
+  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256",data));
+  const sha256 = Array.from(hash,byte => byte.toString(16).padStart(2,"0")).join("");
+  const context = new AudioContext();
+  let buffer;
+  try { buffer = await context.decodeAudioData(data); }
+  finally { await context.close(); }
+  if (generation !== fileGeneration) return;
+  audio.pause();
+  stopAt = null;
+  if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+  sourceUrl = URL.createObjectURL(file);
+  audio.src = sourceUrl;
+  clip = {sha256,durationMs:Math.round(buffer.duration*1000)};
+  own = {version:1,audioSha256:sha256,durationMs:clip.durationMs, stage:"draft",marks:[],decisions:[]};
+  peer = null;
+  for (const id of ["recording","annotator","resume","peer"]) $(id).value = "";
+  $("permission").value = "pending";
+  draw(buffer);
+  clearEditor();
+  render();
+  $("fileState").textContent = (clip.durationMs/1000).toFixed(3) + " ثانية · SHA-256 " + sha256.slice(0,12);
+  status("التسجيل جاهز للوسم.");
+});
+$("wave").onclick = event => {
+  if (!clip) return;
+  const rect = $("wave").getBoundingClientRect();
+  stopAt = null;
+  audio.currentTime = Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width)) * clip.durationMs/1000;
+};
+audio.ontimeupdate = () => {
+  if (stopAt !== null && audio.currentTime >= stopAt) {
+    audio.pause();
+    stopAt = null;
+  }
+};
+$("setStart").onclick = () => { $("start").value=audio.currentTime.toFixed(3); };
+$("setEnd").onclick = () => { $("end").value=audio.currentTime.toFixed(3); };
+$("cancel").onclick = clearEditor;
+$("playSelection").onclick = attempt(() => listen(Math.round(1000*Number($("start").value)),Math.round(1000*Number($("end").value))));
+$("add").onclick = attempt(() => {
+  const mark = validMark({id:editing ?? crypto.randomUUID(),kind:$("kind").value,label:$("label").value.trim(),
+    startMs:Math.round(1000*Number($("start").value)),endMs:Math.round(1000*Number($("end").value)),
+    certainty:$("certainty").value,evidence:$("evidence").value.trim(),
+    timingUncertaintyMs:$("timing").value === "" ? null : Number($("timing").value),
+    frequencyHz:["note","tonic"].includes($("kind").value) && $("hz").value !== "" ? Number($("hz").value) : null});
+  const index = own.marks.findIndex(item => item.id === mark.id);
+  if (index < 0) own.marks.push(mark);
+  else own.marks[index]=mark;
+  own.marks.sort((a,b) => a.startMs-b.startMs);
+  clearEditor();
+  render();
+  status("حُفظ الوسم في الجلسة. نزّل JSON للاحتفاظ به.");
+});
+$("lock").onclick = attempt(() => {
+  own = {...snapshot(), stage:"locked"};
+  render();
+  status("أُقفلت الوسوم. يمكنك تنزيلها وفتح ملف المراجع الآخر.");
+});
+async function readJson(input) {
+  const file = input.files[0];
+  fail(!file || file.size > 2_000_000);
+  const reference = clip;
+  const content = await file.text();
+  fail(clip !== reference);
+  return validate(JSON.parse(content));
+}
+$("resume").onchange = attempt(async () => {
+  const loaded = await readJson($("resume"));
+  own = loaded;
+  peer = null;
+  $("recording").value = loaded.recordingId;
+  $("annotator").value = loaded.annotatorId;
+  $("permission").value = loaded.permission;
+  clearEditor();
+  render();
+  status("تمت استعادة ملف الوسوم لهذا التسجيل.");
+});
+$("peer").onchange = attempt(async () => {
+  const candidate = await readJson($("peer"));
+  fail(own.stage !== "locked" || candidate.stage !== "locked"
+    || candidate.recordingId !== own.recordingId || candidate.annotatorId === own.annotatorId);
+  peer = candidate;
+  render();
+  status("قارن بين الوسمين وسجّل الحكم السمعي.");
+});
+$("peerMark").onchange = renderComparison;
+$("myMark").onchange = renderComparison;
+$("playPeer").onclick = attempt(() => {
+  const selected = peer.marks.find(mark => mark.id === $("peerMark").value);
+  return listen(selected.startMs,selected.endMs);
+});
+$("saveReview").onclick = attempt(() => {
+  const entry = {peerId:peer.annotatorId,peerMark:$("peerMark").value,ownMark:$("myMark").value || null,
+    verdict:$("verdict").value,reason:$("reviewReason").value.trim()};
+  if (!entry.reason) throw new Error("أدخل سبب قرار المراجعة.");
+  if (entry.verdict === "agree" && !entry.ownMark) throw new Error("اختر وسمًا مقابلًا لتوثيق الاتفاق.");
+  own.decisions = [...own.decisions.filter(old => old.peerId !== entry.peerId || old.peerMark !== entry.peerMark),entry];
+  $("reviewReason").value = "";
+  render();
+  status("حُفظ القرار. نزّل JSON للاحتفاظ به.");
+});
+$("export").onclick = attempt(() => {
+  const payload = snapshot();
+  const url = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = payload.recordingId + "-" + payload.annotatorId + ".json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),5000);
+});
+render();
+</script>
+</body>
+</html>

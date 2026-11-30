@@ -1,0 +1,47 @@
+{
+  "sourceRevision": "77248fc69fd93c40a69d49c0cade4144c5d7a9f4",
+  "audioSha256": "3fc3eedd5dae08c21d7e01a0989a17a2858fbe70e8f53e12c0445a3725aad2cb",
+  "markersSha256": "8863028eb2845cc19279f4d609f05ee4792ad4523dcb4a3390cd03b32224e365",
+  "versions": {
+    "praat": "6.1.38",
+    "parselmouth": "0.4.6",
+    "librosa": "0.11.0"
+  },
+  "audacityProjectChecks": {
+    "notes.aup": {
+      "matchingLabels": 75,
+      "maxTimingDifferenceMs": 0.0004999999987376214
+    },
+    "notes2.aup": {
+      "matchingLabels": 75,
+      "maxTimingDifferenceMs": 0.0004999999987376214
+    }
+  },
+  "ordinaryMarkers": 71,
+  "specialExcluded": 4,
+  "byEstimator": {
+    "praat": {
+      "usable": 71,
+      "within25c": 48,
+      "octave": 20
+    },
+    "pyin": {
+      "usable": 71,
+      "within25c": 48,
+      "octave": 19
+    },
+    "v6": {
+      "usable": 69,
+      "within25c": 46,
+      "octave": 19
+    }
+  },
+  "v6OctaveComparison": {
+    "externalSupportsV6": 19
+  },
+  "spectralAndDirection": {
+    "v6SignedOctaveBelow": 19,
+    "externalSupportsV6_consensusLower_oddEvidenceTrue": 17,
+    "externalSupportsV6_consensusLower_oddEvidenceFalse": 2
+  }
+}
