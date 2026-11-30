@@ -1,6 +1,8 @@
 """Frozen V6 F0 and four offline boundary methods on held-out real singing."""
 import argparse
 import csv
+
+from collections import Counter
 from hashlib import sha256
 
 import json
@@ -102,7 +104,7 @@ def f1(hit, refs, predictions):
     return 2 * hit / (refs + predictions) if refs + predictions else 0
 
 
-def compare_real(pitch, reference, period):
+def compare_real(pitch, reference, special, period):
     time = np.arange(len(pitch)) * period
     train = list(generated(period, 72060, 160))
     fitted = fit_rankers(np.concatenate([r[2] for r in train]), np.concatenate([r[5] for r in train]), 72060)
@@ -128,8 +130,13 @@ def compare_real(pitch, reference, period):
     short = duration < 120
     close = np.r_[False, (abs(np.diff(reference_pitch)) >= 25) & (abs(np.diff(reference_pitch)) <= 75)]
     for method, beliefs in scores(matrix, rule, fitted).items():
-        estimated = peak_times(time, beliefs, voiced, threshold[method])
-        ends = np.r_[estimated[1:], time[-1] + period] if len(estimated) else []
+        all_onsets = peak_times(time, beliefs, voiced, threshold[method])
+        inside_special = np.zeros(len(all_onsets), dtype=bool)
+        for start, end, _ in special:
+            inside_special |= (all_onsets >= start) & (all_onsets < end)
+        estimated = all_onsets[~inside_special]
+        ends = [all_onsets[i + 1] if i + 1 < len(all_onsets) else time[-1] + period
+                for i in np.flatnonzero(~inside_special)]
         estimated_pitch = []
         for start, stop in zip(estimated, ends):
             preferred = pitch[(time >= start + min(30, (stop - start) / 3)) & (time < min(stop, start + 180))]
@@ -145,9 +152,31 @@ def compare_real(pitch, reference, period):
             "onsetAndFoldedPitchWithin25c": matches(reference_time, estimated, folded_difference <= 25),
             "shortOnsetMatches": matches(reference_time[short], estimated),
             "closeIntervalOnsetMatches": matches(reference_time[close], estimated),
+            "detectedOnsetsInsideSpecialMarkers": int(inside_special.sum()),
         }
     return {"periodMs": period, "referenceNotes": len(reference), "shortReferenceNotes": int(short.sum()),
-            "closeIntervalReferenceNotes": int(close.sum()), "training": fitted[-1], "results": output}
+            "closeIntervalReferenceNotes": int(close.sum()), "training": fitted[-1],
+            "oracleIntervalRoles": describe_roles(time, pitch, special), "results": output}
+
+
+def describe_roles(time, pitch, special):
+    result = {}
+    for start, end, label in special:
+        inside = (time >= start + 100) & (time < end - 100)
+        valid = inside & np.isfinite(pitch)
+        if valid.sum() < .7 * inside.sum() or valid.sum() < 3:
+            role = "unknown"
+        else:
+            values = pitch[valid]
+            lo, hi = np.percentile(values, [10, 90])
+            if hi - lo <= 45:
+                role = "stable"
+            elif hi - lo >= 65 and abs(np.corrcoef(time[valid], values)[0, 1]) >= .65:
+                role = "glide"
+            else:
+                role = "variable"
+        result.setdefault(label, Counter())[role] += 1
+    return result
 
 
 def source_files(directory):
@@ -165,14 +194,18 @@ def source_files(directory):
 
 def get_reference(path):
     output = []
+    special = []
     with path.open(newline="") as handle:
         for start, end, label in csv.reader(handle, delimiter="\t"):
+            onset, offset = float(start) * 1000, float(end) * 1000
+            if label.endswith("bended") or label.endswith("instable"):
+                special.append((onset, offset, label.rsplit("-", 1)[-1]))
+                continue
             letter, alteration, octave = re.fullmatch(r"([A-G])([#b]?)(\d+)(?:-\d+)?", label).groups()
             midi = 12 * (int(octave) + 1) + {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}[letter]
             midi += {"": 0, "#": 1, "b": -1}[alteration]
-            onset, offset = float(start) * 1000, float(end) * 1000
             output.append((onset, offset - onset, (midi - 69) * 100))
-    return np.array(output)
+    return np.array(output), special
 
 
 def main():
@@ -180,11 +213,12 @@ def main():
     cli.add_argument("vocobox", type=Path)
     args = cli.parse_args()
     audio, annotations = source_files(args.vocobox.resolve())
-    reference = get_reference(annotations)
+    reference, special = get_reference(annotations)
     pcm = subprocess.check_output(["ffmpeg", "-v", "error", "-i", audio, "-ac", "1", "-ar", str(SR),
                                    "-f", "f32le", "pipe:1"])
     duration_ms = len(pcm) * 1000 / (4 * SR)
-    if not np.all((reference[:, 1] > 0) & (reference[:, 0] + reference[:, 1] <= duration_ms)):
+    if not (np.all((reference[:, 1] > 0) & (reference[:, 0] + reference[:, 1] <= duration_ms))
+            and all(0 <= start < end <= duration_ms for start, end, _ in special)):
         raise ValueError("The marker timestamps do not align with the source recording")
     raw = json.loads(subprocess.check_output(["node", ROOT / "v6-pitch-frames.cjs", str(SR), "10"], input=pcm))
     hz = np.array(raw["values"], dtype=float)
@@ -196,7 +230,7 @@ def main():
         "training": "synthetic contours only",
         "frozenPitchRevision": raw["revision"], "decodedAudioSampleRate": SR,
         "audioDurationMs": duration_ms,
-        "comparisons": [compare_real(pitch[::period // 10], reference, period) for period in (10, 50)],
+        "comparisons": [compare_real(pitch[::period // 10], reference, special, period) for period in (10, 50)],
     }, indent=2))
 
 
