@@ -1,0 +1,383 @@
+{
+  "candidateCommit": "b732a75a0e8a0427f6913deee0f112f5b81ad114",
+  "fieldPackage": {
+    "crossCompiler": "Go 1.27.4",
+    "identicalArchiveOnRebuild": true,
+    "archive": {
+      "archiveSha256": "faa10ea8dfefce915b1dbe54edd15f47afc577ad03af9fdff3a54cb840be60dc",
+      "appSha256": "52aeb5f0d21cbee8003aa0a583f7318b7609cff2f66001d881bcfa5e867d16b9",
+      "PE": [
+        "x64",
+        "arm64"
+      ]
+    },
+    "http": {
+      "loopbackCandidateExact": true,
+      "privacyHeaders": true,
+      "validPrivateProxy": true,
+      "rejectForeignHost": true,
+      "rejectAnonymousProxy": true,
+      "rejectFunnel": true
+    },
+    "browser": {
+      "chromium": "156.0.8078.79",
+      "loopbackDesktop": {
+        "width": 1280,
+        "rowsExported": 16,
+        "nonLocalRequests": 0
+      },
+      "simulatedPrivateHttpsMobile": {
+        "width": 390,
+        "rowsExported": 16,
+        "nonLocalRequests": 0
+      }
+    },
+    "physicalWindowsTest": false,
+    "physicalPhoneTest": false,
+    "tailscaleNetworkTest": false
+  },
+  "engineSelfTests": {
+    "passed": 26,
+    "failed": 0
+  },
+  "research": {
+    "openSet": {
+      "referenceCommit": "a6554e4f4cfa0ed741fffddfb6b7ccdc291ba5e8",
+      "sha256": {
+        "oud": "542e7e75b37a0838342adac4e0b6db25bc07d2bdf13ace12bf51b0837f0d4213",
+        "maqam478": "cef4a795498092406c6cc997fb188a19e6449a6b4c1f2107f02ccff5a6be3b7e",
+        "allOudTrainingHistograms": "420ec56777ce51bc3501db1d8072ce4af61144fa6ab1261894356db5a87a5ddf"
+      },
+      "scope": "historical diagnostic only",
+      "trainingByLabel": {
+        "bayati": 14,
+        "hijaz": 15,
+        "kurd": 6,
+        "nahawand": 15,
+        "rast": 18,
+        "saba": 3,
+        "sikah": 9
+      },
+      "calibrationByLabel": {
+        "bayati": 3,
+        "hijaz": 4,
+        "nahawand": 3,
+        "rast": 6
+      },
+      "thresholds": {
+        "marginMedian": 0.011687440935861437,
+        "absoluteQ10": 0.396801278532068,
+        "exampleGapQ10": 0.03804770112037659
+      },
+      "results": {
+        "margin": {
+          "byLabel": {
+            "ajam": {
+              "correct": 0,
+              "incorrect": 8,
+              "abstained": 49
+            },
+            "bayati": {
+              "correct": 9,
+              "incorrect": 0,
+              "abstained": 44
+            },
+            "hijaz": {
+              "correct": 41,
+              "incorrect": 6,
+              "abstained": 19
+            },
+            "kurd": {
+              "correct": 0,
+              "incorrect": 30,
+              "abstained": 22
+            },
+            "nahawand": {
+              "correct": 13,
+              "incorrect": 1,
+              "abstained": 35
+            },
+            "rast": {
+              "correct": 25,
+              "incorrect": 0,
+              "abstained": 38
+            },
+            "saba": {
+              "correct": 0,
+              "incorrect": 15,
+              "abstained": 44
+            },
+            "sikah": {
+              "correct": 0,
+              "incorrect": 45,
+              "abstained": 11
+            }
+          },
+          "supported": {
+            "correct": 88,
+            "incorrect": 7,
+            "abstained": 136
+          },
+          "unsupported": {
+            "correct": 0,
+            "incorrect": 98,
+            "abstained": 126
+          },
+          "diagnosticGatePassed": false
+        },
+        "absoluteAndMargin": {
+          "byLabel": {
+            "ajam": {
+              "correct": 0,
+              "incorrect": 8,
+              "abstained": 49
+            },
+            "bayati": {
+              "correct": 9,
+              "incorrect": 0,
+              "abstained": 44
+            },
+            "hijaz": {
+              "correct": 41,
+              "incorrect": 6,
+              "abstained": 19
+            },
+            "kurd": {
+              "correct": 0,
+              "incorrect": 30,
+              "abstained": 22
+            },
+            "nahawand": {
+              "correct": 13,
+              "incorrect": 1,
+              "abstained": 35
+            },
+            "rast": {
+              "correct": 25,
+              "incorrect": 0,
+              "abstained": 38
+            },
+            "saba": {
+              "correct": 0,
+              "incorrect": 15,
+              "abstained": 44
+            },
+            "sikah": {
+              "correct": 0,
+              "incorrect": 45,
+              "abstained": 11
+            }
+          },
+          "supported": {
+            "correct": 88,
+            "incorrect": 7,
+            "abstained": 136
+          },
+          "unsupported": {
+            "correct": 0,
+            "incorrect": 98,
+            "abstained": 126
+          },
+          "diagnosticGatePassed": false
+        },
+        "exampleGapAndMargin": {
+          "byLabel": {
+            "ajam": {
+              "correct": 0,
+              "incorrect": 8,
+              "abstained": 49
+            },
+            "bayati": {
+              "correct": 9,
+              "incorrect": 0,
+              "abstained": 44
+            },
+            "hijaz": {
+              "correct": 40,
+              "incorrect": 4,
+              "abstained": 22
+            },
+            "kurd": {
+              "correct": 0,
+              "incorrect": 30,
+              "abstained": 22
+            },
+            "nahawand": {
+              "correct": 13,
+              "incorrect": 1,
+              "abstained": 35
+            },
+            "rast": {
+              "correct": 21,
+              "incorrect": 0,
+              "abstained": 42
+            },
+            "saba": {
+              "correct": 0,
+              "incorrect": 12,
+              "abstained": 47
+            },
+            "sikah": {
+              "correct": 0,
+              "incorrect": 25,
+              "abstained": 31
+            }
+          },
+          "supported": {
+            "correct": 83,
+            "incorrect": 5,
+            "abstained": 143
+          },
+          "unsupported": {
+            "correct": 0,
+            "incorrect": 75,
+            "abstained": 149
+          },
+          "diagnosticGatePassed": false
+        },
+        "combined": {
+          "byLabel": {
+            "ajam": {
+              "correct": 0,
+              "incorrect": 8,
+              "abstained": 49
+            },
+            "bayati": {
+              "correct": 9,
+              "incorrect": 0,
+              "abstained": 44
+            },
+            "hijaz": {
+              "correct": 40,
+              "incorrect": 4,
+              "abstained": 22
+            },
+            "kurd": {
+              "correct": 0,
+              "incorrect": 30,
+              "abstained": 22
+            },
+            "nahawand": {
+              "correct": 13,
+              "incorrect": 1,
+              "abstained": 35
+            },
+            "rast": {
+              "correct": 21,
+              "incorrect": 0,
+              "abstained": 42
+            },
+            "saba": {
+              "correct": 0,
+              "incorrect": 12,
+              "abstained": 47
+            },
+            "sikah": {
+              "correct": 0,
+              "incorrect": 25,
+              "abstained": 31
+            }
+          },
+          "supported": {
+            "correct": 83,
+            "incorrect": 5,
+            "abstained": 143
+          },
+          "unsupported": {
+            "correct": 0,
+            "incorrect": 75,
+            "abstained": 149
+          },
+          "diagnosticGatePassed": false
+        }
+      }
+    },
+    "tonicAndSyntheticSayr": {
+      "scope": "historical diagnostics, no performer holdout",
+      "manifestSha256": "67cb5846e8d205f6601dcfd8354f72d420c10f266ecad8d5ade347c6803afdc4",
+      "tracks": 66,
+      "results": {
+        "dwell": {
+          "proposed": 66,
+          "within25c": 27,
+          "within50c": 27,
+          "abstained": 0
+        },
+        "lastStable": {
+          "proposed": 66,
+          "within25c": 33,
+          "within50c": 34,
+          "abstained": 0
+        },
+        "allEvidence": {
+          "proposed": 66,
+          "within25c": 35,
+          "within50c": 35,
+          "abstained": 0
+        },
+        "agreementGate": {
+          "proposed": 0,
+          "within25c": 0,
+          "within50c": 0,
+          "abstained": 66
+        }
+      },
+      "syntheticOrderedEvidence": {
+        "ascending": {
+          "startMs": 0,
+          "endMs": 800,
+          "tonicHz": 440,
+          "localPivotCents": 500,
+          "relativeToTonicCents": [
+            0,
+            150,
+            300,
+            500
+          ],
+          "signedStepsCents": [
+            150,
+            150,
+            200
+          ],
+          "tonicVisitsMs": [
+            0
+          ],
+          "localPivotVisitsMs": [
+            600
+          ],
+          "terminalTonicArrivalMs": null
+        },
+        "descending": {
+          "startMs": 0,
+          "endMs": 800,
+          "tonicHz": 440,
+          "localPivotCents": 500,
+          "relativeToTonicCents": [
+            500,
+            300,
+            150,
+            0
+          ],
+          "signedStepsCents": [
+            -200,
+            -150,
+            -150
+          ],
+          "tonicVisitsMs": [
+            600
+          ],
+          "localPivotVisitsMs": [
+            0
+          ],
+          "terminalTonicArrivalMs": 600
+        },
+        "wrappedDistance": 20
+      }
+    },
+    "ocmr": {
+      "record": "https://doi.org/10.5281/zenodo.21660004",
+      "downloadHttpStatus": 403
+    },
+    "eligibleForIntegration": false
+  }
+}

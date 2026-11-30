@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار Audio Lab V6</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1624;--ink:#edf5fa;--muted:#b9cbda;--teal:#7ae4ce;--line:#365269}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 system-ui,sans-serif}main{width:min(100% - 2rem,45rem);margin:2rem auto 3rem}h1,h2{line-height:1.3}h1{font-size:clamp(1.8rem,5vw,2.75rem);margin:.3rem 0 .5rem}h2{font-size:1.25rem;margin-top:1.8rem}a{color:var(--teal)}a:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}.open{display:inline-block;margin:.5rem 0;padding:.6rem 1.1rem;border-radius:.5rem;background:var(--teal);color:#08231e;font-weight:700;text-decoration:none}.small{color:var(--muted);font-size:.9rem}ul,ol{padding-inline-start:1.5rem}li+li{margin-top:.45rem}details{border-top:1px solid var(--line);padding:.8rem 0}summary{cursor:pointer;font-weight:bold}code,pre{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,monospace;font-size:.9rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#182637;padding:.7rem;border-radius:.4rem}
+</style>
+<main>
+<h1>اختبار Audio Lab V6</h1>
+<p class="small">مرشح اختبار الأجهزة <bdi>b732a75</bdi></p>
+<a class="open" href="/audio_lab.html">افتح مختبر الصوت</a>
+<h2>اختبار الميكروفون والتصدير</h2>
+<ol>
+  <li>اضغط <strong>اختبار 440 Hz</strong>. ظهور قراءة قريبة من 440 Hz يؤكد أن الاختبار الاصطناعي يعمل.</li>
+  <li>اضغط <strong>بدء الميكروفون</strong> ثم اختر <strong>سماح</strong>. التزم الصمت خمس ثوانٍ، ثم غنِّ نغمة ثابتة. لقياس الدقة، افتح المختبر على جهاز ثانٍ إن توفر، واختر نوتة <bdi>A4</bdi> ومرجع <bdi>440 Hz</bdi> ومدّة <bdi>1.5</bdi> ثانية. اضغط «تشغيل النوتة» على الجهاز الثاني وسجّل القيمة المعروضة على جهاز الاختبار.</li>
+  <li>اضغط <strong>إيقاف</strong>. تحقّق من اختفاء مؤشر الميكروفون. اضغط <strong>تصدير الجلسة والمسار (JSON)</strong> لحفظ القياسات. اختر <strong>CSV</strong> إذا أردت جدولًا. ابحث عن الملف في «التنزيلات» أو تطبيق «الملفات».</li>
+</ol>
+<p class="small">دوّن طراز الجهاز والمتصفح والتردد الذي ظهر أثناء الاختبار وأي مشكلة صادفتك. راجع ملف القياسات محليًا قبل مشاركته. التطبيق يعالج الصوت على جهازك ويصدّر القياسات.</p>
+<h2>تشغيل Windows 11</h2>
+<p>فك ضغط المجلد كاملًا. انقر مرتين على <code>START-WINDOWS.cmd</code>. اترك النافذة السوداء مفتوحة. إذا لم يفتح المتصفح تلقائيًا، انسخ <code>http://127.0.0.1:8765/</code> إلى Edge أو Chrome على الحاسوب نفسه. أغلق النافذة السوداء عند الانتهاء.</p>
+<details>
+<summary>فتح المختبر على الهاتف عبر عنوان HTTPS خاص</summary>
+<ol>
+  <li>ثبّت <a href="https://tailscale.com/download">Tailscale من الموقع الرسمي</a> على الحاسوب والهاتف. سجّل الدخول بالحساب نفسه، أو استخدم شبكة خاصة لا تضم إلا المختبرين المصرّح لهم.</li>
+  <li>أبقِ المختبر مفتوحًا على Windows وافتح Terminal بصفة مسؤول. نفّذ <code>tailscale serve status</code> و<code>tailscale funnel status</code>. إذا ظهر المنفذ <bdi>8443</bdi> توقف وأجّل هذه الخطوة حتى يتوفر منفذ الاختبار. الصق السطر التالي. قد يطلب Tailscale تفعيل HTTPS في حساب الشبكة. اسم المضيف المستخدَم في الشهادة يظهر في سجل الشهادات العام.</li>
+</ol>
+<pre>tailscale serve --https=8443 http://127.0.0.1:8765</pre>
+<p>انسخ عنوان <code>https://</code> الخاص الذي يظهر وافتحه في Safari على iPhone أو Chrome على Android، بعد توصيل الهاتف بشبكة Tailscale نفسها. عند الانتهاء اضغط <kbd>Ctrl+C</kbd> في نافذة المشاركة. استخدم هذا العنوان فقط إذا ظهرت شهادة سليمة.</p>
+</details>
+<details>
+<summary>إذا تعذّر بدء الاختبار</summary>
+<p>إن رُفض الميكروفون، افتح إعدادات الموقع بجانب شريط العنوان واسمح بالميكروفون ثم أعد المحاولة. في Windows تحقق أيضًا من إعدادات الخصوصية للميكروفون. في الهاتف تأكد من الاتصال بشبكة Tailscale ومن نسخ العنوان بما فيه <bdi>8443</bdi>.</p>
+</details>
+</main>
