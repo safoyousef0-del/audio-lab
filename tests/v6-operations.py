@@ -70,8 +70,14 @@ def scenarios(browser, url):
         assert page.evaluate("localStorage.length === 0 && sessionStorage.length === 0")
         heights = {sel: round(page.locator(sel).bounding_box()["height"])
                    for sel in ("#cursor", "#maqamEvidence summary")}
+        page.set_viewport_size({"width": 740, "height": 360})
+        start_bottom = page.evaluate("""() => {
+          window.scrollTo({top: 0, behavior: 'instant'});
+          return Math.round(document.getElementById('start').getBoundingClientRect().bottom);
+        }""")
         return {"hiddenTrackReleased": released, "clearProtected": confirms,
-                "touchHeightPx": heights, "nonLocalRequests": 0}
+                "touchHeightPx": heights, "landscapeStartButtonBottomPx": start_bottom,
+                "nonLocalRequests": 0}
 
 
 def proxy_backend():
@@ -122,6 +128,7 @@ def main():
             assert not baseline["hiddenTrackReleased"] and not baseline["clearProtected"], baseline
             assert candidate["hiddenTrackReleased"] and candidate["clearProtected"], candidate
             assert min(candidate["touchHeightPx"].values()) >= 44
+            assert candidate["landscapeStartButtonBottomPx"] <= 360 < baseline["landscapeStartButtonBottomPx"]
             version = browser.version
         print(json.dumps({"browser": version, "baseline": baseline, "candidate": candidate,
                           "proxyBackend": proxy_backend()}, indent=2))

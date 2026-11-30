@@ -5,6 +5,7 @@ body[data-mode=desktop] .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.2
 .shell{padding-top:clamp(16px,3vw,34px)} .hint{font-size:13px;color:var(--muted);margin:8px 0}.notice:empty{display:none}.actions{margin-top:16px}.field{font-size:14px}.play-field{align-self:end}.play-field button{width:100%;border-color:#48726e;color:var(--accent)}.maqam-readout,.detail,.timeline-nav,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.maqam-readout{justify-content:space-between;margin:14px 0 5px}.maqam-readout strong{color:var(--accent);font-size:23px}.maqam-readout span,.detail span,.legend,caption{font-size:13px;color:var(--muted)}.detail{justify-content:space-between;border-top:1px solid var(--line);padding:8px 0}.detail output{font-variant-numeric:tabular-nums}#trace{height:180px}.legend{margin:8px 0}.legend span::before{content:"";display:inline-block;width:18px;height:3px;background:var(--accent);margin-inline-end:5px;vertical-align:middle}.legend span+span::before{background:#9abaff}.timeline-nav{margin:10px 0;font-size:13px}.timeline-nav input{flex:1 1 90px;min-width:0;direction:ltr;accent-color:var(--accent);min-height:36px}.timeline-nav button{font-size:13px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:center;font-variant-numeric:tabular-nums}caption{text-align:start;margin:6px 0}th,td{padding:4px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}.pitch b{overflow-wrap:anywhere}.pitch p{min-height:1.6em}.metrics strong{font-variant-numeric:tabular-nums}#cursor:focus-visible{outline:3px solid var(--blue);outline-offset:1px}@media(max-width:380px){.field select{padding-inline:5px}.metrics{gap:6px}.metric{padding:9px}}
 .maqam-evidence{margin:12px 0;background:#0d1828;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.maqam-evidence summary{cursor:pointer;min-height:32px}.maqam-evidence summary:focus-visible{outline:2px solid var(--blue)}.maqam-evidence p{overflow-wrap:anywhere}.measure-note{min-height:1.5em}
 #cursor,.maqam-evidence summary{min-height:44px}.maqam-evidence summary{padding-block:9px}
+.capture-actions{margin-top:0}
 .session-actions{gap:8px}.session-actions button{max-width:100%;overflow-wrap:anywhere}
 dialog{max-width:min(30rem,calc(100% - 32px));color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
 dialog::backdrop{background:#080e1ac9}
@@ -18,9 +19,9 @@ dialog::backdrop{background:#080e1ac9}
   <div class="stack">
     <section class="panel">
       <div class="panel-title"><h2>القراءة اللحظية</h2><span id="micStatus" class="pill" role="status">متوقف</span></div>
+      <div class="actions capture-actions"><button class="primary" id="start">بدء الميكروفون</button><button id="stop" disabled>إيقاف</button><button id="demo">اختبار <bdi>440 Hz</bdi></button></div>
       <div class="pitch"><b id="note">—</b><div id="hz" class="hz">— Hz</div><p id="feedback" class="muted">ابدأ الميكروفون لقياس نغمة منفردة.</p></div>
       <div class="meter" aria-hidden="true"><i id="needle"></i></div><div class="scale" aria-hidden="true"><span>−50</span><span>0 ¢</span><span>+50</span></div>
-      <div class="actions"><button class="primary" id="start">بدء الميكروفون</button><button id="stop" disabled>إيقاف</button><button id="demo">اختبار 440 Hz</button></div>
       <p id="error" class="notice" role="status"></p><p id="env" class="hint"></p><p id="perf" class="hint">يظهر زمن المعالجة عند بدء القياس.</p>
     </section>
     <section class="panel">
