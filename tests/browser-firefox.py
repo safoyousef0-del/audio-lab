@@ -80,6 +80,28 @@ def browser_smoke(driver, binary, origin, downloads):
             state = evaluate(command, "return ['micStatus','error','env'].map(id => document.getElementById(id).textContent)")
             raise AssertionError(f"{error}: {state}") from error
         assert evaluate(command, "return isSecureContext && !document.querySelector('#stop').disabled")
+        assert evaluate(command, """
+          // Read the stream in the page realm, outside WebDriver's isolated script scope.
+          const probe = document.createElement('script');
+          probe.textContent = `{
+            const track = stream.getAudioTracks()[0];
+            const before = session.timeline.size;
+            Object.defineProperty(document, 'hidden', {configurable: true, value: true});
+            try { document.dispatchEvent(new Event('visibilitychange')); }
+            finally { delete document.hidden; }
+            document.documentElement.dataset.hiddenReleased = String(
+              track.readyState === 'ended' && stream === null && session.timeline.size === before
+            );
+          }`;
+          document.head.append(probe);
+          probe.remove();
+          const released = document.documentElement.dataset.hiddenReleased;
+          delete document.documentElement.dataset.hiddenReleased;
+          return released === 'true';
+        """)
+        click(command, "start")
+        wait_for(lambda: evaluate(command, "return document.querySelector('#micStatus').textContent === 'الميكروفون يعمل'"),
+                 "Did not restart capture after simulated tab hiding")
         click(command, "playRef")
         assert evaluate(command, "return document.querySelector('#playRef').getAttribute('aria-pressed') === 'true'")
         wait_for(lambda: evaluate(command, "return document.querySelector('#traceRows').textContent.includes('نوتة مرجعية')"),
@@ -102,7 +124,8 @@ def browser_smoke(driver, binary, origin, downloads):
                  "Permission denial was not reported")
         assert evaluate(command, "return document.querySelector('#stop').disabled && !document.querySelector('#start').disabled")
     return {"firefox": version, "source": "virtual microphone", "permissionDenied": True,
-            "stopRestoresControls": True, "referenceExcluded": True, "exportedRows": len(payload["timeline"])}
+            "stopRestoresControls": True, "hiddenReleasesTrack": True,
+            "referenceExcluded": True, "exportedRows": len(payload["timeline"])}
 
 
 def main():

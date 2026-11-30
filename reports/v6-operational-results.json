@@ -1,0 +1,638 @@
+{
+  "baseline": "b732a75a0e8a0427f6913deee0f112f5b81ad114",
+  "candidatePageSha256": "edcb5a1683fe4bddfe6579114dde14c3c7101139bebe12b683b4b41a155a6ddc",
+  "engineTextSha256": {
+    "pitch-engine": "9b186a86e63f0f03c8dc746522def40102356b13af9f1d9e34c636fdbc8dd8a7",
+    "melody-engine": "7dd846381c2d3475916e56dc2c38b31e33768dfacc855daf4e2abd275f71be14"
+  },
+  "self": {
+    "passed": 26,
+    "total": 26
+  },
+  "pitchSeeds": {
+    "fifth": 3402709618,
+    "notes": 2077680678
+  },
+  "pitchRecognition": {
+    "V4.1": {
+      "fifth": {
+        "total": 280,
+        "within15": 5,
+        "missed": 120,
+        "over100": 155
+      },
+      "shortNotes": {
+        "byDuration": {
+          "55": {
+            "eligible": 24,
+            "within15": 4
+          },
+          "70": {
+            "eligible": 24,
+            "within15": 4
+          },
+          "90": {
+            "eligible": 24,
+            "within15": 7
+          },
+          "115": {
+            "eligible": 24,
+            "within15": 8
+          },
+          "145": {
+            "eligible": 24,
+            "within15": 18
+          },
+          "180": {
+            "eligible": 24,
+            "within15": 23
+          }
+        },
+        "falseEvents": 0
+      },
+      "mir1k": {
+        "voiced": 1152,
+        "unvoiced": 554,
+        "rawWithin15": 737,
+        "rawWithin50": 1027,
+        "rawFalseVoiced": 57,
+        "shownWithin15": 575,
+        "shownWithin50": 784,
+        "shownFalseVoiced": 44,
+        "rawOctaveErrors": 4,
+        "shownOctaveErrors": 0,
+        "rawAbstentions": 83,
+        "shownAbstentions": 340
+      },
+      "mir1kNoisy12dB": {
+        "voiced": 1152,
+        "unvoiced": 554,
+        "rawWithin15": 623,
+        "rawWithin50": 839,
+        "rawFalseVoiced": 4,
+        "shownWithin15": 415,
+        "shownWithin50": 552,
+        "shownFalseVoiced": 3,
+        "rawOctaveErrors": 2,
+        "shownOctaveErrors": 0,
+        "rawAbstentions": 295,
+        "shownAbstentions": 593
+      }
+    },
+    "b732a75": {
+      "fifth": {
+        "total": 280,
+        "within15": 267,
+        "missed": 10,
+        "over100": 3
+      },
+      "shortNotes": {
+        "byDuration": {
+          "55": {
+            "eligible": 24,
+            "within15": 9
+          },
+          "70": {
+            "eligible": 24,
+            "within15": 13
+          },
+          "90": {
+            "eligible": 24,
+            "within15": 19
+          },
+          "115": {
+            "eligible": 24,
+            "within15": 24
+          },
+          "145": {
+            "eligible": 24,
+            "within15": 24
+          },
+          "180": {
+            "eligible": 24,
+            "within15": 24
+          }
+        },
+        "falseEvents": 0
+      },
+      "mir1k": {
+        "voiced": 1152,
+        "unvoiced": 554,
+        "rawWithin15": 807,
+        "rawWithin50": 1055,
+        "rawFalseVoiced": 33,
+        "shownWithin15": 642,
+        "shownWithin50": 905,
+        "shownFalseVoiced": 24,
+        "rawOctaveErrors": 2,
+        "shownOctaveErrors": 1,
+        "rawAbstentions": 70,
+        "shownAbstentions": 211
+      },
+      "mir1kNoisy12dB": {
+        "voiced": 1152,
+        "unvoiced": 554,
+        "rawWithin15": 796,
+        "rawWithin50": 1028,
+        "rawFalseVoiced": 17,
+        "shownWithin15": 614,
+        "shownWithin50": 868,
+        "shownFalseVoiced": 13,
+        "rawOctaveErrors": 2,
+        "shownOctaveErrors": 1,
+        "rawAbstentions": 103,
+        "shownAbstentions": 256
+      }
+    },
+    "candidate": {
+      "fifth": {
+        "total": 280,
+        "within15": 267,
+        "missed": 10,
+        "over100": 3
+      },
+      "shortNotes": {
+        "byDuration": {
+          "55": {
+            "eligible": 24,
+            "within15": 9
+          },
+          "70": {
+            "eligible": 24,
+            "within15": 13
+          },
+          "90": {
+            "eligible": 24,
+            "within15": 19
+          },
+          "115": {
+            "eligible": 24,
+            "within15": 24
+          },
+          "145": {
+            "eligible": 24,
+            "within15": 24
+          },
+          "180": {
+            "eligible": 24,
+            "within15": 24
+          }
+        },
+        "falseEvents": 0
+      },
+      "mir1k": {
+        "voiced": 1152,
+        "unvoiced": 554,
+        "rawWithin15": 807,
+        "rawWithin50": 1055,
+        "rawFalseVoiced": 33,
+        "shownWithin15": 642,
+        "shownWithin50": 905,
+        "shownFalseVoiced": 24,
+        "rawOctaveErrors": 2,
+        "shownOctaveErrors": 1,
+        "rawAbstentions": 70,
+        "shownAbstentions": 211
+      },
+      "mir1kNoisy12dB": {
+        "voiced": 1152,
+        "unvoiced": 554,
+        "rawWithin15": 796,
+        "rawWithin50": 1028,
+        "rawFalseVoiced": 17,
+        "shownWithin15": 614,
+        "shownWithin50": 868,
+        "shownFalseVoiced": 13,
+        "rawOctaveErrors": 2,
+        "shownOctaveErrors": 1,
+        "rawAbstentions": 103,
+        "shownAbstentions": 256
+      }
+    }
+  },
+  "cairoDiagnostic": {
+    "tracks": 66,
+    "manifestSha256": "67cb5846e8d205f6601dcfd8354f72d420c10f266ecad8d5ade347c6803afdc4",
+    "groups": {
+      "supported": {
+        "tracks": 45,
+        "correct": 4,
+        "wrong": 1,
+        "abstained": 40,
+        "proposedMs": 8500,
+        "changes": 0
+      },
+      "outOfScope": {
+        "tracks": 21,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 21,
+        "proposedMs": 0,
+        "changes": 0
+      }
+    }
+  },
+  "timingVersionKeys": {
+    "v41": "V4.1",
+    "v5previous": "b732a75",
+    "v5": "candidate",
+    "syntheticAudioToDOM": {
+      "v41": "V4.1",
+      "v5": "b732a75",
+      "v6": "candidate"
+    }
+  },
+  "chrome": {
+    "chromium": "158.0.8127.88",
+    "viewportsPx": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "desktop": {
+      "referenceHzMeasured": 444.7452229299363,
+      "maskedFrames": 26,
+      "capturedFrames": 45
+    },
+    "mobileEmulation": {
+      "referenceHzMeasured": 444.70588235294116,
+      "maskedFrames": 24,
+      "capturedFrames": 37
+    },
+    "evidenceAndExport": {
+      "csvRows": 53,
+      "jsonEngineVersion": 6,
+      "nonLocalRequests": []
+    },
+    "syntheticAudioToDOM": {
+      "v41": {
+        "trials": [
+          159,
+          143.80000000447035,
+          127,
+          112.30000000447035,
+          154,
+          141.60000000149012,
+          113.89999999850988,
+          185.79999999701977,
+          144.29999999701977,
+          128.39999999850988,
+          111.29999999701977,
+          153.79999999701977
+        ],
+        "medianMs": 142.70000000298023,
+        "maxMs": 185.79999999701977
+      },
+      "v5": {
+        "trials": [
+          101.70000000298023,
+          139.20000000298023,
+          124.39999999850988,
+          156.5,
+          152,
+          128,
+          115.10000000149012,
+          104.60000000149012,
+          127.09999999403954,
+          125.19999999552965,
+          156.29999999701977,
+          100.80000000447035
+        ],
+        "medianMs": 126.1499999947846,
+        "maxMs": 156.5
+      },
+      "v6": {
+        "trials": [
+          149.69999999552965,
+          98.30000000447035,
+          109,
+          102.79999999701977,
+          101.30000000447035,
+          128.80000000447035,
+          114.69999999552965,
+          147.39999999850988,
+          92.79999999701977,
+          123.29999999701977,
+          110.89999999850988,
+          94.39999999850988
+        ],
+        "medianMs": 109.94999999925494,
+        "maxMs": 149.69999999552965
+      }
+    },
+    "shortNoteCaptureFrames": {
+      "330": 2,
+      "550": 1
+    },
+    "browserTiming": {
+      "v41": {
+        "work": {
+          "n": 96,
+          "medianMs": 0.6000000014901161,
+          "p95Ms": 1.1000000014901161,
+          "meanMs": 0.6927083340318253
+        },
+        "interval": {
+          "n": 94,
+          "medianMs": 85,
+          "p95Ms": 85.10000000149012,
+          "meanMs": 84.99893617019691
+        },
+        "workPerSecond": {
+          "n": 2,
+          "medianMs": 7.834793507903628,
+          "p95Ms": 8.460787503324832,
+          "meanMs": 8.14779050561423
+        }
+      },
+      "v5previous": {
+        "work": {
+          "n": 162,
+          "medianMs": 0.3999999985098839,
+          "p95Ms": 1.3000000044703484,
+          "meanMs": 0.5240740759505166
+        },
+        "interval": {
+          "n": 160,
+          "medianMs": 50.0,
+          "p95Ms": 50.100000001490116,
+          "meanMs": 50.03937500002794
+        },
+        "workPerSecond": {
+          "n": 2,
+          "medianMs": 8.815903211540757,
+          "p95Ms": 11.372826588611584,
+          "meanMs": 10.09436490007617
+        }
+      },
+      "v5": {
+        "work": {
+          "n": 162,
+          "medianMs": 0.3999999985098839,
+          "p95Ms": 1.2999999970197678,
+          "meanMs": 0.6129629637724088
+        },
+        "interval": {
+          "n": 160,
+          "medianMs": 50,
+          "p95Ms": 50.100000001490116,
+          "meanMs": 49.999374999990685
+        },
+        "workPerSecond": {
+          "n": 2,
+          "medianMs": 11.225000066682696,
+          "p95Ms": 13.50033747491429,
+          "meanMs": 12.362668770798493
+        }
+      }
+    },
+    "endurance": {
+      "v5previous": {
+        "liveSecondsRequested": 45,
+        "capturedFrames": 920,
+        "rendererTaskSeconds": 1.22164,
+        "heapGrowthBytesAfterGC": 350076,
+        "performance": {
+          "sampleRate": 44100,
+          "windowSamples": 4096,
+          "windowMs": 92.87981859410431,
+          "intervalMs": 50,
+          "frames": 920,
+          "dspMedianMs": 0.10000000149011612,
+          "dspP95Ms": 0.20000000298023224,
+          "callbackP95Ms": 1.3999999985098839,
+          "intervalP95Ms": 50.30000000447035
+        },
+        "accelerated": {
+          "submitted": 48000,
+          "retained": 20400,
+          "dropped": 27600,
+          "JSONRoundTrip": true
+        }
+      },
+      "v5": {
+        "liveSecondsRequested": 45,
+        "capturedFrames": 920,
+        "rendererTaskSeconds": 1.56098,
+        "heapGrowthBytesAfterGC": 351128,
+        "performance": {
+          "sampleRate": 44100,
+          "windowSamples": 4096,
+          "windowMs": 92.87981859410431,
+          "intervalMs": 50,
+          "frames": 920,
+          "dspMedianMs": 0.10000000149011612,
+          "dspP95Ms": 0.20000000298023224,
+          "callbackP95Ms": 0.8999999985098839,
+          "intervalP95Ms": 50.100000001490116
+        },
+        "accelerated": {
+          "submitted": 48000,
+          "retained": 20400,
+          "dropped": 27600,
+          "JSONRoundTrip": true
+        }
+      }
+    }
+  },
+  "edge": {
+    "chromium": "158.0.4370.45",
+    "viewportsPx": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "desktop": {
+      "referenceHzMeasured": 444.6845289541919,
+      "maskedFrames": 23,
+      "capturedFrames": 38
+    },
+    "mobileEmulation": {
+      "referenceHzMeasured": 444.7452229299363,
+      "maskedFrames": 23,
+      "capturedFrames": 38
+    },
+    "evidenceAndExport": {
+      "csvRows": 53,
+      "jsonEngineVersion": 6,
+      "nonLocalRequests": []
+    },
+    "syntheticAudioToDOM": {
+      "v41": {
+        "trials": [
+          154.5,
+          138.29999999701977,
+          123.20000000298023,
+          109.80000000447035,
+          153.20000000298023,
+          133.29999999701977,
+          118.20000000298023,
+          185.70000000298023,
+          148,
+          121.39999999850988,
+          111.60000000149012,
+          153.20000000298023
+        ],
+        "medianMs": 135.79999999701977,
+        "maxMs": 185.70000000298023
+      },
+      "v5": {
+        "trials": [
+          103.20000000298023,
+          133.80000000447035,
+          119.89999999850988,
+          105.10000000149012,
+          146.5,
+          131,
+          110.80000000447035,
+          100.69999999552965,
+          134.79999999701977,
+          119.10000000149012,
+          106.5,
+          100.30000000447035
+        ],
+        "medianMs": 114.95000000298023,
+        "maxMs": 146.5
+      },
+      "v6": {
+        "trials": [
+          101.10000000149012,
+          135.39999999850988,
+          124.29999999701977,
+          101,
+          96.89999999850988,
+          130.89999999850988,
+          111.60000000149012,
+          96.80000000447035,
+          139,
+          123.29999999701977,
+          103.5,
+          95.5
+        ],
+        "medianMs": 107.55000000074506,
+        "maxMs": 139
+      }
+    },
+    "shortNoteCaptureFrames": {
+      "330": 2,
+      "550": 1
+    }
+  },
+  "firefox": {
+    "firefox": "153.5.1",
+    "source": "virtual microphone",
+    "permissionDenied": true,
+    "stopRestoresControls": true,
+    "hiddenReleasesTrack": true,
+    "referenceExcluded": true,
+    "exportedRows": 8
+  },
+  "deviceLifecycleAndTls": {
+    "chromium": "156.0.8078.79",
+    "startup": {
+      "requestedBeforeResume": true,
+      "clearPreservesPermissionStatus": true,
+      "stopReleasesTrack": true,
+      "latePermissionReleasesTrack": true,
+      "stopBeforeResumeReleasesTrack": true,
+      "abortedResumeCannotStartCapture": true,
+      "endedBeforeResumeClearsPendingStart": true,
+      "noUncaughtErrors": true
+    },
+    "https": {
+      "trustedTLSClient": true,
+      "browserCertificatePin": true,
+      "blockedPrivatePaths": 2,
+      "secureCaptureAndExport": true,
+      "nonLocalRequests": 0
+    }
+  },
+  "operations": {
+    "browser": "158.0.8127.88",
+    "baseline": {
+      "hiddenTrackReleased": false,
+      "clearProtected": false,
+      "touchHeightPx": {
+        "#cursor": 36,
+        "#maqamEvidence summary": 32
+      },
+      "landscapeStartButtonBottomPx": 479,
+      "nonLocalRequests": 0
+    },
+    "candidate": {
+      "hiddenTrackReleased": true,
+      "clearProtected": true,
+      "touchHeightPx": {
+        "#cursor": 44,
+        "#maqamEvidence summary": 44
+      },
+      "landscapeStartButtonBottomPx": 211,
+      "nonLocalRequests": 0
+    },
+    "proxyBackend": {
+      "pageSha256": "edcb5a1683fe4bddfe6579114dde14c3c7101139bebe12b683b4b41a155a6ddc",
+      "blockedPaths": 3,
+      "accessScope": "loopback HTTP backend"
+    }
+  },
+  "privateHost": {
+    "deploymentState": "succeeded",
+    "access": "owner-only",
+    "directBrowserCheck": "workspace network denied host",
+    "pageSha256": "edcb5a1683fe4bddfe6579114dde14c3c7101139bebe12b683b4b41a155a6ddc"
+  },
+  "chromeReverseEndurance": {
+    "order": [
+      "candidate",
+      "b732a75"
+    ],
+    "candidate": {
+      "liveSecondsRequested": 45,
+      "capturedFrames": 921,
+      "rendererTaskSeconds": 1.62568,
+      "heapGrowthBytesAfterGC": 326500,
+      "performance": {
+        "sampleRate": 44100,
+        "windowSamples": 4096,
+        "windowMs": 92.87981859410431,
+        "intervalMs": 50,
+        "frames": 921,
+        "dspMedianMs": 0.10000000149011612,
+        "dspP95Ms": 0.20000000298023224,
+        "callbackP95Ms": 1.3000000044703484,
+        "intervalP95Ms": 50.20000000298023
+      },
+      "accelerated": {
+        "submitted": 48000,
+        "retained": 20400,
+        "dropped": 27600,
+        "JSONRoundTrip": true
+      }
+    },
+    "b732a75": {
+      "liveSecondsRequested": 45,
+      "capturedFrames": 921,
+      "rendererTaskSeconds": 1.7206299999999999,
+      "heapGrowthBytesAfterGC": 349072,
+      "performance": {
+        "sampleRate": 44100,
+        "windowSamples": 4096,
+        "windowMs": 92.87981859410431,
+        "intervalMs": 50,
+        "frames": 921,
+        "dspMedianMs": 0.10000000149011612,
+        "dspP95Ms": 0.29999999701976776,
+        "callbackP95Ms": 1.5,
+        "intervalP95Ms": 50.20000000298023
+      },
+      "accelerated": {
+        "submitted": 48000,
+        "retained": 20400,
+        "dropped": 27600,
+        "JSONRoundTrip": true
+      }
+    }
+  }
+}
