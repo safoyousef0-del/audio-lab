@@ -1,0 +1,950 @@
+{
+  "candidate": "b732a75a0e8a0427f6913deee0f112f5b81ad114",
+  "fieldWindows11": {
+    "scope": "operational check only",
+    "pairedExportsCheckedLocally": true,
+    "publishedSessionMeasurements": false,
+    "independentPitchAccuracyVerified": false
+  },
+  "digitalReference": {
+    "revision": "b732a75a0e8a0427f6913deee0f112f5b81ad114",
+    "appSha256": "52aeb5f0d21cbee8003aa0a583f7318b7609cff2f66001d881bcfa5e867d16b9",
+    "seed": 125052,
+    "runtime": "v24.22.3",
+    "acousticFixture": {
+      "wavName": "audio-lab-v6-reference.wav",
+      "sampleRateHz": 48000,
+      "sha256": "4fa9cd263976de6e71e1c4d8d7b8e81aa2e690d2c68febfda1135e0b1d3f1031",
+      "durationMs": 51968
+    },
+    "scope": "Direct sampled signal into frozen production pitch analyzer and stable tracker; no hardware or browser timing.",
+    "matrix": [
+      {
+        "sampleRate": 22050,
+        "windowSamples": 2048,
+        "windowMs": 92.87981859410431,
+        "hopMs": 50,
+        "frames": 1038,
+        "steady": {
+          "raw": {
+            "checked": 117,
+            "correct": 117,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          },
+          "display": {
+            "checked": 117,
+            "correct": 117,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          }
+        },
+        "harmonic": {
+          "raw": {
+            "checked": 144,
+            "correct": 144,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          },
+          "display": {
+            "checked": 144,
+            "correct": 144,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          }
+        },
+        "unvoiced": {
+          "silence": {
+            "checked": 47,
+            "rawFlagged": 0,
+            "displayed": 0
+          },
+          "whiteNoise": {
+            "checked": 13,
+            "rawFlagged": 0,
+            "displayed": 0
+          }
+        },
+        "transitions": [
+          {
+            "toHz": 330,
+            "analysisArrivalMs": 100
+          },
+          {
+            "toHz": 196,
+            "analysisArrivalMs": 150
+          }
+        ],
+        "short": {
+          "55": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 1,
+            "displayed": 1
+          },
+          "85": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 3
+          },
+          "115": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          },
+          "180": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          }
+        },
+        "ornaments": {
+          "55": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 1,
+            "displayed": 1
+          },
+          "85": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 3
+          },
+          "115": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          },
+          "180": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          }
+        },
+        "nonmatchingSegments": [],
+        "localAnalysisAndTrackerP95Ms": 0.5437530000000095,
+        "gates": {
+          "steady": true,
+          "harmonic": true,
+          "unvoiced": true,
+          "transitions": true,
+          "short115And180": true
+        }
+      },
+      {
+        "sampleRate": 32000,
+        "windowSamples": 2048,
+        "windowMs": 64,
+        "hopMs": 50,
+        "frames": 1038,
+        "steady": {
+          "raw": {
+            "checked": 117,
+            "correct": 117,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          },
+          "display": {
+            "checked": 117,
+            "correct": 117,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          }
+        },
+        "harmonic": {
+          "raw": {
+            "checked": 144,
+            "correct": 144,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          },
+          "display": {
+            "checked": 144,
+            "correct": 144,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          }
+        },
+        "unvoiced": {
+          "silence": {
+            "checked": 47,
+            "rawFlagged": 0,
+            "displayed": 0
+          },
+          "whiteNoise": {
+            "checked": 13,
+            "rawFlagged": 0,
+            "displayed": 0
+          }
+        },
+        "transitions": [
+          {
+            "toHz": 330,
+            "analysisArrivalMs": 50
+          },
+          {
+            "toHz": 196,
+            "analysisArrivalMs": 100
+          }
+        ],
+        "short": {
+          "55": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 2,
+            "displayed": 2
+          },
+          "85": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 3
+          },
+          "115": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 3
+          },
+          "180": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          }
+        },
+        "ornaments": {
+          "55": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 3,
+            "displayed": 2
+          },
+          "85": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 1
+          },
+          "115": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          },
+          "180": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          }
+        },
+        "nonmatchingSegments": [],
+        "localAnalysisAndTrackerP95Ms": 0.24303700000001527,
+        "gates": {
+          "steady": true,
+          "harmonic": true,
+          "unvoiced": true,
+          "transitions": true,
+          "short115And180": false
+        }
+      },
+      {
+        "sampleRate": 44100,
+        "windowSamples": 4096,
+        "windowMs": 92.87981859410431,
+        "hopMs": 50,
+        "frames": 1038,
+        "steady": {
+          "raw": {
+            "checked": 117,
+            "correct": 117,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          },
+          "display": {
+            "checked": 117,
+            "correct": 117,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          }
+        },
+        "harmonic": {
+          "raw": {
+            "checked": 144,
+            "correct": 144,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          },
+          "display": {
+            "checked": 144,
+            "correct": 144,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          }
+        },
+        "unvoiced": {
+          "silence": {
+            "checked": 47,
+            "rawFlagged": 0,
+            "displayed": 0
+          },
+          "whiteNoise": {
+            "checked": 13,
+            "rawFlagged": 0,
+            "displayed": 0
+          }
+        },
+        "transitions": [
+          {
+            "toHz": 330,
+            "analysisArrivalMs": 100
+          },
+          {
+            "toHz": 196,
+            "analysisArrivalMs": 150
+          }
+        ],
+        "short": {
+          "55": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 1,
+            "displayed": 1
+          },
+          "85": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 3
+          },
+          "115": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          },
+          "180": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          }
+        },
+        "ornaments": {
+          "55": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 1,
+            "displayed": 1
+          },
+          "85": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 3
+          },
+          "115": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          },
+          "180": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          }
+        },
+        "nonmatchingSegments": [],
+        "localAnalysisAndTrackerP95Ms": 0.5297110000000202,
+        "gates": {
+          "steady": true,
+          "harmonic": true,
+          "unvoiced": true,
+          "transitions": true,
+          "short115And180": true
+        }
+      },
+      {
+        "sampleRate": 48000,
+        "windowSamples": 4096,
+        "windowMs": 85.33333333333333,
+        "hopMs": 50,
+        "frames": 1038,
+        "steady": {
+          "raw": {
+            "checked": 117,
+            "correct": 117,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          },
+          "display": {
+            "checked": 117,
+            "correct": 117,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          }
+        },
+        "harmonic": {
+          "raw": {
+            "checked": 144,
+            "correct": 144,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          },
+          "display": {
+            "checked": 144,
+            "correct": 144,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          }
+        },
+        "unvoiced": {
+          "silence": {
+            "checked": 47,
+            "rawFlagged": 0,
+            "displayed": 0
+          },
+          "whiteNoise": {
+            "checked": 13,
+            "rawFlagged": 0,
+            "displayed": 0
+          }
+        },
+        "transitions": [
+          {
+            "toHz": 330,
+            "analysisArrivalMs": 150
+          },
+          {
+            "toHz": 196,
+            "analysisArrivalMs": 150
+          }
+        ],
+        "short": {
+          "55": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 1,
+            "displayed": 1
+          },
+          "85": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 3
+          },
+          "115": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          },
+          "180": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          }
+        },
+        "ornaments": {
+          "55": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 1,
+            "displayed": 1
+          },
+          "85": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          },
+          "115": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          },
+          "180": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          }
+        },
+        "nonmatchingSegments": [],
+        "localAnalysisAndTrackerP95Ms": 0.5751199999999699,
+        "gates": {
+          "steady": true,
+          "harmonic": true,
+          "unvoiced": true,
+          "transitions": true,
+          "short115And180": true
+        }
+      },
+      {
+        "sampleRate": 96000,
+        "windowSamples": 8192,
+        "windowMs": 85.33333333333333,
+        "hopMs": 50,
+        "frames": 1038,
+        "steady": {
+          "raw": {
+            "checked": 117,
+            "correct": 117,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          },
+          "display": {
+            "checked": 117,
+            "correct": 117,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          }
+        },
+        "harmonic": {
+          "raw": {
+            "checked": 144,
+            "correct": 144,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          },
+          "display": {
+            "checked": 144,
+            "correct": 144,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          }
+        },
+        "unvoiced": {
+          "silence": {
+            "checked": 47,
+            "rawFlagged": 0,
+            "displayed": 0
+          },
+          "whiteNoise": {
+            "checked": 13,
+            "rawFlagged": 0,
+            "displayed": 0
+          }
+        },
+        "transitions": [
+          {
+            "toHz": 330,
+            "analysisArrivalMs": 150
+          },
+          {
+            "toHz": 196,
+            "analysisArrivalMs": 150
+          }
+        ],
+        "short": {
+          "55": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 1,
+            "displayed": 1
+          },
+          "85": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 3
+          },
+          "115": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          },
+          "180": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          }
+        },
+        "ornaments": {
+          "55": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 1,
+            "displayed": 1
+          },
+          "85": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          },
+          "115": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          },
+          "180": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          }
+        },
+        "nonmatchingSegments": [],
+        "localAnalysisAndTrackerP95Ms": 0.6219409999998788,
+        "gates": {
+          "steady": true,
+          "harmonic": true,
+          "unvoiced": true,
+          "transitions": true,
+          "short115And180": true
+        }
+      },
+      {
+        "sampleRate": 192000,
+        "windowSamples": 16384,
+        "windowMs": 85.33333333333333,
+        "hopMs": 50,
+        "frames": 1038,
+        "steady": {
+          "raw": {
+            "checked": 117,
+            "correct": 117,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          },
+          "display": {
+            "checked": 117,
+            "correct": 117,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          }
+        },
+        "harmonic": {
+          "raw": {
+            "checked": 144,
+            "correct": 144,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          },
+          "display": {
+            "checked": 144,
+            "correct": 144,
+            "missing": 0,
+            "octave": 0,
+            "otherHarmonicRatio": 0,
+            "other": 0
+          }
+        },
+        "unvoiced": {
+          "silence": {
+            "checked": 47,
+            "rawFlagged": 0,
+            "displayed": 0
+          },
+          "whiteNoise": {
+            "checked": 13,
+            "rawFlagged": 0,
+            "displayed": 0
+          }
+        },
+        "transitions": [
+          {
+            "toHz": 330,
+            "analysisArrivalMs": 150
+          },
+          {
+            "toHz": 196,
+            "analysisArrivalMs": 150
+          }
+        ],
+        "short": {
+          "55": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 1,
+            "displayed": 1
+          },
+          "85": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 3
+          },
+          "115": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          },
+          "180": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          }
+        },
+        "ornaments": {
+          "55": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 1,
+            "displayed": 1
+          },
+          "85": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          },
+          "115": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          },
+          "180": {
+            "events": 4,
+            "eligible": 4,
+            "raw": 4,
+            "displayed": 4
+          }
+        },
+        "nonmatchingSegments": [],
+        "localAnalysisAndTrackerP95Ms": 0.7060880000001362,
+        "gates": {
+          "steady": true,
+          "harmonic": true,
+          "unvoiced": true,
+          "transitions": true,
+          "short115And180": true
+        }
+      }
+    ]
+  },
+  "targeted32kReproduction": [
+    {
+      "startMs": 41610,
+      "endMs": 41725,
+      "hz": 392,
+      "context": [
+        {
+          "centerMs": 41568,
+          "endMs": 41600,
+          "raw": 219.997883142405,
+          "quality": 0.9999994877657195,
+          "shortWindow": false,
+          "tailRejected": false,
+          "display": 219.997883142405
+        },
+        {
+          "centerMs": 41618,
+          "endMs": 41650,
+          "raw": null,
+          "quality": null,
+          "shortWindow": false,
+          "tailRejected": false,
+          "display": null
+        },
+        {
+          "centerMs": 41668,
+          "endMs": 41700,
+          "raw": 391.9969534283043,
+          "quality": 0.9999980263560302,
+          "shortWindow": false,
+          "tailRejected": false,
+          "display": null
+        },
+        {
+          "centerMs": 41718,
+          "endMs": 41750,
+          "raw": null,
+          "quality": null,
+          "shortWindow": false,
+          "tailRejected": false,
+          "display": null
+        },
+        {
+          "centerMs": 41768,
+          "endMs": 41800,
+          "raw": 219.99793026420815,
+          "quality": 0.9999994861870731,
+          "shortWindow": false,
+          "tailRejected": false,
+          "display": null
+        }
+      ]
+    }
+  ],
+  "offlinePhraseEvidence": {
+    "scope": "synthetic event timing only",
+    "counts": {
+      "grid50Cents": {
+        "expected": 9,
+        "hits": 1,
+        "missed": 8,
+        "extra": 26,
+        "phraseGroups": 2,
+        "returnOrnamentCandidates": 0
+      },
+      "continuous10Ms": {
+        "expected": 9,
+        "hits": 9,
+        "missed": 0,
+        "extra": 0,
+        "phraseGroups": 2,
+        "returnOrnamentCandidates": 1
+      },
+      "continuous50Ms": {
+        "expected": 9,
+        "hits": 9,
+        "missed": 0,
+        "extra": 0,
+        "phraseGroups": 2,
+        "returnOrnamentCandidates": 1
+      }
+    },
+    "continuousEvents": [
+      [
+        {
+          "startMs": 0,
+          "endMs": 230.0,
+          "durationMs": 230.0,
+          "pitchCents": 30.12293491784154,
+          "frames": 23,
+          "role": "stable"
+        },
+        {
+          "startMs": 230.0,
+          "endMs": 450.0,
+          "durationMs": 220.0,
+          "pitchCents": 170.93853254107927,
+          "frames": 22,
+          "role": "stable"
+        },
+        {
+          "startMs": 450.0,
+          "endMs": 650.0,
+          "durationMs": 200.0,
+          "pitchCents": 320.9385325410794,
+          "frames": 20,
+          "role": "stable"
+        },
+        {
+          "startMs": 650.0,
+          "endMs": 730.0,
+          "durationMs": 80.0,
+          "pitchCents": 410.31370849898474,
+          "frames": 8,
+          "role": "returnOrnamentCandidate"
+        },
+        {
+          "startMs": 730.0,
+          "endMs": 910.0,
+          "durationMs": 180.0,
+          "pitchCents": 320.9385325410794,
+          "frames": 18,
+          "role": "stable"
+        },
+        {
+          "startMs": 910.0,
+          "endMs": 1140.0,
+          "durationMs": 230.0,
+          "pitchCents": 167.87706508215848,
+          "frames": 23,
+          "role": "stable"
+        },
+        {
+          "startMs": 1140.0,
+          "endMs": 1380.0,
+          "durationMs": 240.0,
+          "pitchCents": 30.12293491784154,
+          "frames": 24,
+          "role": "stable"
+        }
+      ],
+      [
+        {
+          "startMs": 1560.0,
+          "endMs": 1770.0,
+          "durationMs": 210.0,
+          "pitchCents": 517.8770650821587,
+          "frames": 21,
+          "role": "stable"
+        },
+        {
+          "startMs": 1770.0,
+          "endMs": 1780.0,
+          "durationMs": 10.0,
+          "pitchCents": 605.1229349178417,
+          "frames": 1,
+          "role": "insufficient"
+        },
+        {
+          "startMs": 1780.0,
+          "endMs": 2020.0,
+          "durationMs": 240.0,
+          "pitchCents": 530.1229349178413,
+          "frames": 24,
+          "role": "stable"
+        }
+      ]
+    ]
+  },
+  "exportValidatorSyntheticChecks": 6
+}

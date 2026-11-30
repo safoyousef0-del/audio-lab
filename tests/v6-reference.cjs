@@ -1,9 +1,10 @@
-// node tests/v6-reference.cjs [--fixture-dir DIRECTORY]
+// node tests/v6-reference.cjs [--fixture-dir DIRECTORY] [--rate HZ]
 const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
 const {execFileSync} = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const {parseArgs} = require('node:util');
 
 const revision = 'b732a75a0e8a0427f6913deee0f112f5b81ad114';
 const root = path.resolve(__dirname, '..');
@@ -101,7 +102,8 @@ function measure(sr, scene) {
     const raw = analyze(pcm.subarray(end - windowSamples, end), sr, decision);
     const display = track.push(raw, true, centerMs, decision.tailRejected).display;
     costs.push(performance.now() - start);
-    frames.push({centerMs, endMs, raw: raw?.f ?? null, display: display?.f ?? null});
+    frames.push({centerMs, endMs, raw: raw?.f ?? null, quality: raw?.quality ?? null,
+      shortWindow: raw?.shortWindow ?? false, tailRejected: decision.tailRejected, display: display?.f ?? null});
   }
   const digits = (f, hz) => 1200 * Math.log2(f / hz);
   const matches = (f, hz, tolerance) => f !== null && Math.abs(digits(f, hz)) <= tolerance;
@@ -122,7 +124,7 @@ function measure(sr, scene) {
   const result = {
     sampleRate: sr, windowSamples, windowMs, hopMs, frames: frames.length,
     steady: {raw: totals(), display: totals()}, harmonic: {raw: totals(), display: totals()},
-    unvoiced: {}, transitions: [], short: {}, ornaments: {}, nonmatchingSegments: [],
+    unvoiced: {}, transitions: [], short: {}, ornaments: {}, nonmatchingSegments: [], missedLongShortNotes: [],
   };
   const merge = (target, row) => {
     for (const key of Object.keys(row)) target[key] += row[key];
@@ -156,7 +158,12 @@ function measure(sr, scene) {
       if (notes.length) {
         row.eligible++;
         row.raw += Number(notes.some(f => matches(f.raw, hz, 20)));
-        row.displayed += Number(notes.some(f => matches(f.display, hz, 20)));
+        const shown = notes.some(f => matches(f.display, hz, 20));
+        row.displayed += Number(shown);
+        if (!shown && kind === 'short' && endMs - startMs >= 115) {
+          const context = frames.filter(f => f.centerMs >= startMs - hopMs && f.centerMs < endMs + hopMs);
+          result.missedLongShortNotes.push({startMs, endMs, hz, context});
+        }
       }
     }
   }
@@ -189,11 +196,12 @@ function writeFixture(directory, scene) {
   return {wavName, sampleRateHz: sr, sha256: manifest.sha256, durationMs: scene.at(-1).endMs};
 }
 
-const args = process.argv.slice(2);
-assert.ok(args.length === 0 || (args.length === 2 && args[0] === '--fixture-dir'), 'usage: [--fixture-dir DIRECTORY]');
+const {values: options} = parseArgs({options: {'fixture-dir': {type: 'string'}, rate: {type: 'string'}}});
+const selected = options.rate === undefined ? rates : [Number(options.rate)];
+assert.ok(selected.every(rate => rates.includes(rate)), 'Choose a sample rate from the reference matrix.');
 const scene = makeScene();
-const matrix = rates.map(sr => measure(sr, scene));
-const acousticFixture = args.length ? writeFixture(args[1], scene) : null;
+const matrix = selected.map(sr => measure(sr, scene));
+const acousticFixture = options['fixture-dir'] ? writeFixture(options['fixture-dir'], scene) : null;
 console.log(JSON.stringify({revision, appSha256, seed, runtime: process.version, acousticFixture,
   scope: 'Direct sampled signal into frozen production pitch analyzer and stable tracker; no hardware or browser timing.',
   matrix}, null, 2));
