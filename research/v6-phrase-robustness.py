@@ -116,6 +116,7 @@ def main():
             add(overall, (period, method), values)
     gaps = check_gaps()
     assert sum(overall[(p, "continuous")]["cases"] for p in PERIODS) == 960
+    continuous = [overall[(period, "continuous")] for period in PERIODS]
     checks = {
         "coarseRecallEveryMotif": all(summary[(50, name, "continuous")]["notesMatched"]
                                      >= summary[(50, name, "grid50Cents")]["notesMatched"] for name in MOTIFS),
@@ -123,9 +124,9 @@ def main():
                             <= sum(overall[(p, "grid50Cents")]["extraNotes"] for p in PERIODS),
         "observableOrnamentRecall90Percent": all(
             counts["ornamentsMatchedObservable"] >= .9 * counts["ornamentsObservable"]
-            for _, counts in ((p, overall[(p, "continuous")]) for p in PERIODS)
+            for counts in continuous
         ),
-        "noExtraOrnaments": not any(overall[(p, "continuous")]["extraOrnaments"] for p in PERIODS),
+        "noExtraOrnaments": not any(counts["extraOrnaments"] for counts in continuous),
         "noGapBridges": not any(gap["bridged"] for gap in gaps if gap["method"] == "continuous"),
     }
     print(json.dumps({
