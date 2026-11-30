@@ -1,0 +1,944 @@
+{
+  "wavName": "audio-lab-v6-reference.wav",
+  "encoding": "mono PCM 16-bit",
+  "sampleRateHz": 48000,
+  "sha256": "4fa9cd263976de6e71e1c4d8d7b8e81aa2e690d2c68febfda1135e0b1d3f1031",
+  "timeline": [
+    {
+      "kind": "silence",
+      "startMs": 0,
+      "endMs": 700,
+      "hz": null,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "steady",
+      "startMs": 700,
+      "endMs": 1600,
+      "hz": 55,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "steady",
+      "startMs": 1600,
+      "endMs": 2500,
+      "hz": 82.41,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "steady",
+      "startMs": 2500,
+      "endMs": 3400,
+      "hz": 110,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "steady",
+      "startMs": 3400,
+      "endMs": 4300,
+      "hz": 128.52,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "steady",
+      "startMs": 4300,
+      "endMs": 5200,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "steady",
+      "startMs": 5200,
+      "endMs": 6100,
+      "hz": 240.21,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "steady",
+      "startMs": 6100,
+      "endMs": 7000,
+      "hz": 440,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "steady",
+      "startMs": 7000,
+      "endMs": 7900,
+      "hz": 880,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "steady",
+      "startMs": 7900,
+      "endMs": 8800,
+      "hz": 1490,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "silence",
+      "startMs": 8800,
+      "endMs": 9400,
+      "hz": null,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "whiteNoise",
+      "startMs": 9400,
+      "endMs": 10300,
+      "hz": null,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "silence",
+      "startMs": 10300,
+      "endMs": 10900,
+      "hz": null,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 10900,
+      "endMs": 11550,
+      "hz": 82.41,
+      "harmonic": 2,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 11550,
+      "endMs": 12200,
+      "hz": 110,
+      "harmonic": 2,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 12200,
+      "endMs": 12850,
+      "hz": 128.52,
+      "harmonic": 2,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 12850,
+      "endMs": 13500,
+      "hz": 220,
+      "harmonic": 2,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 13500,
+      "endMs": 14150,
+      "hz": 240.21,
+      "harmonic": 2,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 14150,
+      "endMs": 14800,
+      "hz": 440,
+      "harmonic": 2,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 14800,
+      "endMs": 15450,
+      "hz": 82.41,
+      "harmonic": 3,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 15450,
+      "endMs": 16100,
+      "hz": 110,
+      "harmonic": 3,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 16100,
+      "endMs": 16750,
+      "hz": 128.52,
+      "harmonic": 3,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 16750,
+      "endMs": 17400,
+      "hz": 220,
+      "harmonic": 3,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 17400,
+      "endMs": 18050,
+      "hz": 240.21,
+      "harmonic": 3,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 18050,
+      "endMs": 18700,
+      "hz": 440,
+      "harmonic": 3,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 18700,
+      "endMs": 19350,
+      "hz": 82.41,
+      "harmonic": 5,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 19350,
+      "endMs": 20000,
+      "hz": 110,
+      "harmonic": 5,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 20000,
+      "endMs": 20650,
+      "hz": 128.52,
+      "harmonic": 5,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 20650,
+      "endMs": 21300,
+      "hz": 220,
+      "harmonic": 5,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 21300,
+      "endMs": 21950,
+      "hz": 240.21,
+      "harmonic": 5,
+      "event": null
+    },
+    {
+      "kind": "harmonic",
+      "startMs": 21950,
+      "endMs": 22600,
+      "hz": 440,
+      "harmonic": 5,
+      "event": null
+    },
+    {
+      "kind": "silence",
+      "startMs": 22600,
+      "endMs": 23200,
+      "hz": null,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "transitionLead",
+      "startMs": 23200,
+      "endMs": 23900,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "transition",
+      "startMs": 23900,
+      "endMs": 24600,
+      "hz": 330,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "transition",
+      "startMs": 24600,
+      "endMs": 25300,
+      "hz": 196,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "silence",
+      "startMs": 25300,
+      "endMs": 25900,
+      "hz": null,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 25900,
+      "endMs": 26350,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 26350,
+      "endMs": 26405,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 26405,
+      "endMs": 26855,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 26855,
+      "endMs": 26910,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 26910,
+      "endMs": 27360,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 27360,
+      "endMs": 27822,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 27822,
+      "endMs": 27877,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 27877,
+      "endMs": 28327,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 28327,
+      "endMs": 28382,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 28382,
+      "endMs": 28832,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 28832,
+      "endMs": 29306,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 29306,
+      "endMs": 29361,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 29361,
+      "endMs": 29811,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 29811,
+      "endMs": 29866,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 29866,
+      "endMs": 30316,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 30316,
+      "endMs": 30802,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 30802,
+      "endMs": 30857,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 30857,
+      "endMs": 31307,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 31307,
+      "endMs": 31362,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 31362,
+      "endMs": 31812,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 31812,
+      "endMs": 32262,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 32262,
+      "endMs": 32347,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 32347,
+      "endMs": 32797,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 32797,
+      "endMs": 32882,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 32882,
+      "endMs": 33332,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 33332,
+      "endMs": 33794,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 33794,
+      "endMs": 33879,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 33879,
+      "endMs": 34329,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 34329,
+      "endMs": 34414,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 34414,
+      "endMs": 34864,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 34864,
+      "endMs": 35338,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 35338,
+      "endMs": 35423,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 35423,
+      "endMs": 35873,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 35873,
+      "endMs": 35958,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 35958,
+      "endMs": 36408,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 36408,
+      "endMs": 36894,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 36894,
+      "endMs": 36979,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 36979,
+      "endMs": 37429,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 37429,
+      "endMs": 37514,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 37514,
+      "endMs": 37964,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 37964,
+      "endMs": 38414,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 38414,
+      "endMs": 38529,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 38529,
+      "endMs": 38979,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 38979,
+      "endMs": 39094,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 39094,
+      "endMs": 39544,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 39544,
+      "endMs": 40006,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 40006,
+      "endMs": 40121,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 40121,
+      "endMs": 40571,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 40571,
+      "endMs": 40686,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 40686,
+      "endMs": 41136,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 41136,
+      "endMs": 41610,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 41610,
+      "endMs": 41725,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 41725,
+      "endMs": 42175,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 42175,
+      "endMs": 42290,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 42290,
+      "endMs": 42740,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 42740,
+      "endMs": 43226,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 43226,
+      "endMs": 43341,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 43341,
+      "endMs": 43791,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 43791,
+      "endMs": 43906,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 43906,
+      "endMs": 44356,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 44356,
+      "endMs": 44806,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 44806,
+      "endMs": 44986,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 44986,
+      "endMs": 45436,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 45436,
+      "endMs": 45616,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 45616,
+      "endMs": 46066,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 46066,
+      "endMs": 46528,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 46528,
+      "endMs": 46708,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 46708,
+      "endMs": 47158,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 47158,
+      "endMs": 47338,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 47338,
+      "endMs": 47788,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 47788,
+      "endMs": 48262,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 48262,
+      "endMs": 48442,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 48442,
+      "endMs": 48892,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 48892,
+      "endMs": 49072,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 49072,
+      "endMs": 49522,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 49522,
+      "endMs": 50008,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "short",
+      "startMs": 50008,
+      "endMs": 50188,
+      "hz": 392,
+      "harmonic": null,
+      "event": "isolated"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 50188,
+      "endMs": 50638,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "ornament",
+      "startMs": 50638,
+      "endMs": 50818,
+      "hz": 330,
+      "harmonic": null,
+      "event": "return"
+    },
+    {
+      "kind": "pulseLead",
+      "startMs": 50818,
+      "endMs": 51268,
+      "hz": 220,
+      "harmonic": null,
+      "event": null
+    },
+    {
+      "kind": "silence",
+      "startMs": 51268,
+      "endMs": 51968,
+      "hz": null,
+      "harmonic": null,
+      "event": null
+    }
+  ]
+}

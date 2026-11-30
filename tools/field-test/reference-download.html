@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Audio Lab V6 · WAV</title>
+<button id="save">تنزيل WAV المرجعي</button>
+<output id="message"></output>
+<script>
+document.querySelector('#save').onclick = async () => {
+  const message = document.querySelector('#message');
+  const wav = new Uint8Array(4988972);
+  const samples = new DataView(wav.buffer);
+  wav.set(Uint8Array.from(atob('UklGRiQgTABXQVZFZm10IBAAAAABAAEAgLsAAAB3AQACABAAZGF0YQAgTAA='), c => c.charCodeAt(0)));
+  let time = 0, index = 0, seed = 125052;
+  function add(ms, hz = 0, harmonic = 0) {
+    const start = time * 48;
+    time += ms;
+    const end = time * 48;
+    const phase = (index++ % 7) * .79;
+    if (!hz) return;
+    for (let i = start; i < end; i++) {
+      const envelope = Math.min(1, (i - start) / 192, (end - i - 1) / 192);
+      let signal;
+      if (hz < 0) {
+        seed ^= seed << 13;
+        seed ^= seed >>> 17;
+        seed ^= seed << 5;
+        signal = .055 * (2 * (seed >>> 0) / 2 ** 32 - 1) * envelope;
+      } else {
+        const angle = 2 * Math.PI * hz * (i - start) / 48000;
+        signal = envelope * (harmonic
+          ? .055 * Math.sin(angle + phase) + .28 * Math.sin(harmonic * angle - phase)
+          : .26 * Math.sin(angle + phase));
+      }
+      samples.setInt16(44 + i * 2, Math.round(Math.fround(signal) * 32767), true);
+    }
+  }
+  add(700);
+  for (const hz of [55, 82.41, 110, 128.52, 220, 240.21, 440, 880, 1490]) add(900, hz);
+  add(600); add(900, -1); add(600);
+  for (const harmonic of [2, 3, 5])
+    for (const hz of [82.41, 110, 128.52, 220, 240.21, 440]) add(650, hz, harmonic);
+  add(600); add(700, 220); add(700, 330); add(700, 196); add(600);
+  for (const ms of [55, 85, 115, 180])
+    for (const offset of [0, 12, 24, 36]) {
+      add(450 + offset, 220); add(ms, 392); add(450, 220);
+      add(ms, 330); add(450, 220);
+    }
+  add(700);
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', wav));
+  const hex = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
+  if (hex !== '4fa9cd263976de6e71e1c4d8d7b8e81aa2e690d2c68febfda1135e0b1d3f1031') {
+    message.textContent = 'توقّف التنزيل لأن البصمة اختلفت.';
+    return;
+  }
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([wav], {type: 'audio/wav'}));
+  link.download = 'audio-lab-v6-reference.wav';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  message.textContent = 'تم التحقق من البصمة.';
+};
+</script>
