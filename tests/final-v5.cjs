@@ -261,5 +261,6 @@ function main() {
   }
   console.log(JSON.stringify(result, null, 2));
 }
-module.exports = {loadEngine, observations, mirFiles, confirmationFiles, betaFiles, old, next};
+module.exports = {loadEngine, observations, mirFiles, confirmationFiles, betaFiles, v6Files,
+  fifthCases, pitchStats, shortCases, shortStats, realStats, old, next};
 if (require.main === module) main();
