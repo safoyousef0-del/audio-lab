@@ -1,0 +1,138 @@
+{
+  "scope": "octave-folded tonic on published predominant pitch contours from real recordings",
+  "trainingCairo": 56,
+  "calibrationCairo": 10,
+  "artistGroups": [
+    8,
+    3
+  ],
+  "heldOutOttomanTurkish": 26,
+  "heldOutManifestSha256": "58862d7b7464b9ba9f0d5428e7f78a771fcf5ef2f1dd8855ffbaa032feea3935",
+  "training": {
+    "fitExamples": 1120,
+    "mlpIterations": 120,
+    "mlpConverged": false
+  },
+  "results": {
+    "rule": {
+      "calibrationThreshold": null,
+      "calibrationSelective": {
+        "proposed": 0,
+        "within25c": 0,
+        "within50c": 0,
+        "coverage": 0.0,
+        "precisionWithin50c": null,
+        "medianErrorCents": null,
+        "meets90PercentAt20PercentCoverage": false
+      },
+      "heldOutForced": {
+        "proposed": 26,
+        "within25c": 13,
+        "within50c": 13,
+        "coverage": 1.0,
+        "precisionWithin50c": 0.5,
+        "medianErrorCents": 115.04007547356173,
+        "meets90PercentAt20PercentCoverage": false
+      },
+      "heldOutSelective": {
+        "proposed": 0,
+        "within25c": 0,
+        "within50c": 0,
+        "coverage": 0.0,
+        "precisionWithin50c": null,
+        "medianErrorCents": null,
+        "meets90PercentAt20PercentCoverage": false
+      }
+    },
+    "logistic": {
+      "calibrationThreshold": null,
+      "calibrationSelective": {
+        "proposed": 0,
+        "within25c": 0,
+        "within50c": 0,
+        "coverage": 0.0,
+        "precisionWithin50c": null,
+        "medianErrorCents": null,
+        "meets90PercentAt20PercentCoverage": false
+      },
+      "heldOutForced": {
+        "proposed": 26,
+        "within25c": 14,
+        "within50c": 14,
+        "coverage": 1.0,
+        "precisionWithin50c": 0.5384615384615384,
+        "medianErrorCents": 15.98759846438918,
+        "meets90PercentAt20PercentCoverage": false
+      },
+      "heldOutSelective": {
+        "proposed": 0,
+        "within25c": 0,
+        "within50c": 0,
+        "coverage": 0.0,
+        "precisionWithin50c": null,
+        "medianErrorCents": null,
+        "meets90PercentAt20PercentCoverage": false
+      }
+    },
+    "mlp": {
+      "calibrationThreshold": null,
+      "calibrationSelective": {
+        "proposed": 0,
+        "within25c": 0,
+        "within50c": 0,
+        "coverage": 0.0,
+        "precisionWithin50c": null,
+        "medianErrorCents": null,
+        "meets90PercentAt20PercentCoverage": false
+      },
+      "heldOutForced": {
+        "proposed": 26,
+        "within25c": 14,
+        "within50c": 14,
+        "coverage": 1.0,
+        "precisionWithin50c": 0.5384615384615384,
+        "medianErrorCents": 16.054384025570243,
+        "meets90PercentAt20PercentCoverage": false
+      },
+      "heldOutSelective": {
+        "proposed": 0,
+        "within25c": 0,
+        "within50c": 0,
+        "coverage": 0.0,
+        "precisionWithin50c": null,
+        "medianErrorCents": null,
+        "meets90PercentAt20PercentCoverage": false
+      }
+    },
+    "hybrid": {
+      "calibrationThreshold": null,
+      "calibrationSelective": {
+        "proposed": 0,
+        "within25c": 0,
+        "within50c": 0,
+        "coverage": 0.0,
+        "precisionWithin50c": null,
+        "medianErrorCents": null,
+        "meets90PercentAt20PercentCoverage": false
+      },
+      "heldOutForced": {
+        "proposed": 26,
+        "within25c": 13,
+        "within50c": 13,
+        "coverage": 1.0,
+        "precisionWithin50c": 0.5,
+        "medianErrorCents": 120.13109153676709,
+        "meets90PercentAt20PercentCoverage": false
+      },
+      "heldOutSelective": {
+        "proposed": 0,
+        "within25c": 0,
+        "within50c": 0,
+        "coverage": 0.0,
+        "precisionWithin50c": null,
+        "medianErrorCents": null,
+        "meets90PercentAt20PercentCoverage": false
+      }
+    }
+  }
+}

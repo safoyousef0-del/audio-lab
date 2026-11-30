@@ -1,0 +1,236 @@
+{
+  "sourceRevision": "77248fc69fd93c40a69d49c0cade4144c5d7a9f4",
+  "sha256": {
+    "audio": "3fc3eedd5dae08c21d7e01a0989a17a2858fbe70e8f53e12c0445a3725aad2cb",
+    "markers": "8863028eb2845cc19279f4d609f05ee4792ad4523dcb4a3390cd03b32224e365"
+  },
+  "reference": "one held-out recording of publicly distributed source with one singer; Audacity markers",
+  "training": "synthetic contours only",
+  "frozenPitchRevision": "b732a75a0e8a0427f6913deee0f112f5b81ad114",
+  "decodedAudioSampleRate": 44100,
+  "audioDurationMs": 172460.4081632653,
+  "comparisons": [
+    {
+      "periodMs": 10,
+      "referenceNotes": 71,
+      "shortReferenceNotes": 0,
+      "closeIntervalReferenceNotes": 0,
+      "training": {
+        "fitExamples": 22312,
+        "mlpIterations": 120,
+        "mlpConverged": false
+      },
+      "oracleIntervalRoles": {
+        "bended": {
+          "glide": 1,
+          "stable": 1
+        },
+        "instable": {
+          "glide": 2
+        }
+      },
+      "oracleOrdinaryPitch": {
+        "usable": 69,
+        "within25c": 46,
+        "within50c": 49,
+        "foldedWithin25c": 65,
+        "foldedWithin50c": 68
+      },
+      "syntheticDiagnostics": {
+        "rule": {
+          "references": 513,
+          "predicted": 523,
+          "onsetMatches": 419,
+          "shortReferences": 105,
+          "shortOnsetMatches": 90,
+          "closeReferences": 151,
+          "closeOnsetMatches": 89
+        },
+        "logistic": {
+          "references": 513,
+          "predicted": 486,
+          "onsetMatches": 396,
+          "shortReferences": 105,
+          "shortOnsetMatches": 89,
+          "closeReferences": 151,
+          "closeOnsetMatches": 81
+        },
+        "mlp": {
+          "references": 513,
+          "predicted": 488,
+          "onsetMatches": 470,
+          "shortReferences": 105,
+          "shortOnsetMatches": 98,
+          "closeReferences": 151,
+          "closeOnsetMatches": 134
+        },
+        "hybrid": {
+          "references": 513,
+          "predicted": 510,
+          "onsetMatches": 475,
+          "shortReferences": 105,
+          "shortOnsetMatches": 99,
+          "closeReferences": 151,
+          "closeOnsetMatches": 138
+        }
+      },
+      "results": {
+        "rule": {
+          "thresholdFromSyntheticCalibration": 0.6500000000000002,
+          "estimatedOnsets": 94,
+          "onsetMatches": 8,
+          "onsetF1": 0.09696969696969697,
+          "onsetAndPitchWithin25c": 0,
+          "onsetAndFoldedPitchWithin25c": 0,
+          "shortOnsetMatches": 0,
+          "closeIntervalOnsetMatches": 0,
+          "detectedOnsetsInsideSpecialMarkers": 10
+        },
+        "logistic": {
+          "thresholdFromSyntheticCalibration": 0.7000000000000002,
+          "estimatedOnsets": 101,
+          "onsetMatches": 17,
+          "onsetF1": 0.19767441860465115,
+          "onsetAndPitchWithin25c": 2,
+          "onsetAndFoldedPitchWithin25c": 2,
+          "shortOnsetMatches": 0,
+          "closeIntervalOnsetMatches": 0,
+          "detectedOnsetsInsideSpecialMarkers": 7
+        },
+        "mlp": {
+          "thresholdFromSyntheticCalibration": 0.7500000000000002,
+          "estimatedOnsets": 123,
+          "onsetMatches": 21,
+          "onsetF1": 0.21649484536082475,
+          "onsetAndPitchWithin25c": 3,
+          "onsetAndFoldedPitchWithin25c": 3,
+          "shortOnsetMatches": 0,
+          "closeIntervalOnsetMatches": 0,
+          "detectedOnsetsInsideSpecialMarkers": 11
+        },
+        "hybrid": {
+          "thresholdFromSyntheticCalibration": 0.5000000000000001,
+          "estimatedOnsets": 131,
+          "onsetMatches": 8,
+          "onsetF1": 0.07920792079207921,
+          "onsetAndPitchWithin25c": 1,
+          "onsetAndFoldedPitchWithin25c": 1,
+          "shortOnsetMatches": 0,
+          "closeIntervalOnsetMatches": 0,
+          "detectedOnsetsInsideSpecialMarkers": 14
+        }
+      }
+    },
+    {
+      "periodMs": 50,
+      "referenceNotes": 71,
+      "shortReferenceNotes": 0,
+      "closeIntervalReferenceNotes": 0,
+      "training": {
+        "fitExamples": 5572,
+        "mlpIterations": 120,
+        "mlpConverged": false
+      },
+      "oracleIntervalRoles": {
+        "bended": {
+          "glide": 1,
+          "stable": 1
+        },
+        "instable": {
+          "glide": 2
+        }
+      },
+      "oracleOrdinaryPitch": {
+        "usable": 69,
+        "within25c": 46,
+        "within50c": 49,
+        "foldedWithin25c": 65,
+        "foldedWithin50c": 68
+      },
+      "syntheticDiagnostics": {
+        "rule": {
+          "references": 484,
+          "predicted": 406,
+          "onsetMatches": 291,
+          "shortReferences": 104,
+          "shortOnsetMatches": 50,
+          "closeReferences": 156,
+          "closeOnsetMatches": 64
+        },
+        "logistic": {
+          "references": 484,
+          "predicted": 402,
+          "onsetMatches": 317,
+          "shortReferences": 104,
+          "shortOnsetMatches": 57,
+          "closeReferences": 156,
+          "closeOnsetMatches": 55
+        },
+        "mlp": {
+          "references": 484,
+          "predicted": 486,
+          "onsetMatches": 389,
+          "shortReferences": 104,
+          "shortOnsetMatches": 79,
+          "closeReferences": 156,
+          "closeOnsetMatches": 108
+        },
+        "hybrid": {
+          "references": 484,
+          "predicted": 681,
+          "onsetMatches": 411,
+          "shortReferences": 104,
+          "shortOnsetMatches": 81,
+          "closeReferences": 156,
+          "closeOnsetMatches": 119
+        }
+      },
+      "results": {
+        "rule": {
+          "thresholdFromSyntheticCalibration": 0.5000000000000001,
+          "estimatedOnsets": 102,
+          "onsetMatches": 2,
+          "onsetF1": 0.023121387283236993,
+          "onsetAndPitchWithin25c": 0,
+          "onsetAndFoldedPitchWithin25c": 0,
+          "shortOnsetMatches": 0,
+          "closeIntervalOnsetMatches": 0,
+          "detectedOnsetsInsideSpecialMarkers": 13
+        },
+        "logistic": {
+          "thresholdFromSyntheticCalibration": 0.5500000000000002,
+          "estimatedOnsets": 113,
+          "onsetMatches": 41,
+          "onsetF1": 0.44565217391304346,
+          "onsetAndPitchWithin25c": 2,
+          "onsetAndFoldedPitchWithin25c": 5,
+          "shortOnsetMatches": 0,
+          "closeIntervalOnsetMatches": 0,
+          "detectedOnsetsInsideSpecialMarkers": 9
+        },
+        "mlp": {
+          "thresholdFromSyntheticCalibration": 0.6000000000000002,
+          "estimatedOnsets": 138,
+          "onsetMatches": 41,
+          "onsetF1": 0.3923444976076555,
+          "onsetAndPitchWithin25c": 3,
+          "onsetAndFoldedPitchWithin25c": 6,
+          "shortOnsetMatches": 0,
+          "closeIntervalOnsetMatches": 0,
+          "detectedOnsetsInsideSpecialMarkers": 16
+        },
+        "hybrid": {
+          "thresholdFromSyntheticCalibration": 0.5000000000000001,
+          "estimatedOnsets": 191,
+          "onsetMatches": 41,
+          "onsetF1": 0.31297709923664124,
+          "onsetAndPitchWithin25c": 0,
+          "onsetAndFoldedPitchWithin25c": 0,
+          "shortOnsetMatches": 0,
+          "closeIntervalOnsetMatches": 0,
+          "detectedOnsetsInsideSpecialMarkers": 18
+        }
+      }
+    }
+  ]
+}
