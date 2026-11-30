@@ -78,7 +78,10 @@ def generated(period, seed, count):
         references = np.array([event[0] for event in events])
         label = np.any(abs(time[:, None] - references) <= max(period / 2, 20), axis=1)
         matrix, rule, voiced = features_of(pitch, period)
-        yield time, references, matrix, rule, voiced, label
+        short = np.array([end - onset < 120 for onset, end, _, _, _ in events])
+        close = np.array([index > 0 and 25 <= abs(prior - target) <= 75
+                          for index, (_, _, prior, target, _) in enumerate(events)])
+        yield time, references, matrix, rule, voiced, label, short, close
 
 
 def peak_times(time, score, voiced, threshold):
@@ -104,13 +107,12 @@ def f1(hit, refs, predictions):
     return 2 * hit / (refs + predictions) if refs + predictions else 0
 
 
-def compare_real(pitch, reference, special, period):
-    time = np.arange(len(pitch)) * period
+def learn(period):
     train = list(generated(period, 72060, 160))
     fitted = fit_rankers(np.concatenate([r[2] for r in train]), np.concatenate([r[5] for r in train]), 72060)
     del train
     calibration = []
-    for t, labels, matrix, rule, active, _ in generated(period, 40821, 48):
+    for t, labels, matrix, rule, active, *_ in generated(period, 40821, 48):
         calibration.append((t, labels, scores(matrix, rule, fitted), active))
     threshold = {}
     for method in METHODS:
@@ -124,6 +126,25 @@ def compare_real(pitch, reference, special, period):
                 predicted += len(estimated)
             candidates.append((f1(hit, refs, predicted), float(value)))
         threshold[method] = max(candidates)[1]
+    return fitted, threshold
+
+
+def synthetic_diagnostics(period, fitted, threshold):
+    values = {method: Counter() for method in METHODS}
+    for time, reference, matrix, rule, voiced, _, short, close in generated(period, 98107, 60):
+        for method, belief in scores(matrix, rule, fitted).items():
+            found = peak_times(time, belief, voiced, threshold[method])
+            values[method].update(
+                references=len(reference), predicted=len(found), onsetMatches=matches(reference, found),
+                shortReferences=int(short.sum()), shortOnsetMatches=matches(reference[short], found),
+                closeReferences=int(close.sum()), closeOnsetMatches=matches(reference[close], found),
+            )
+    return values
+
+
+def compare_real(pitch, reference, special, period):
+    time = np.arange(len(pitch)) * period
+    fitted, threshold = learn(period)
     matrix, rule, voiced = features_of(pitch, period)
     output = {}
     reference_time, duration, reference_pitch = reference.T
@@ -156,7 +177,24 @@ def compare_real(pitch, reference, special, period):
         }
     return {"periodMs": period, "referenceNotes": len(reference), "shortReferenceNotes": int(short.sum()),
             "closeIntervalReferenceNotes": int(close.sum()), "training": fitted[-1],
-            "oracleIntervalRoles": describe_roles(time, pitch, special), "results": output}
+            "oracleIntervalRoles": describe_roles(time, pitch, special),
+            "oracleOrdinaryPitch": labeled_core_pitch(time, pitch, reference),
+            "syntheticDiagnostics": synthetic_diagnostics(period, fitted, threshold),
+            "results": output}
+
+
+def labeled_core_pitch(time, pitch, references):
+    errors = []
+    for start, duration, expected in references:
+        inside = (time >= start + duration * .25) & (time < start + duration * .75)
+        valid = inside & np.isfinite(pitch)
+        if valid.sum() >= 3 and valid.sum() >= .7 * inside.sum():
+            errors.append(float(np.median(pitch[valid])) - expected)
+    errors = np.array(errors)
+    folded = abs((errors + 600) % 1200 - 600)
+    return {"usable": len(errors), "within25c": int((abs(errors) <= 25).sum()),
+            "within50c": int((abs(errors) <= 50).sum()),
+            "foldedWithin25c": int((folded <= 25).sum()), "foldedWithin50c": int((folded <= 50).sum())}
 
 
 def describe_roles(time, pitch, special):
