@@ -1,8 +1,15 @@
 // Generate isolated research pages without modifying the shipped HTML.
 const assert = require('node:assert/strict');
+const {execFileSync} = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 
+const baseline = '7e5193257c15070ab6d2ce2a8ef73c084183937f';
+function frozenPage() {
+  return execFileSync('git', ['show', `${baseline}:audio_lab.html`], {
+    cwd: path.resolve(__dirname, '..'), encoding: 'utf8',
+  });
+}
 const variants = ['baseline', 'ordered4', 'short-window', 'hop25', 'fast'];
 function replace(source, anchor, replacement) {
   assert.equal(source.split(anchor).length, 2, 'Frozen source marker absent or ambiguous');
@@ -39,7 +46,7 @@ if (require.main === module) {
   const directory = process.argv[2];
   if (!directory) throw new Error('Pass a directory for the research pages');
   fs.mkdirSync(directory, {recursive: true});
-  const html = fs.readFileSync(path.join(__dirname, '../audio_lab.html'), 'utf8');
+  const html = frozenPage();
   for (const arm of variants) fs.writeFileSync(path.join(directory, arm + '.html'), variant(html, arm));
 }
-module.exports = {variants, variant};
+module.exports = {baseline, frozenPage, variants, variant};

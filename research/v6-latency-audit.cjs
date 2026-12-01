@@ -1,17 +1,14 @@
 // Reuse the frozen V6 regression sets and add stimulus-to-analysis timing.
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
 const path = require('node:path');
 const {execFileSync} = require('node:child_process');
 const {isDeepStrictEqual} = require('node:util');
-const {variants, variant} = require('./v6-latency-variants.cjs');
+const {baseline, frozenPage, variants, variant} = require('./v6-latency-variants.cjs');
 
-process.env.AUDIO_LAB_BASELINE = '7e51932';
+process.env.AUDIO_LAB_BASELINE = baseline;
 const {loadEngine, observations, fifthCases, pitchStats, shortCases, shortStats, realStats, v6Files}
   = require('../tests/final-v5.cjs');
-const root = path.resolve(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'audio_lab.html'), 'utf8');
-assert.equal(html, execFileSync('git', ['show', '7e51932:audio_lab.html'], {cwd: root, encoding: 'utf8'}));
+const html = frozenPage();
 const engines = Object.fromEntries(variants.map(arm => [arm, loadEngine(variant(html, arm))]));
 const stableTracker = engines.fast.createTracker;
 engines.fast.createTracker = interval => {

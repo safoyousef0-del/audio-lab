@@ -110,6 +110,43 @@ def evidence_export(browser, origin, errors):
     return {"csvRows": len(table), "jsonEngineVersion": payload["engineVersion"], "nonLocalRequests": external}
 
 
+def reading_mode_preference(browser, origin, errors):
+    for mobile, width in ((False, 1280), (True, 390)):
+        with browser.new_context(is_mobile=mobile, has_touch=mobile, viewport={"width": width, "height": 844},
+                                 permissions=["microphone"], accept_downloads=True) as context:
+            page = context.new_page()
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.goto(origin + "/v5")
+            mode = page.locator("#stability")
+            expect(mode).to_have_value("stable")
+            mode.select_option("fast")
+            page.reload()
+            expect(mode).to_have_value("fast")
+            page.click("#start")
+            page.wait_for_function("session.last !== null && session.timeline.at(session.timeline.size - 1)?.stability === 'fast'")
+            mode.select_option("stable")
+            page.wait_for_function("session.last !== null && session.timeline.at(session.timeline.size - 1)?.stability === 'stable'")
+            page.click("#stop")
+            exported = helpers["export"](page)
+            assert exported["stability"] == "stable"
+            assert {row["stability"] for row in exported["timeline"] if row["f"] is not None} == {"fast", "stable"}
+            page.reload()
+            expect(mode).to_have_value("stable")
+
+    with browser.new_context() as context:
+        page = context.new_page()
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.add_init_script("""Object.defineProperty(window, 'localStorage', {get() {
+          throw new DOMException('Storage blocked for this test', 'SecurityError');
+        }});""")
+        page.goto(origin + "/v5")
+        page.select_option("#stability", "fast")
+        expect(page.locator("#stability")).to_have_value("fast")
+        page.reload()
+        expect(page.locator("#stability")).to_have_value("stable")
+    return {"desktopAndMobileReload": True, "liveSwitchExported": True, "blockedStorageFallback": True}
+
+
 def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("--chromium", default=shutil.which("chromium"))
@@ -127,7 +164,8 @@ def main():
                 "--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream",
                 "--use-file-for-fake-audio-capture=" + str(wav),
             ]) as browser:
-                result = {"chromium": browser.version, "viewportsPx": helpers["layout"](browser, origin, errors),
+                result = {"chromium": browser.version, "readingModePreference": reading_mode_preference(browser, origin, errors),
+                          "viewportsPx": helpers["layout"](browser, origin, errors),
                           "desktop": helpers["capture_workflow"](browser, origin, errors),
                           "mobileEmulation": helpers["capture_workflow"](browser, origin, errors, mobile=True),
                           "evidenceAndExport": evidence_export(browser, origin, errors),

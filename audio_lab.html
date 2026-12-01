@@ -548,7 +548,12 @@ const $ = id => document.getElementById(id);
 const session = createSession();
 const INTERVAL_MS = ANALYSIS_INTERVAL_MS;
 const viewMode = $('viewMode'), modeKey = 'lab-view-' + document.body.dataset.app;
+const stability = $('stability'), stabilityKey = 'lab-stability-' + document.body.dataset.app;
 try { viewMode.value = localStorage.getItem(modeKey) || 'auto'; } catch {}
+try {
+  const saved = localStorage.getItem(stabilityKey);
+  if (saved === 'stable' || saved === 'fast') stability.value = saved;
+} catch {}
 if (!['auto', 'mobile', 'desktop'].includes(viewMode.value)) viewMode.value = 'auto';
 function applyMode() {
   document.body.dataset.mode = viewMode.value;
@@ -562,7 +567,7 @@ viewMode.onchange = () => {
 function settings() {
   return {referenceHz: Number($('ref').value), divisions: Number($('tuning').value),
     targetMidi: $('practice').value === 'target' ? Number($('target').value) : null,
-    tonic: $('tonic').value === '' ? null : Number($('tonic').value), stability: $('stability').value};
+    tonic: $('tonic').value === '' ? null : Number($('tonic').value), stability: stability.value};
 }
 function options(select, first, last, step, label) {
   for (let i = first; i <= last; i += step) select.add(new Option(label(i), String(i)));
@@ -883,6 +888,9 @@ $('demo').onclick = () => {
 for (const id of ['ref', 'tuning', 'tonic', 'target', 'stability', 'practice']) {
   $(id).onchange = () => {
     if (id === 'tuning') targets();
+    if (id === 'stability') {
+      try { localStorage.setItem(stabilityKey, stability.value); } catch {}
+    }
     if (tone) releaseTone(tone);
     updateReference(); tracker.interrupt(); session.interrupt(settings().tonic);
     showReading(null, 'في انتظار قراءة بالإعدادات الجديدة.'); renderAnalysis();

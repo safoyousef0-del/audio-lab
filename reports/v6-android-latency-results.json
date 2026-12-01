@@ -1740,5 +1740,160 @@
       "330": 2,
       "550": 1
     }
+  },
+  "readingModePreferenceFollowup": {
+    "date": "2026-12-01",
+    "userObservation": "Physical Android. Fast felt noticeably more responsive than stable. This was a descriptive comparison.",
+    "fieldExportModes": [
+      "stable"
+    ],
+    "adoptionDecision": "Keep stable as the first-visit default. Preserve the explicit mode choice on the research branch.",
+    "preferenceRegression": {
+      "failedOnFrozenPage": true,
+      "desktopAndMobileReload": true,
+      "liveSwitchExported": true,
+      "blockedStorageFallback": true
+    },
+    "frozenDigitalResultsMatchByteForByte": true,
+    "stableProductionAccuracyMatchesBaseline": [
+      "fifth",
+      "shortNotes",
+      "mir1k",
+      "mir1kNoisy12dB"
+    ],
+    "engineSourceSha256": {
+      "pitch-engine": "9b186a86e63f0f03c8dc746522def40102356b13af9f1d9e34c636fdbc8dd8a7",
+      "melody-engine": "7dd846381c2d3475916e56dc2c38b31e33768dfacc855daf4e2abd275f71be14"
+    },
+    "selfContainedTests": {
+      "passed": 26,
+      "total": 26
+    },
+    "desktopTiming": {
+      "browser": "158.0.8127.88",
+      "reference": {
+        "work": {
+          "n": 163,
+          "medianMs": 0.29999999701976776,
+          "p95Ms": 1,
+          "meanMs": 0.46380368167637315
+        },
+        "interval": {
+          "n": 161,
+          "medianMs": 50.0,
+          "p95Ms": 50.1000000089407,
+          "meanMs": 50.0
+        },
+        "workPerSecond": {
+          "n": 2,
+          "medianMs": 8.81481479715418,
+          "p95Ms": 9.875000044703484,
+          "meanMs": 9.34490742092883
+        }
+      },
+      "candidate": {
+        "work": {
+          "n": 161,
+          "medianMs": 0.30000001192092896,
+          "p95Ms": 1,
+          "meanMs": 0.4621118050739632
+        },
+        "interval": {
+          "n": 159,
+          "medianMs": 50.0,
+          "p95Ms": 50.1000000089407,
+          "meanMs": 50.00125786165396
+        },
+        "workPerSecond": {
+          "n": 2,
+          "medianMs": 8.45000010356307,
+          "p95Ms": 9.97417857314714,
+          "meanMs": 9.212089338355106
+        }
+      },
+      "referenceScheduledToneToDom": {
+        "trials": [
+          103.6000000089407,
+          139.29999999701977,
+          124.5,
+          156.59999999403954,
+          102,
+          128.29999999701977,
+          116.29999999701977,
+          148.5,
+          141.29999999701977,
+          125.8999999910593,
+          103.20000000298023,
+          100.8999999910593
+        ],
+        "medianMs": 125.19999999552965,
+        "maxMs": 156.59999999403954
+      },
+      "candidateScheduledToneToDom": {
+        "trials": [
+          102.59999999403954,
+          134.29999999701977,
+          125.09999999403954,
+          105.59999999403954,
+          101.90000000596046,
+          131.6000000089407,
+          115.20000000298023,
+          100.5,
+          138.19999998807907,
+          125,
+          106.69999998807907,
+          98.5
+        ],
+        "medianMs": 110.94999999552965,
+        "maxMs": 138.19999998807907
+      }
+    },
+    "chromiumDevice": {
+      "startup": {
+        "requestedBeforeResume": true,
+        "clearPreservesPermissionStatus": true,
+        "stopReleasesTrack": true,
+        "latePermissionReleasesTrack": true,
+        "stopBeforeResumeReleasesTrack": true,
+        "abortedResumeCannotStartCapture": true,
+        "endedBeforeResumeClearsPendingStart": true,
+        "noUncaughtErrors": true
+      },
+      "https": {
+        "trustedTLSClient": true,
+        "browserCertificatePin": true,
+        "blockedPrivatePaths": 2,
+        "secureCaptureAndExport": true,
+        "nonLocalRequests": 0
+      }
+    },
+    "chromiumOperations": {
+      "browser": "156.0.8078.79",
+      "baseline": {
+        "hiddenTrackReleased": false,
+        "clearProtected": false,
+        "touchHeightPx": {
+          "#cursor": 36,
+          "#maqamEvidence summary": 32
+        },
+        "landscapeStartButtonBottomPx": 479,
+        "nonLocalRequests": 0
+      },
+      "candidate": {
+        "hiddenTrackReleased": true,
+        "clearProtected": true,
+        "touchHeightPx": {
+          "#cursor": 44,
+          "#maqamEvidence summary": 44
+        },
+        "landscapeStartButtonBottomPx": 211,
+        "nonLocalRequests": 0
+      },
+      "proxyBackend": {
+        "pageSha256": "eedb48b580bf6caaae32e869fe113edd159242b677b8b81b37c76826e8927384",
+        "blockedPaths": 3,
+        "accessScope": "loopback HTTP backend"
+      }
+    }
   }
 }
