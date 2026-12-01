@@ -634,5 +634,289 @@
         "JSONRoundTrip": true
       }
     }
+  },
+  "finalPrivateCandidate": {
+    "date": "2026-12-01",
+    "reference": "7e5193257c15070ab6d2ce2a8ef73c084183937f",
+    "pageSha256": "892f50af3f446225351aee3a560448484550ec12c76d3662c14098dc1e65eb31",
+    "engineSourceSha256": {
+      "pitch-engine": "9b186a86e63f0f03c8dc746522def40102356b13af9f1d9e34c636fdbc8dd8a7",
+      "melody-engine": "7dd846381c2d3475916e56dc2c38b31e33768dfacc855daf4e2abd275f71be14"
+    },
+    "self": {
+      "passed": 26,
+      "total": 26
+    },
+    "deterministicAccuracyUnchanged": [
+      "fifth",
+      "shortNotes",
+      "mir1k",
+      "mir1kNoisy12dB"
+    ],
+    "chrome": {
+      "version": "158.0.8127.88",
+      "readingModePreference": {
+        "desktopAndMobileReload": true,
+        "liveSwitchExported": true,
+        "blockedStorageFallback": true
+      },
+      "viewportsPx": [
+        320,
+        390,
+        768,
+        1280
+      ],
+      "desktop": {
+        "referenceHzMeasured": 444.7452229299363,
+        "maskedFrames": 24,
+        "capturedFrames": 37
+      },
+      "mobileEmulation": {
+        "referenceHzMeasured": 444.7452229299363,
+        "maskedFrames": 24,
+        "capturedFrames": 37
+      },
+      "evidenceAndExport": {
+        "csvRows": 53,
+        "jsonEngineVersion": 6,
+        "nonLocalRequests": []
+      },
+      "timing": {
+        "reference": {
+          "work": {
+            "n": 162,
+            "medianMs": 0.29999998211860657,
+            "p95Ms": 1,
+            "meanMs": 0.438271591692795
+          },
+          "interval": {
+            "n": 160,
+            "medianMs": 50.0,
+            "p95Ms": 50.099999994039536,
+            "meanMs": 50.0
+          },
+          "workPerSecond": {
+            "n": 2,
+            "medianMs": 8.6997822253155,
+            "p95Ms": 8.750218502129774,
+            "meanMs": 8.725000363722637
+          }
+        },
+        "candidate": {
+          "work": {
+            "n": 162,
+            "medianMs": 0.30000001192092896,
+            "p95Ms": 1,
+            "meanMs": 0.4617283951353144
+          },
+          "interval": {
+            "n": 160,
+            "medianMs": 50.0,
+            "p95Ms": 50.099999994039536,
+            "meanMs": 49.999375000037254
+          },
+          "workPerSecond": {
+            "n": 2,
+            "medianMs": 8.300207308475017,
+            "p95Ms": 10.27500019967556,
+            "meanMs": 9.287603754075288
+          }
+        }
+      },
+      "endurance": {
+        "v5previous": {
+          "liveSecondsRequested": 45,
+          "capturedFrames": 921,
+          "rendererTaskSeconds": 1.376372,
+          "heapGrowthBytesAfterGC": 351588,
+          "performance": {
+            "sampleRate": 44100,
+            "windowSamples": 4096,
+            "windowMs": 92.87981859410431,
+            "intervalMs": 50,
+            "frames": 921,
+            "dspMedianMs": 0.10000002384185791,
+            "dspP95Ms": 0.29999998211860657,
+            "callbackP95Ms": 1.300000011920929,
+            "intervalP95Ms": 50.20000001788139
+          },
+          "accelerated": {
+            "submitted": 48000,
+            "retained": 20400,
+            "dropped": 27600,
+            "JSONRoundTrip": true
+          }
+        },
+        "v5": {
+          "liveSecondsRequested": 45,
+          "capturedFrames": 921,
+          "rendererTaskSeconds": 1.5828259999999998,
+          "heapGrowthBytesAfterGC": 347936,
+          "performance": {
+            "sampleRate": 44100,
+            "windowSamples": 4096,
+            "windowMs": 92.87981859410431,
+            "intervalMs": 50,
+            "frames": 921,
+            "dspMedianMs": 0.20000001788139343,
+            "dspP95Ms": 0.30000001192092896,
+            "callbackP95Ms": 1.0999999940395355,
+            "intervalP95Ms": 50.10000002384186
+          },
+          "accelerated": {
+            "submitted": 48000,
+            "retained": 20400,
+            "dropped": 27600,
+            "JSONRoundTrip": true
+          }
+        }
+      }
+    },
+    "device": {
+      "startup": {
+        "requestedBeforeResume": true,
+        "clearPreservesPermissionStatus": true,
+        "stopReleasesTrack": true,
+        "latePermissionReleasesTrack": true,
+        "stopBeforeResumeReleasesTrack": true,
+        "abortedResumeCannotStartCapture": true,
+        "endedBeforeResumeClearsPendingStart": true,
+        "noUncaughtErrors": true
+      },
+      "https": {
+        "trustedTLSClient": true,
+        "browserCertificatePin": true,
+        "blockedPrivatePaths": 2,
+        "secureCaptureAndExport": true,
+        "nonLocalRequests": 0
+      }
+    },
+    "operations": {
+      "browser": "156.0.8078.79",
+      "baseline": {
+        "hiddenTrackReleased": false,
+        "clearProtected": false,
+        "touchHeightPx": {
+          "#cursor": 36,
+          "#maqamEvidence summary": 32
+        },
+        "landscapeStartButtonBottomPx": 479,
+        "nonLocalRequests": 0
+      },
+      "candidate": {
+        "hiddenTrackReleased": true,
+        "clearProtected": true,
+        "touchHeightPx": {
+          "#cursor": 44,
+          "#maqamEvidence summary": 44
+        },
+        "landscapeStartButtonBottomPx": 211,
+        "nonLocalRequests": 0
+      },
+      "proxyBackend": {
+        "pageSha256": "892f50af3f446225351aee3a560448484550ec12c76d3662c14098dc1e65eb31",
+        "blockedPaths": 3,
+        "accessScope": "loopback HTTP backend"
+      }
+    },
+    "edge": {
+      "chromium": "158.0.4370.45",
+      "readingModePreference": {
+        "desktopAndMobileReload": true,
+        "liveSwitchExported": true,
+        "blockedStorageFallback": true
+      },
+      "viewportsPx": [
+        320,
+        390,
+        768,
+        1280
+      ],
+      "desktop": {
+        "referenceHzMeasured": 444.7452229299363,
+        "maskedFrames": 23,
+        "capturedFrames": 36
+      },
+      "mobileEmulation": {
+        "referenceHzMeasured": 444.6845289541919,
+        "maskedFrames": 23,
+        "capturedFrames": 38
+      },
+      "evidenceAndExport": {
+        "csvRows": 53,
+        "jsonEngineVersion": 6,
+        "nonLocalRequests": []
+      },
+      "syntheticAudioToDOM": {
+        "v41": {
+          "trials": [
+            159,
+            145.10000002384186,
+            127,
+            106.69999998807907,
+            149.40000000596046,
+            138.59999999403954,
+            118.2000000178814,
+            188.40000000596046,
+            146.5,
+            128.89999997615814,
+            112.2000000178814,
+            155.59999999403954
+          ],
+          "medianMs": 141.8500000089407,
+          "maxMs": 188.40000000596046
+        },
+        "v5": {
+          "trials": [
+            102.09999999403954,
+            135.60000002384186,
+            125.59999999403954,
+            103.10000002384186,
+            102.5,
+            129.59999999403954,
+            115,
+            98,
+            135.90000000596046,
+            123.59999999403954,
+            106.5,
+            98.40000000596046
+          ],
+          "medianMs": 110.75,
+          "maxMs": 135.90000000596046
+        },
+        "v6": {
+          "trials": [
+            102.09999999403954,
+            94.09999999403954,
+            119,
+            102.90000000596046,
+            95.2999999821186,
+            127.60000002384186,
+            116.5,
+            97.7000000178814,
+            143,
+            121.90000000596046,
+            108.69999998807907,
+            103.69999998807907
+          ],
+          "medianMs": 106.19999998807907,
+          "maxMs": 143
+        }
+      },
+      "shortNoteCaptureFrames": {
+        "330": 2,
+        "550": 1
+      }
+    },
+    "firefox": {
+      "firefox": "153.5.1",
+      "source": "virtual microphone",
+      "permissionDenied": true,
+      "stopRestoresControls": true,
+      "hiddenReleasesTrack": true,
+      "referenceExcluded": true,
+      "exportedRows": 7
+    },
+    "fieldValidation": "Pending Android and Windows"
   }
 }

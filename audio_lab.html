@@ -42,12 +42,14 @@ dialog::backdrop{background:#080e1ac9}
       <div class="panel-title"><h2>الضبط والتدريب</h2></div><div class="fields">
         <label class="field">تقسيم الأوكتاف<select id="tuning"><option value="12">12 نصف تون</option><option value="24">24 ربع تون تقريبي</option></select></label>
         <label class="field">مرجع A4 (Hz)<select id="ref"><option>440</option><option>432</option><option>442</option></select></label>
-        <label class="field">ثبات القراءة<select id="stability"><option value="stable">مستقر</option><option value="fast">لحظي</option></select></label>
+        <label class="field">ثبات القراءة<select id="stability" aria-describedby="stabilityHelp"><option value="stable">مستقر</option><option value="fast">لحظي</option></select></label>
         <label class="field">نمط القياس<select id="practice"><option value="free">حر</option><option value="target">نوتة مستهدفة</option></select></label>
         <label class="field">نوتة التدريب<select id="target" dir="ltr"></select></label>
         <label class="field">مدة المرجع<select id="referenceDuration"><option value=".4">0.4 ثانية</option><option value=".8" selected>0.8 ثانية</option><option value="1.5">1.5 ثانية</option></select></label>
         <div class="field play-field"><button id="playRef" aria-pressed="false">تشغيل النوتة</button></div>
-      </div><p id="refStatus" class="hint" role="status"></p>
+      </div>
+      <p id="stabilityHelp" class="hint"><strong>المستقر (الافتراضي)</strong> ينتظر تأكيد بعض القراءات لتقليل القفزات الخاطئة. <strong>اللحظي</strong> يعرض القراءات المقبولة بسرعة أكبر وقد يتقلّب أكثر. يُحفظ اختيارك في هذا المتصفح.</p>
+      <p id="refStatus" class="hint" role="status"></p>
     </section>
     <section class="panel">
       <div class="panel-title"><h2>تحليل المقام</h2><span class="pill">تجريبي</span></div>
@@ -548,7 +550,12 @@ const $ = id => document.getElementById(id);
 const session = createSession();
 const INTERVAL_MS = ANALYSIS_INTERVAL_MS;
 const viewMode = $('viewMode'), modeKey = 'lab-view-' + document.body.dataset.app;
+const stability = $('stability'), stabilityKey = 'lab-stability-' + document.body.dataset.app;
 try { viewMode.value = localStorage.getItem(modeKey) || 'auto'; } catch {}
+try {
+  const saved = localStorage.getItem(stabilityKey);
+  if (saved === 'stable' || saved === 'fast') stability.value = saved;
+} catch {}
 if (!['auto', 'mobile', 'desktop'].includes(viewMode.value)) viewMode.value = 'auto';
 function applyMode() {
   document.body.dataset.mode = viewMode.value;
@@ -562,7 +569,7 @@ viewMode.onchange = () => {
 function settings() {
   return {referenceHz: Number($('ref').value), divisions: Number($('tuning').value),
     targetMidi: $('practice').value === 'target' ? Number($('target').value) : null,
-    tonic: $('tonic').value === '' ? null : Number($('tonic').value), stability: $('stability').value};
+    tonic: $('tonic').value === '' ? null : Number($('tonic').value), stability: stability.value};
 }
 function options(select, first, last, step, label) {
   for (let i = first; i <= last; i += step) select.add(new Option(label(i), String(i)));
@@ -883,6 +890,9 @@ $('demo').onclick = () => {
 for (const id of ['ref', 'tuning', 'tonic', 'target', 'stability', 'practice']) {
   $(id).onchange = () => {
     if (id === 'tuning') targets();
+    if (id === 'stability') {
+      try { localStorage.setItem(stabilityKey, stability.value); } catch {}
+    }
     if (tone) releaseTone(tone);
     updateReference(); tracker.interrupt(); session.interrupt(settings().tonic);
     showReading(null, 'في انتظار قراءة بالإعدادات الجديدة.'); renderAnalysis();
