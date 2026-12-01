@@ -3,17 +3,19 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const {execFileSync} = require('node:child_process');
 const {isDeepStrictEqual} = require('node:util');
-const {baseline, frozenPage, variants, variant} = require('./v6-latency-variants.cjs');
+const {baseline, frozenPage, variants, adaptiveVariants, variant} = require('./v6-latency-variants.cjs');
 
 process.env.AUDIO_LAB_BASELINE = baseline;
 const {loadEngine, observations, fifthCases, pitchStats, shortCases, shortStats, realStats, v6Files}
   = require('../tests/final-v5.cjs');
 const html = frozenPage();
-const engines = Object.fromEntries(variants.map(arm => [arm, loadEngine(variant(html, arm))]));
+const adaptive = process.argv.includes('--adaptive');
+const arms = adaptive ? adaptiveVariants : variants;
+const engines = Object.fromEntries(arms.map(arm => [arm, loadEngine(variant(html, arm))]));
 const stableTracker = engines.fast.createTracker;
 engines.fast.createTracker = interval => {
   const tracker = stableTracker(interval);
-  return {...tracker, push: (pitch, _stable, time, rejected) => tracker.push(pitch, false, time, rejected)};
+  return {...tracker, push: (pitch, _stable, ...rest) => tracker.push(pitch, false, ...rest)};
 };
 const windowCases = fifthCases(0xcad13a72, true);
 const sr = 48000;
@@ -38,7 +40,7 @@ function measure(eng, audio, rate, exact) {
       }
     }
     const centerMs = (end - n / 2) * 1000 / rate;
-    const reading = tracker.push(p, true, centerMs, decision.tailRejected);
+    const reading = tracker.push(p, true, centerMs, decision.tailRejected, buf, rate);
     out.push({centerMs, endMs: end * 1000 / rate, frequency: reading.display?.f ?? null});
   }
   return out;
@@ -105,11 +107,39 @@ function exactOnReal(directory) {
   return compared;
 }
 
+function compareToStable(stable, candidate) {
+  const failures = [];
+  function minimum(name, actual, expected) { if (actual < expected - 1e-8) failures.push({name, actual, expected, bound: 'min'}); }
+  function maximum(name, actual, expected) { if (actual > expected + 1e-8) failures.push({name, actual, expected, bound: 'max'}); }
+  minimum('fifth.within15', candidate.fifth.within15, stable.fifth.within15);
+  for (const metric of ['missed', 'over100']) maximum('fifth.' + metric, candidate.fifth[metric], stable.fifth[metric]);
+  for (const [duration, ref] of Object.entries(stable.short.byDuration)) {
+    minimum('short.' + duration, candidate.short.byDuration[duration].within15, ref.within15);
+  }
+  maximum('short.falseEvents', candidate.short.falseEvents, stable.short.falseEvents);
+  for (const cohort of ['mir1k', 'mir1kWithSyntheticNoise']) {
+    for (const metric of ['shownWithin15', 'shownWithin50']) minimum(cohort + '.' + metric, candidate[cohort][metric], stable[cohort][metric]);
+    for (const metric of ['shownFalseVoiced', 'shownOctaveErrors']) maximum(cohort + '.' + metric, candidate[cohort][metric], stable[cohort][metric]);
+  }
+  for (const [event, ref] of Object.entries(stable.stimuli)) {
+    const row = candidate.stimuli[event];
+    minimum(event + '.centerHits', row.centerHits, ref.centerHits);
+    minimum(event + '.beforeNoteEnded', row.beforeNoteEnded, ref.beforeNoteEnded);
+    for (const metric of ['p50', 'p95']) {
+      if (row.onsetToWindowEndMs[metric] !== null && ref.onsetToWindowEndMs[metric] !== null) {
+        maximum(event + '.' + metric, row.onsetToWindowEndMs[metric], ref.onsetToWindowEndMs[metric]);
+      }
+    }
+  }
+  const onset = candidate.stimuli.onsetMiddle.onsetToWindowEndMs.p50;
+  if (onset !== null) minimum('onsetMiddle.savingMs', stable.stimuli.onsetMiddle.onsetToWindowEndMs.p50 - onset, 25);
+  return {passes: failures.length === 0, failures};
+}
+
 function main() {
   const directory = process.argv[2];
   if (!directory) throw new Error('Pass the pinned MIR-1K directory');
   const results = {};
-  const exactReal = exactOnReal(directory);
   for (const [name, engine] of Object.entries(engines)) {
     const fifth = pitchStats(engine, windowCases.map(test => {
       const size = engine.windowSize(test.sr);
@@ -125,8 +155,13 @@ function main() {
       stimuli: stimulus(engine, name === 'ordered4'),
     };
   }
-  assert.deepEqual(results.baseline, results.ordered4);
-  console.log(JSON.stringify({comparedRealAnalyzerFrames: exactReal, arms: results}, null, 2));
+  if (adaptive) {
+    const checks = Object.fromEntries(Object.entries(results).slice(1).map(([name, arm]) => [name, compareToStable(results.baseline, arm)]));
+    console.log(JSON.stringify({arms: results, stableGates: checks}, null, 2));
+  } else {
+    assert.deepEqual(results.baseline, results.ordered4);
+    console.log(JSON.stringify({comparedRealAnalyzerFrames: exactOnReal(directory), arms: results}, null, 2));
+  }
 }
 
 main();

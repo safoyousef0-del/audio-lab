@@ -1,0 +1,1372 @@
+{
+  "referencePage": "7e5193257c15070ab6d2ce2a8ef73c084183937f",
+  "preregisteredAt": "a3eab8b5315eb440d7dc29c024365a098030f66e",
+  "researchStartingPageSha256": "eedb48b580bf6caaae32e869fe113edd159242b677b8b81b37c76826e8927384",
+  "sourceFixtureFilesVerified": 38,
+  "selfTests": {
+    "passed": 26,
+    "total": 26
+  },
+  "researchTests": {
+    "passed": 7,
+    "total": 7
+  },
+  "digital": {
+    "arms": {
+      "baseline": {
+        "windowSamplesAt48k": 4096,
+        "hopMs": 50,
+        "fifth": {
+          "total": 280,
+          "within15": 267,
+          "missed": 10,
+          "over100": 3
+        },
+        "short": {
+          "byDuration": {
+            "55": {
+              "eligible": 24,
+              "within15": 9
+            },
+            "70": {
+              "eligible": 24,
+              "within15": 13
+            },
+            "90": {
+              "eligible": 24,
+              "within15": 19
+            },
+            "115": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "145": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "180": {
+              "eligible": 24,
+              "within15": 24
+            }
+          },
+          "falseEvents": 0
+        },
+        "mir1k": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 807,
+          "rawWithin50": 1055,
+          "rawFalseVoiced": 33,
+          "shownWithin15": 642,
+          "shownWithin50": 905,
+          "shownFalseVoiced": 24,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 1,
+          "rawAbstentions": 70,
+          "shownAbstentions": 211
+        },
+        "mir1kWithSyntheticNoise": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 796,
+          "rawWithin50": 1028,
+          "rawFalseVoiced": 17,
+          "shownWithin15": 614,
+          "shownWithin50": 868,
+          "shownFalseVoiced": 13,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 1,
+          "rawAbstentions": 103,
+          "shownAbstentions": 256
+        },
+        "stimuli": {
+          "onsetLow": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 117.33333333333331,
+              "p95": 136.33333333333337
+            }
+          },
+          "onsetMiddle": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 116.33333333333331,
+              "p95": 135.33333333333337
+            }
+          },
+          "octaveJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 133.33333333333337,
+              "p95": 153.33333333333337
+            }
+          },
+          "fifthJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 87.33333333333331,
+              "p95": 119.33333333333331
+            }
+          },
+          "close42": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 71.33333333333331,
+              "p95": 99.33333333333331
+            }
+          },
+          "close50": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 83.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "ornament55": {
+            "trials": 24,
+            "centerHits": 8,
+            "beforeNoteEnded": 0,
+            "onsetToWindowEndMs": {
+              "p50": 67.33333333333331,
+              "p95": 71.33333333333331
+            }
+          },
+          "ornament90": {
+            "trials": 24,
+            "centerHits": 20,
+            "beforeNoteEnded": 12,
+            "onsetToWindowEndMs": {
+              "p50": 85.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "ornament115": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 21,
+            "onsetToWindowEndMs": {
+              "p50": 87.33333333333331,
+              "p95": 119.33333333333331
+            }
+          }
+        }
+      },
+      "fast": {
+        "windowSamplesAt48k": 4096,
+        "hopMs": 50,
+        "fifth": {
+          "total": 280,
+          "within15": 267,
+          "missed": 10,
+          "over100": 3
+        },
+        "short": {
+          "byDuration": {
+            "55": {
+              "eligible": 24,
+              "within15": 22
+            },
+            "70": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "90": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "115": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "145": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "180": {
+              "eligible": 24,
+              "within15": 24
+            }
+          },
+          "falseEvents": 0
+        },
+        "mir1k": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 807,
+          "rawWithin50": 1055,
+          "rawFalseVoiced": 33,
+          "shownWithin15": 706,
+          "shownWithin50": 1026,
+          "shownFalseVoiced": 37,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 2,
+          "rawAbstentions": 70,
+          "shownAbstentions": 79
+        },
+        "mir1kWithSyntheticNoise": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 796,
+          "rawWithin50": 1028,
+          "rawFalseVoiced": 17,
+          "shownWithin15": 685,
+          "shownWithin50": 994,
+          "shownFalseVoiced": 21,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 3,
+          "rawAbstentions": 103,
+          "shownAbstentions": 116
+        },
+        "stimuli": {
+          "onsetLow": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 67.33333333333331,
+              "p95": 86.33333333333331
+            }
+          },
+          "onsetMiddle": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 67.33333333333331,
+              "p95": 86.33333333333331
+            }
+          },
+          "octaveJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 83.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "fifthJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 85.33333333333331,
+              "p95": 114.33333333333331
+            }
+          },
+          "close42": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 71.33333333333331,
+              "p95": 99.33333333333331
+            }
+          },
+          "close50": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 83.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "ornament55": {
+            "trials": 24,
+            "centerHits": 8,
+            "beforeNoteEnded": 0,
+            "onsetToWindowEndMs": {
+              "p50": 67.33333333333331,
+              "p95": 71.33333333333331
+            }
+          },
+          "ornament90": {
+            "trials": 24,
+            "centerHits": 22,
+            "beforeNoteEnded": 14,
+            "onsetToWindowEndMs": {
+              "p50": 84.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "ornament115": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 23,
+            "onsetToWindowEndMs": {
+              "p50": 85.33333333333331,
+              "p95": 114.33333333333331
+            }
+          }
+        }
+      },
+      "adaptive-quality": {
+        "windowSamplesAt48k": 4096,
+        "hopMs": 50,
+        "fifth": {
+          "total": 280,
+          "within15": 267,
+          "missed": 10,
+          "over100": 3
+        },
+        "short": {
+          "byDuration": {
+            "55": {
+              "eligible": 24,
+              "within15": 13
+            },
+            "70": {
+              "eligible": 24,
+              "within15": 18
+            },
+            "90": {
+              "eligible": 24,
+              "within15": 23
+            },
+            "115": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "145": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "180": {
+              "eligible": 24,
+              "within15": 24
+            }
+          },
+          "falseEvents": 0
+        },
+        "mir1k": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 807,
+          "rawWithin50": 1055,
+          "rawFalseVoiced": 33,
+          "shownWithin15": 662,
+          "shownWithin50": 940,
+          "shownFalseVoiced": 26,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 1,
+          "rawAbstentions": 70,
+          "shownAbstentions": 175
+        },
+        "mir1kWithSyntheticNoise": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 796,
+          "rawWithin50": 1028,
+          "rawFalseVoiced": 17,
+          "shownWithin15": 622,
+          "shownWithin50": 885,
+          "shownFalseVoiced": 13,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 1,
+          "rawAbstentions": 103,
+          "shownAbstentions": 239
+        },
+        "stimuli": {
+          "onsetLow": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 101.33333333333331,
+              "p95": 121.33333333333331
+            }
+          },
+          "onsetMiddle": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 100.33333333333331,
+              "p95": 120.33333333333331
+            }
+          },
+          "octaveJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 133.33333333333337,
+              "p95": 153.33333333333337
+            }
+          },
+          "fifthJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 87.33333333333331,
+              "p95": 119.33333333333331
+            }
+          },
+          "close42": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 71.33333333333331,
+              "p95": 99.33333333333331
+            }
+          },
+          "close50": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 83.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "ornament55": {
+            "trials": 24,
+            "centerHits": 8,
+            "beforeNoteEnded": 0,
+            "onsetToWindowEndMs": {
+              "p50": 67.33333333333331,
+              "p95": 71.33333333333331
+            }
+          },
+          "ornament90": {
+            "trials": 24,
+            "centerHits": 20,
+            "beforeNoteEnded": 12,
+            "onsetToWindowEndMs": {
+              "p50": 85.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "ornament115": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 21,
+            "onsetToWindowEndMs": {
+              "p50": 87.33333333333331,
+              "p95": 119.33333333333331
+            }
+          }
+        }
+      },
+      "adaptive-agreement": {
+        "windowSamplesAt48k": 4096,
+        "hopMs": 50,
+        "fifth": {
+          "total": 280,
+          "within15": 267,
+          "missed": 10,
+          "over100": 3
+        },
+        "short": {
+          "byDuration": {
+            "55": {
+              "eligible": 24,
+              "within15": 12
+            },
+            "70": {
+              "eligible": 24,
+              "within15": 18
+            },
+            "90": {
+              "eligible": 24,
+              "within15": 23
+            },
+            "115": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "145": {
+              "eligible": 24,
+              "within15": 24
+            },
+            "180": {
+              "eligible": 24,
+              "within15": 24
+            }
+          },
+          "falseEvents": 0
+        },
+        "mir1k": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 807,
+          "rawWithin50": 1055,
+          "rawFalseVoiced": 33,
+          "shownWithin15": 659,
+          "shownWithin50": 933,
+          "shownFalseVoiced": 25,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 1,
+          "rawAbstentions": 70,
+          "shownAbstentions": 183
+        },
+        "mir1kWithSyntheticNoise": {
+          "voiced": 1152,
+          "unvoiced": 554,
+          "rawWithin15": 796,
+          "rawWithin50": 1028,
+          "rawFalseVoiced": 17,
+          "shownWithin15": 616,
+          "shownWithin50": 871,
+          "shownFalseVoiced": 13,
+          "rawOctaveErrors": 2,
+          "shownOctaveErrors": 1,
+          "rawAbstentions": 103,
+          "shownAbstentions": 253
+        },
+        "stimuli": {
+          "onsetLow": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 104.33333333333331,
+              "p95": 132.33333333333337
+            }
+          },
+          "onsetMiddle": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 100.33333333333331,
+              "p95": 120.33333333333331
+            }
+          },
+          "octaveJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 133.33333333333337,
+              "p95": 153.33333333333337
+            }
+          },
+          "fifthJump": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 87.33333333333331,
+              "p95": 119.33333333333331
+            }
+          },
+          "close42": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 71.33333333333331,
+              "p95": 99.33333333333331
+            }
+          },
+          "close50": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 24,
+            "onsetToWindowEndMs": {
+              "p50": 83.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "ornament55": {
+            "trials": 24,
+            "centerHits": 8,
+            "beforeNoteEnded": 0,
+            "onsetToWindowEndMs": {
+              "p50": 67.33333333333331,
+              "p95": 71.33333333333331
+            }
+          },
+          "ornament90": {
+            "trials": 24,
+            "centerHits": 20,
+            "beforeNoteEnded": 12,
+            "onsetToWindowEndMs": {
+              "p50": 85.33333333333331,
+              "p95": 103.33333333333331
+            }
+          },
+          "ornament115": {
+            "trials": 24,
+            "centerHits": 24,
+            "beforeNoteEnded": 21,
+            "onsetToWindowEndMs": {
+              "p50": 87.33333333333331,
+              "p95": 119.33333333333331
+            }
+          }
+        }
+      }
+    },
+    "stableGates": {
+      "fast": {
+        "passes": false,
+        "failures": [
+          {
+            "name": "mir1k.shownFalseVoiced",
+            "actual": 37,
+            "expected": 24,
+            "bound": "max"
+          },
+          {
+            "name": "mir1k.shownOctaveErrors",
+            "actual": 2,
+            "expected": 1,
+            "bound": "max"
+          },
+          {
+            "name": "mir1kWithSyntheticNoise.shownFalseVoiced",
+            "actual": 21,
+            "expected": 13,
+            "bound": "max"
+          },
+          {
+            "name": "mir1kWithSyntheticNoise.shownOctaveErrors",
+            "actual": 3,
+            "expected": 1,
+            "bound": "max"
+          }
+        ]
+      },
+      "adaptive-quality": {
+        "passes": false,
+        "failures": [
+          {
+            "name": "mir1k.shownFalseVoiced",
+            "actual": 26,
+            "expected": 24,
+            "bound": "max"
+          },
+          {
+            "name": "onsetMiddle.savingMs",
+            "actual": 16,
+            "expected": 25,
+            "bound": "min"
+          }
+        ]
+      },
+      "adaptive-agreement": {
+        "passes": false,
+        "failures": [
+          {
+            "name": "mir1k.shownFalseVoiced",
+            "actual": 25,
+            "expected": 24,
+            "bound": "max"
+          },
+          {
+            "name": "onsetMiddle.savingMs",
+            "actual": 16,
+            "expected": 25,
+            "bound": "min"
+          }
+        ]
+      }
+    }
+  },
+  "scheduledWebAudioToDomLinux": {
+    "browser": "158.0.8127.88",
+    "synthetic": true,
+    "profiles": {
+      "1": {
+        "baseline": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 95.29999999701977,
+              "nextAnimationFrameMs": 110.29999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 147.30000001192093,
+              "nextAnimationFrameMs": 148.5
+            },
+            {
+              "kind": "octave",
+              "domMs": 159,
+              "nextAnimationFrameMs": 161.79999999701977
+            },
+            {
+              "kind": "fifth",
+              "domMs": 94.19999998807907,
+              "nextAnimationFrameMs": 95.29999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 143.59999999403954,
+              "nextAnimationFrameMs": 144.5
+            },
+            {
+              "kind": "octave",
+              "domMs": 143.69999998807907,
+              "nextAnimationFrameMs": 144.8999999910593
+            },
+            {
+              "kind": "fifth",
+              "domMs": 126.5,
+              "nextAnimationFrameMs": 127.09999999403954
+            },
+            {
+              "kind": "onset",
+              "domMs": 125.20000000298023,
+              "nextAnimationFrameMs": 127.40000000596046
+            },
+            {
+              "kind": "octave",
+              "domMs": 172.90000000596046,
+              "nextAnimationFrameMs": 173.79999999701977
+            },
+            {
+              "kind": "fifth",
+              "domMs": 111.69999998807907,
+              "nextAnimationFrameMs": 113.69999998807907
+            },
+            {
+              "kind": "onset",
+              "domMs": 144.5,
+              "nextAnimationFrameMs": 145.70000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 157,
+              "nextAnimationFrameMs": 157.59999999403954
+            }
+          ],
+          "renderToDomMedianMs": 143.6499999910593,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 50,
+            "frames": 90,
+            "dspMedianMs": 0.20000000298023224,
+            "dspP95Ms": 1.300000011920929,
+            "callbackP95Ms": 1.9000000059604645,
+            "intervalP95Ms": 50.1000000089407,
+            "intervalMedianMs": 50
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 0.19999998807907104,
+            "p95Ms": 0.7000000029802322
+          }
+        },
+        "fast": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 109.40000000596046,
+              "nextAnimationFrameMs": 111.5
+            },
+            {
+              "kind": "onset",
+              "domMs": 60.29999999701977,
+              "nextAnimationFrameMs": 61.20000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 109.69999998807907,
+              "nextAnimationFrameMs": 111.59999999403954
+            },
+            {
+              "kind": "fifth",
+              "domMs": 95.8999999910593,
+              "nextAnimationFrameMs": 97.8999999910593
+            },
+            {
+              "kind": "onset",
+              "domMs": 92.8999999910593,
+              "nextAnimationFrameMs": 95.29999999701977
+            },
+            {
+              "kind": "octave",
+              "domMs": 94.59999999403954,
+              "nextAnimationFrameMs": 95.8999999910593
+            },
+            {
+              "kind": "fifth",
+              "domMs": 126.5,
+              "nextAnimationFrameMs": 129.70000000298023
+            },
+            {
+              "kind": "onset",
+              "domMs": 72.70000000298023,
+              "nextAnimationFrameMs": 73.40000000596046
+            },
+            {
+              "kind": "octave",
+              "domMs": 124.59999999403954,
+              "nextAnimationFrameMs": 127.29999999701977
+            },
+            {
+              "kind": "fifth",
+              "domMs": 110,
+              "nextAnimationFrameMs": 112
+            },
+            {
+              "kind": "onset",
+              "domMs": 55.599999994039536,
+              "nextAnimationFrameMs": 56.3999999910593
+            },
+            {
+              "kind": "octave",
+              "domMs": 110,
+              "nextAnimationFrameMs": 111.90000000596046
+            }
+          ],
+          "renderToDomMedianMs": 102.64999999850988,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 50,
+            "frames": 77,
+            "dspMedianMs": 0.20000000298023224,
+            "dspP95Ms": 2,
+            "callbackP95Ms": 2.7999999970197678,
+            "intervalP95Ms": 50.099999994039536,
+            "intervalMedianMs": 50
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 0.20000000298023224,
+            "p95Ms": 0.6000000089406967
+          }
+        },
+        "adaptive-quality": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 102.70000000298023,
+              "nextAnimationFrameMs": 104.20000000298023
+            },
+            {
+              "kind": "onset",
+              "domMs": 111.79999999701977,
+              "nextAnimationFrameMs": 112.59999999403954
+            },
+            {
+              "kind": "octave",
+              "domMs": 160.79999999701977,
+              "nextAnimationFrameMs": 161.5
+            },
+            {
+              "kind": "fifth",
+              "domMs": 93,
+              "nextAnimationFrameMs": 93.79999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 143.59999999403954,
+              "nextAnimationFrameMs": 144.69999998807907
+            },
+            {
+              "kind": "octave",
+              "domMs": 143.90000000596046,
+              "nextAnimationFrameMs": 146.90000000596046
+            },
+            {
+              "kind": "fifth",
+              "domMs": 127.29999999701977,
+              "nextAnimationFrameMs": 127.79999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 128.79999999701977,
+              "nextAnimationFrameMs": 129.90000000596046
+            },
+            {
+              "kind": "octave",
+              "domMs": 127.59999999403954,
+              "nextAnimationFrameMs": 128.29999999701977
+            },
+            {
+              "kind": "fifth",
+              "domMs": 110.59999999403954,
+              "nextAnimationFrameMs": 111.20000000298023
+            },
+            {
+              "kind": "onset",
+              "domMs": 106.3999999910593,
+              "nextAnimationFrameMs": 107.29999999701977
+            },
+            {
+              "kind": "octave",
+              "domMs": 159.6000000089407,
+              "nextAnimationFrameMs": 160.5
+            }
+          ],
+          "renderToDomMedianMs": 127.44999999552965,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 50,
+            "frames": 85,
+            "dspMedianMs": 0.20000000298023224,
+            "dspP95Ms": 0.7999999970197678,
+            "callbackP95Ms": 2,
+            "intervalP95Ms": 50.20000000298023,
+            "intervalMedianMs": 50
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 0.19999998807907104,
+            "p95Ms": 0.6000000089406967
+          }
+        },
+        "adaptive-agreement": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 105.30000001192093,
+              "nextAnimationFrameMs": 106.80000001192093
+            },
+            {
+              "kind": "onset",
+              "domMs": 111.70000000298023,
+              "nextAnimationFrameMs": 112.90000000596046
+            },
+            {
+              "kind": "octave",
+              "domMs": 158.5,
+              "nextAnimationFrameMs": 159.40000000596046
+            },
+            {
+              "kind": "fifth",
+              "domMs": 94.90000000596046,
+              "nextAnimationFrameMs": 95.70000000298023
+            },
+            {
+              "kind": "onset",
+              "domMs": 143.70000000298023,
+              "nextAnimationFrameMs": 144.70000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 141.5,
+              "nextAnimationFrameMs": 143.1000000089407
+            },
+            {
+              "kind": "fifth",
+              "domMs": 127,
+              "nextAnimationFrameMs": 127.59999999403954
+            },
+            {
+              "kind": "onset",
+              "domMs": 128.09999999403954,
+              "nextAnimationFrameMs": 128.79999999701977
+            },
+            {
+              "kind": "octave",
+              "domMs": 126.19999998807907,
+              "nextAnimationFrameMs": 127.09999999403954
+            },
+            {
+              "kind": "fifth",
+              "domMs": 109.20000000298023,
+              "nextAnimationFrameMs": 110
+            },
+            {
+              "kind": "onset",
+              "domMs": 107.5,
+              "nextAnimationFrameMs": 108.3999999910593
+            },
+            {
+              "kind": "octave",
+              "domMs": 159.29999999701977,
+              "nextAnimationFrameMs": 160.6000000089407
+            }
+          ],
+          "renderToDomMedianMs": 126.59999999403954,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 50,
+            "frames": 85,
+            "dspMedianMs": 0.20000000298023224,
+            "dspP95Ms": 0.6000000089406967,
+            "callbackP95Ms": 1.7000000029802322,
+            "intervalP95Ms": 50.1000000089407,
+            "intervalMedianMs": 50
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 0.20000000298023224,
+            "p95Ms": 0.6000000089406967
+          }
+        }
+      },
+      "6": {
+        "adaptive-agreement": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 104.59999999403954,
+              "nextAnimationFrameMs": 112.79999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 142.6000000089407,
+              "nextAnimationFrameMs": 147.20000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 150.70000000298023,
+              "nextAnimationFrameMs": 154.70000000298023
+            },
+            {
+              "kind": "fifth",
+              "domMs": 126.09999999403954,
+              "nextAnimationFrameMs": 133.5
+            },
+            {
+              "kind": "onset",
+              "domMs": 137.80000001192093,
+              "nextAnimationFrameMs": 141.90000000596046
+            },
+            {
+              "kind": "octave",
+              "domMs": 134.70000000298023,
+              "nextAnimationFrameMs": 153.90000000596046
+            },
+            {
+              "kind": "fifth",
+              "domMs": 105.20000000298023,
+              "nextAnimationFrameMs": 109.90000000596046
+            },
+            {
+              "kind": "onset",
+              "domMs": 140.30000001192093,
+              "nextAnimationFrameMs": 144.70000000298023
+            },
+            {
+              "kind": "octave",
+              "domMs": 118.5,
+              "nextAnimationFrameMs": 138.20000000298023
+            },
+            {
+              "kind": "fifth",
+              "domMs": 89.29999999701977,
+              "nextAnimationFrameMs": 93.5
+            },
+            {
+              "kind": "onset",
+              "domMs": 149.70000000298023,
+              "nextAnimationFrameMs": 156.09999999403954
+            },
+            {
+              "kind": "octave",
+              "domMs": 152.8999999910593,
+              "nextAnimationFrameMs": 164.29999999701977
+            }
+          ],
+          "renderToDomMedianMs": 136.25000000745058,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 50,
+            "frames": 91,
+            "dspMedianMs": 1.0999999940395355,
+            "dspP95Ms": 7.299999997019768,
+            "callbackP95Ms": 12.900000005960464,
+            "intervalP95Ms": 51.099999994039536,
+            "intervalMedianMs": 50
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 1.300000011920929,
+            "p95Ms": 4.5
+          }
+        },
+        "adaptive-quality": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 131.6000000089407,
+              "nextAnimationFrameMs": 146.1000000089407
+            },
+            {
+              "kind": "onset",
+              "domMs": 139.59999999403954,
+              "nextAnimationFrameMs": 167.59999999403954
+            },
+            {
+              "kind": "octave",
+              "domMs": 168.40000000596046,
+              "nextAnimationFrameMs": 188
+            },
+            {
+              "kind": "fifth",
+              "domMs": 136.70000000298023,
+              "nextAnimationFrameMs": 157.59999999403954
+            },
+            {
+              "kind": "onset",
+              "domMs": 113.40000000596046,
+              "nextAnimationFrameMs": 125.5
+            },
+            {
+              "kind": "octave",
+              "domMs": 164.90000000596046,
+              "nextAnimationFrameMs": 182.1000000089407
+            },
+            {
+              "kind": "fifth",
+              "domMs": 109.20000000298023,
+              "nextAnimationFrameMs": 123
+            },
+            {
+              "kind": "onset",
+              "domMs": 111.19999998807907,
+              "nextAnimationFrameMs": 122.5
+            },
+            {
+              "kind": "octave",
+              "domMs": 141.40000000596046,
+              "nextAnimationFrameMs": 146.09999999403954
+            },
+            {
+              "kind": "fifth",
+              "domMs": 123.79999999701977,
+              "nextAnimationFrameMs": 146.09999999403954
+            },
+            {
+              "kind": "onset",
+              "domMs": 121.5,
+              "nextAnimationFrameMs": 132.59999999403954
+            },
+            {
+              "kind": "octave",
+              "domMs": 140.3999999910593,
+              "nextAnimationFrameMs": 152.3999999910593
+            }
+          ],
+          "renderToDomMedianMs": 134.15000000596046,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 50,
+            "frames": 96,
+            "dspMedianMs": 1.2000000029802322,
+            "dspP95Ms": 9.300000011920929,
+            "callbackP95Ms": 20.200000002980232,
+            "intervalP95Ms": 52.29999999701977,
+            "intervalMedianMs": 50
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 1.3999999910593033,
+            "p95Ms": 6
+          }
+        },
+        "fast": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 112.09999999403954,
+              "nextAnimationFrameMs": 120.19999998807907
+            },
+            {
+              "kind": "onset",
+              "domMs": 82,
+              "nextAnimationFrameMs": 89.5
+            },
+            {
+              "kind": "octave",
+              "domMs": 102.29999999701977,
+              "nextAnimationFrameMs": 106.79999999701977
+            },
+            {
+              "kind": "fifth",
+              "domMs": 127.29999999701977,
+              "nextAnimationFrameMs": 140.20000000298023
+            },
+            {
+              "kind": "onset",
+              "domMs": 85.3999999910593,
+              "nextAnimationFrameMs": 94.79999999701977
+            },
+            {
+              "kind": "octave",
+              "domMs": 125.20000000298023,
+              "nextAnimationFrameMs": 137.6000000089407
+            },
+            {
+              "kind": "fifth",
+              "domMs": 113.79999999701977,
+              "nextAnimationFrameMs": 123.59999999403954
+            },
+            {
+              "kind": "onset",
+              "domMs": 64.90000000596046,
+              "nextAnimationFrameMs": 76.6000000089407
+            },
+            {
+              "kind": "octave",
+              "domMs": 109.79999999701977,
+              "nextAnimationFrameMs": 115.70000000298023
+            },
+            {
+              "kind": "fifth",
+              "domMs": 109.59999999403954,
+              "nextAnimationFrameMs": 124.20000000298023
+            },
+            {
+              "kind": "onset",
+              "domMs": 87.59999999403954,
+              "nextAnimationFrameMs": 100.3999999910593
+            },
+            {
+              "kind": "octave",
+              "domMs": 92.8999999910593,
+              "nextAnimationFrameMs": 101.70000000298023
+            }
+          ],
+          "renderToDomMedianMs": 105.94999999552965,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 50,
+            "frames": 84,
+            "dspMedianMs": 1.1000000089406967,
+            "dspP95Ms": 7.5999999940395355,
+            "callbackP95Ms": 13.700000002980232,
+            "intervalP95Ms": 51.099999994039536,
+            "intervalMedianMs": 50
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 1.300000011920929,
+            "p95Ms": 4.4000000059604645
+          }
+        },
+        "baseline": {
+          "trials": [
+            {
+              "kind": "fifth",
+              "domMs": 124.69999998807907,
+              "nextAnimationFrameMs": 131.5
+            },
+            {
+              "kind": "onset",
+              "domMs": 109,
+              "nextAnimationFrameMs": 122.40000000596046
+            },
+            {
+              "kind": "octave",
+              "domMs": 181.29999999701977,
+              "nextAnimationFrameMs": 185.70000000298023
+            },
+            {
+              "kind": "fifth",
+              "domMs": 132.40000000596046,
+              "nextAnimationFrameMs": 145.80000001192093
+            },
+            {
+              "kind": "onset",
+              "domMs": 124.8999999910593,
+              "nextAnimationFrameMs": 140.3999999910593
+            },
+            {
+              "kind": "octave",
+              "domMs": 162.5,
+              "nextAnimationFrameMs": 173.09999999403954
+            },
+            {
+              "kind": "fifth",
+              "domMs": 119.29999999701977,
+              "nextAnimationFrameMs": 126.79999999701977
+            },
+            {
+              "kind": "onset",
+              "domMs": 148.09999999403954,
+              "nextAnimationFrameMs": 157.79999999701977
+            },
+            {
+              "kind": "octave",
+              "domMs": 162.29999999701977,
+              "nextAnimationFrameMs": 174
+            },
+            {
+              "kind": "fifth",
+              "domMs": 96.40000000596046,
+              "nextAnimationFrameMs": 102.90000000596046
+            },
+            {
+              "kind": "onset",
+              "domMs": 140.6000000089407,
+              "nextAnimationFrameMs": 152.79999999701977
+            },
+            {
+              "kind": "octave",
+              "domMs": 136.29999999701977,
+              "nextAnimationFrameMs": 151.5
+            }
+          ],
+          "renderToDomMedianMs": 134.35000000149012,
+          "callback": {
+            "sampleRate": 48000,
+            "windowSamples": 4096,
+            "windowMs": 85.33333333333333,
+            "intervalMs": 50,
+            "frames": 96,
+            "dspMedianMs": 1.0999999940395355,
+            "dspP95Ms": 8.899999991059303,
+            "callbackP95Ms": 14,
+            "intervalP95Ms": 51.30000001192093,
+            "intervalMedianMs": 50.099999994039536
+          },
+          "isolatedDsp": {
+            "n": 288,
+            "medianMs": 1.300000011920929,
+            "p95Ms": 4.799999997019768
+          }
+        }
+      }
+    }
+  },
+  "desktopTimingGates": {
+    "baseline": {
+      "medianInterval49to51Ms": true,
+      "callbackP95Below5Ms": true,
+      "callbackP95Within1MsOfStable": true
+    },
+    "fast": {
+      "medianInterval49to51Ms": true,
+      "callbackP95Below5Ms": true,
+      "callbackP95Within1MsOfStable": true
+    },
+    "adaptive-quality": {
+      "medianInterval49to51Ms": true,
+      "callbackP95Below5Ms": true,
+      "callbackP95Within1MsOfStable": true
+    },
+    "adaptive-agreement": {
+      "medianInterval49to51Ms": true,
+      "callbackP95Below5Ms": true,
+      "callbackP95Within1MsOfStable": true
+    }
+  },
+  "decision": "Neither adaptive arm passed all preregistered gates. No hardware validation or deployment."
+}

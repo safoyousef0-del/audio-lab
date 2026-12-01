@@ -12,6 +12,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 ARMS = ["baseline", "ordered4", "short-window", "hop25", "fast"]
+ADAPTIVE_ARMS = ["baseline", "fast", "adaptive-quality", "adaptive-agreement"]
 STIMULUS = """
 const RealAudioContext = window.AudioContext;
 window.AudioContext = class extends RealAudioContext {
@@ -118,7 +119,7 @@ def timing(browser, origin, arm, throttle):
                     raise AssertionError((arm, throttle, "setup", kind))
                 candidate = page.evaluate("([f,d]) => changePitch(f,d)", [target, 85 + (i * 17) % 50])
                 rows.append({"kind": kind, **candidate})
-        performance = page.evaluate("perfSummary()")
+        performance = page.evaluate("({ ...perfSummary(), intervalMedianMs: percentile(perf.gaps, .5) })")
         page.click("#stop")
         cpu, = page.evaluate(HOT_LOOP)
         assert not errors and all(not row.get("already") for row in rows), (errors, rows)
@@ -149,7 +150,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pages", type=Path)
     parser.add_argument("--chromium", default=shutil.which("chromium"))
-    parser.add_argument("--kernel-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--kernel-only", action="store_true")
+    mode.add_argument("--adaptive", action="store_true")
     args = parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=args.pages))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -159,8 +162,9 @@ def main():
             if args.kernel_only:
                 result = {"pairedKernel": paired_kernel(browser, origin, args.pages)}
             else:
+                arms = ADAPTIVE_ARMS if args.adaptive else ARMS
                 result = {"profiles": {str(throttle): {arm: timing(browser, origin, arm, throttle) for arm in order}
-                                       for throttle, order in ((1, ARMS), (6, ARMS[::-1]))}}
+                                       for throttle, order in ((1, arms), (6, arms[::-1]))}}
             print(json.dumps({"browser": browser.version, "synthetic": True, **result}, indent=2))
     finally:
         server.shutdown()
